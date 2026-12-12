@@ -7,7 +7,7 @@
 #
 # Output: dist/<tag>/app-release.apk. The file name is fixed: the merged
 # fdroiddata recipe downloads
-#   https://github.com/fearmikey/Garage/releases/download/v%v/app-release.apk
+#   https://github.com/fearmikey/Vectura-Garage/releases/download/v%v/app-release.apk
 # Renaming it would need an fdroiddata MR merged first.
 #
 # Secrets come from ~/.config/garage-release/release.env (chmod 600):
@@ -28,7 +28,7 @@ VERSION=${BASH_REMATCH[1]}
 
 # Signing certificate that F-Droid accepts (AllowedAPKSigningKeys in fdroiddata).
 EXPECTED_CERT=${EXPECTED_CERT:-4171af965565fe07585f8fd7d2f936f5724d8d9fabe70f1d9a6c7cee8a8a327b}
-REPO_URL=${REPO_URL:-https://github.com/fearmikey/Garage.git}
+REPO_URL=${REPO_URL:-https://github.com/fearmikey/Vectura-Garage.git}
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 DIST_DIR=${DIST_DIR:-$ROOT/dist/$TAG}
 RELEASE_ENV=${RELEASE_ENV:-$HOME/.config/garage-release/release.env}

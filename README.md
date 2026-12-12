@@ -167,11 +167,11 @@ Garage/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/fearmikey/Garage.git
-   cd Garage
+   git clone https://github.com/fearmikey/Vectura-Garage.git
+   cd Vectura-Garage
    ```
 2. **Open in Android Studio**
-   Open the `Garage` project directory in Android Studio.
+   Open the `Vectura-Garage` project directory in Android Studio.
 3. **Sync Gradle**
    Allow Gradle to download dependencies and sync project files.
 4. **Run the Application**
