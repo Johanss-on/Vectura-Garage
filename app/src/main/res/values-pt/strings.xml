@@ -440,6 +440,24 @@
 
     <!-- Vehicle Card -->
     <string name="vehicle_card_no_mileage">Sem quilometragem</string>
+    <!-- vehicle-fixes -->
+    <string name="tab_charging">Recarga</string>
+    <string name="cost_charging_spent">Gasto com recarga</string>
+    <plurals name="cost_charging_sessions">
+        <item quantity="one">%d recarga</item>
+        <item quantity="many">%d recargas</item>
+        <item quantity="other">%d recargas</item>
+    </plurals>
+    <string name="maint_edit_title">Editar registro de manutenção</string>
+    <string name="vehicle_vin_nonstandard_hint">VINs padrão têm %1$d caracteres (este tem %2$d). Veículos antigos podem ter menos.</string>
+    <string name="vehicle_save_check_title">Confira o VIN</string>
+    <string name="vehicle_save_check_vin_length">Este VIN tem %1$d caracteres; VINs padrão têm %2$d. Isso é normal em alguns carros e motos antigos.</string>
+    <string name="vehicle_save_check_vin_duplicate">Seu %1$s já tem este VIN.</string>
+    <string name="vehicle_save_anyway">Salvar mesmo assim</string>
+    <string name="odo_lower_hint">Menor que a última leitura (%1$s)</string>
+    <string name="odo_lower_title">Menor que a última leitura</string>
+    <string name="odo_lower_message">%1$s é menor que a última leitura de %2$s. Salvar mesmo assim?</string>
+    <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
     <string name="specs_empty_message">Nenhuma ficha técnica disponível.\nToque no botão de editar para adicioná-la ou decodifique o VIN na tela de edição.</string>

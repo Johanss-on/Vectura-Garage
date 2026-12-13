@@ -445,6 +445,25 @@
 
     <!-- Vehicle Card -->
     <string name="vehicle_card_no_mileage">Bez nájezdu</string>
+    <!-- vehicle-fixes -->
+    <string name="tab_charging">Nabíjení</string>
+    <string name="cost_charging_spent">Utraceno za nabíjení</string>
+    <plurals name="cost_charging_sessions">
+        <item quantity="one">%d nabíjení</item>
+        <item quantity="few">%d nabíjení</item>
+        <item quantity="many">%d nabíjení</item>
+        <item quantity="other">%d nabíjení</item>
+    </plurals>
+    <string name="maint_edit_title">Upravit záznam údržby</string>
+    <string name="vehicle_vin_nonstandard_hint">Standardní VIN má %1$d znaků (tento má %2$d). Starší vozidla mohou mít kratší.</string>
+    <string name="vehicle_save_check_title">Zkontrolujte VIN</string>
+    <string name="vehicle_save_check_vin_length">Tento VIN má %1$d znaků, standardní VIN má %2$d. U některých starších aut a motocyklů je to normální.</string>
+    <string name="vehicle_save_check_vin_duplicate">Vozidlo %1$s už má tento VIN.</string>
+    <string name="vehicle_save_anyway">Přesto uložit</string>
+    <string name="odo_lower_hint">Nižší než poslední stav (%1$s)</string>
+    <string name="odo_lower_title">Nižší než poslední stav</string>
+    <string name="odo_lower_message">%1$s je nižší než poslední stav %2$s. Přesto uložit?</string>
+    <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
     <string name="specs_empty_message">Zatím žádné parametry.\nPřidejte je klepnutím na tlačítko úprav nebo dekódujte VIN tohoto vozidla na obrazovce úprav.</string>

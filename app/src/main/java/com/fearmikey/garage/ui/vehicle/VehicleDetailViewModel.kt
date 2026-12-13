@@ -80,6 +80,11 @@ class VehicleDetailViewModel @Inject constructor(
         }
     }
 
+    /** Pure EV (e.g. fuel type Electric): the Fuel tab is titled "Charging". */
+    val isPureEv: StateFlow<Boolean> = combine(vehicle, vehicleRepository.getVehicleSpecs(vehicleId)) { v, specs ->
+        v?.isPureEv(specs) == true
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     private val maintenanceSuggestions = combine(
         combine(
             vehicle,

@@ -15,6 +15,16 @@
 * **Electric Vehicles Stay Electric in LubeLogger Sync:** If the LubeLogger server didn't report a vehicle's fuel type, a sync that updated the vehicle sent it back as Gasoline, even for an EV added as Electric. Vehicles Vectura Garage knows are electric (including from their decoded specs) now go back as Electric in that case and sync charging sessions, and a vehicle added to LubeLogger is linked right away.
 * **No Battery Levels on Gas Fill-Ups:** Fill-ups sent to LubeLogger no longer include a made-up 20% → 80% state of charge. Only charging sessions send battery levels; edited fill-ups keep whatever the server has.
 * **Confirm Before Importing a Backup:** Settings › Data, Backup & Sync › Import backup now asks "Replace all data?" after you pick the file, and nothing changes until you tap Replace. Cancel leaves your data as it is.
+* **Add My First Vehicle:** At the end of the setup guide, "Add my first vehicle" opens the Add Vehicle screen again instead of the empty home screen.
+* **Changing a Vehicle's VIN:** Entering a different VIN on an existing vehicle now replaces the old vehicle's decoded specs, trim, drivetrain and fuel type with the new decode. Clearing the VIN, or changing it without decoding, drops the old decoded specs. Your own custom spec rows are kept.
+* **Keyboard on Forms:** Opening the keyboard no longer pushes the top bar (back, title, delete) off the screen on Add/Edit Vehicle and other full-screen forms; the form scrolls above the keyboard instead.
+* **Engine Displacement:** The Specs tab rounds decoded displacement to one decimal (3.0 L instead of 2.998832712 L).
+* **VIN Checks:** A VIN that isn't 17 characters shows a hint under the field, and saving a new or changed VIN that is non-standard or already used by another vehicle asks first. You can still save it (older cars and motorcycles can have shorter VINs).
+* **Lower Odometer Readings:** Updating the odometer with a reading lower than the vehicle's latest one shows a warning and asks before saving.
+* **Initial Mileage on the Home Screen:** A vehicle with an initial mileage and no records yet shows that mileage on its card instead of "No mileage".
+* **Odometer Updates on the Timeline:** Odometer updates and check-ins no longer show a $0.00 cost.
+* **Edit Maintenance Record Title:** Editing a maintenance record shows "Edit Maintenance Record" instead of "Add Maintenance Record".
+* **Electric Vehicle Wording:** For electric vehicles, the Fuel tab is called Charging, and Expenses shows "Charging Spent" with the number of charging sessions instead of fill-ups.
 
 ## [1.6.0] - 2026-12-12
 

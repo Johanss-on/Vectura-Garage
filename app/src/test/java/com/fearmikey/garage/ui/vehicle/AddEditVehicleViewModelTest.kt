@@ -12,6 +12,8 @@ import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.remote.VinDecoderApi
 import com.fearmikey.garage.data.remote.dto.VinDecodeResponse
+import com.fearmikey.garage.data.remote.dto.VinDecodeResult
+import com.fearmikey.garage.data.local.entity.CustomSpec
 import com.fearmikey.garage.data.repository.ImageStorageManager
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
@@ -29,6 +31,9 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.io.File
@@ -95,8 +100,11 @@ class AddEditVehicleViewModelTest {
         }
     }
 
-    private class FakeVinDecoderApi : VinDecoderApi {
-        override suspend fun decodeVin(vin: String, format: String): VinDecodeResponse = VinDecodeResponse(emptyList())
+    private class FakeVinDecoderApi(
+        private val results: Map<String, VinDecodeResult> = emptyMap(),
+    ) : VinDecoderApi {
+        override suspend fun decodeVin(vin: String, format: String): VinDecodeResponse =
+            VinDecodeResponse(listOfNotNull(results[vin]))
     }
 
     private class FakeImageStorageManager : ImageStorageManager(ContextWrapper(null)) {
@@ -263,5 +271,159 @@ class AddEditVehicleViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(24999.99, fakeRegDao.savedRegistration?.purchasePrice)
+    }
+
+    // --- VIN changes (decoded specs/trim must follow the new VIN) ---
+
+    private val accordVin = "1HGCM82633A004352"
+    private val f150Vin = "1FTFW1ET5DFC10312"
+
+    private val accordSpecs = VehicleSpecs(
+        vehicleId = 1L,
+        displacementL = "2.998832712",
+        engineCylinders = "6",
+        fuelType = "Gasoline",
+        customSpecs = listOf(CustomSpec("Tire size", "205/60R16")),
+        uuid = "specs-uuid-1",
+    )
+
+    private val f150Decode = VinDecodeResult(
+        modelYear = "2013",
+        make = "FORD",
+        model = "F-150",
+        trim = "",
+        displacementL = "3.5",
+        engineCylinders = "6",
+        fuelTypePrimary = "Gasoline",
+        errorCode = "0",
+    )
+
+    private fun accordSetup(decoder: FakeVinDecoderApi = FakeVinDecoderApi(mapOf(f150Vin to f150Decode))): Triple<AddEditVehicleViewModel, FakeVehicleDao, FakeVehicleSpecsDao> {
+        val dao = FakeVehicleDao().apply {
+            vehicleFlow.value = listOf(Vehicle(id = 1L, vin = accordVin, year = 2003, make = "HONDA", model = "Accord", trim = "EX-V6"))
+        }
+        val specsDao = FakeVehicleSpecsDao().apply { specsFlow.value = accordSpecs }
+        val repo = VehicleRepository(
+            vehicleDao = dao,
+            vehicleSpecsDao = specsDao,
+            vehiclePartsDao = FakeVehiclePartsDao(),
+            vehicleRegistrationDao = FakeVehicleRegistrationDao(),
+            vinDecoderApi = decoder,
+        )
+        val vm = AddEditVehicleViewModel(
+            savedStateHandle = SavedStateHandle(mapOf(Destinations.VEHICLE_ID_ARG to 1L)),
+            vehicleRepository = repo,
+            preferencesRepository = FakePreferencesRepository(),
+            imageStorageManager = FakeImageStorageManager(),
+        )
+        return Triple(vm, dao, specsDao)
+    }
+
+    @Test
+    fun `changing the VIN replaces the old vehicle's specs and blank decoded trim`() = runTest {
+        val (vm, dao, specsDao) = accordSetup()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("EX-V6", vm.uiState.value.trim)
+
+        vm.onVinChanged(f150Vin)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("FORD", vm.uiState.value.make)
+        assertEquals("F-150", vm.uiState.value.model)
+        assertEquals("", vm.uiState.value.trim)
+
+        vm.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(f150Vin, dao.savedVehicle?.vin)
+        assertEquals("", dao.savedVehicle?.trim)
+        val saved = specsDao.savedSpecs!!
+        assertEquals("3.5", saved.displacementL)
+        assertEquals(1L, saved.vehicleId)
+        // The user's own rows and the sync key survive the replacement.
+        assertEquals(accordSpecs.customSpecs, saved.customSpecs)
+        assertEquals("specs-uuid-1", saved.uuid)
+    }
+
+    @Test
+    fun `clearing the VIN drops the stale decoded specs`() = runTest {
+        val (vm, _, specsDao) = accordSetup()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        vm.onVinChanged("")
+        vm.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val saved = specsDao.savedSpecs!!
+        assertNull(saved.displacementL)
+        assertNull(saved.engineCylinders)
+        assertEquals("Gasoline", saved.fuelType) // still the form's fuel type field
+        assertEquals(accordSpecs.customSpecs, saved.customSpecs)
+    }
+
+    @Test
+    fun `changing the VIN without a decode drops the stale decoded specs`() = runTest {
+        // The decoder knows nothing about the new VIN, so the decode fails.
+        val (vm, _, specsDao) = accordSetup(FakeVinDecoderApi())
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        vm.onVinChanged(f150Vin)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertNotNull(vm.uiState.value.vinDecodeError)
+        vm.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertNull(specsDao.savedSpecs!!.displacementL)
+    }
+
+    @Test
+    fun `saving with the same VIN keeps the stored specs`() = runTest {
+        val (vm, _, specsDao) = accordSetup()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        vm.onModelChanged("Accord Coupe")
+        vm.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals("2.998832712", specsDao.savedSpecs?.displacementL)
+        assertEquals("EX-V6", vm.uiState.value.trim)
+    }
+
+    // --- non-blocking VIN checks on save ---
+
+    @Test
+    fun `a short VIN asks before saving and saves after confirming`() = runTest {
+        val (vm, dao, _) = accordSetup()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        vm.onVinChanged("ABC123")
+        vm.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(6, vm.uiState.value.saveCheck?.nonStandardVinLength)
+        assertNull(dao.savedVehicle)
+        assertFalse(vm.uiState.value.saveComplete)
+
+        vm.onSave(confirmed = true)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("ABC123", dao.savedVehicle?.vin)
+        assertNull(vm.uiState.value.saveCheck)
+        assertTrue(vm.uiState.value.saveComplete)
+    }
+
+    @Test
+    fun `a VIN another vehicle uses asks before saving`() = runTest {
+        val (vm, dao, _) = accordSetup()
+        dao.vehicleFlow.value = dao.vehicleFlow.value + Vehicle(id = 2L, vin = f150Vin, year = 2013, make = "Ford", model = "F-150")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        vm.onVinChanged(f150Vin)
+        testDispatcher.scheduler.advanceUntilIdle()
+        vm.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals("2013 Ford F-150", vm.uiState.value.saveCheck?.duplicateVehicleName)
+        assertNull(vm.uiState.value.saveCheck?.nonStandardVinLength)
+        assertNull(dao.savedVehicle)
+
+        vm.onSaveCheckDismissed()
+        assertNull(vm.uiState.value.saveCheck)
     }
 }

@@ -92,6 +92,7 @@ fun VehicleDetailScreen(
     val hiddenTabs by viewModel.hiddenTabs.collectAsStateWithLifecycle()
     val tabAlerts by viewModel.tabAlerts.collectAsStateWithLifecycle()
     val tabOrder by viewModel.tabOrder.collectAsStateWithLifecycle()
+    val isPureEv by viewModel.isPureEv.collectAsStateWithLifecycle()
     var selectedTab by rememberSaveable { mutableStateOf(VehicleTab.fromOrdinal(viewModel.initialTab)) }
     var showCustomizeTabs by rememberSaveable { mutableStateOf(false) }
     val visibleTabs = remember(tabOrder, hiddenTabs, selectedTab) {
@@ -225,7 +226,7 @@ fun VehicleDetailScreen(
                     divider = {},
                 ) {
                     visibleTabs.forEach { tab ->
-                        val title = stringResource(tab.titleRes)
+                        val title = stringResource(EvWording.tabTitleRes(tab, isPureEv))
                         val alert = tabAlerts[tab]
                         val alertDescription = when (alert) {
                             ReminderStatus.OVERDUE -> stringResource(R.string.tab_alert_overdue, title)

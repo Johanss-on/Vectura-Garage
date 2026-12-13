@@ -32,6 +32,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -88,6 +90,8 @@ data class CostOfOwnershipUiState(
     val recurringPaymentCount: Int = 0,
     val maintenanceRecordCount: Int = 0,
     val fuelRecordCount: Int = 0,
+    /** Charging sessions within [fuelRecordCount] (EV wording on the energy card). */
+    val chargingRecordCount: Int = 0,
     val modRecordCount: Int = 0,
     val includeModsInCost: Boolean = false,
     /** Purchase price recorded in Documents, or null when none was entered. */
@@ -119,6 +123,20 @@ class CostOfOwnershipViewModel @Inject constructor(
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
 
     private val _timeFilter = MutableStateFlow(TimeFilter.ALL_TIME)
+
+    /** Pure EV (e.g. fuel type Electric): the energy card says "Charging" instead of "Fuel". */
+    val isPureEv: StateFlow<Boolean> = if (vehicleRepository == null) {
+        MutableStateFlow(false)
+    } else {
+        // Deferred: the repository is only queried once the screen collects this.
+        flow {
+            emitAll(
+                combine(vehicleRepository.getVehicleById(vehicleId), vehicleRepository.getVehicleSpecs(vehicleId)) { vehicle, specs ->
+                    vehicle?.isPureEv(specs) == true
+                },
+            )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    }
 
     val uiState: StateFlow<CostOfOwnershipUiState> = combine(
         maintenanceRepository.getRecordsForVehicle(vehicleId),
@@ -382,6 +400,7 @@ class CostOfOwnershipViewModel @Inject constructor(
             recurringPaymentCount = recurringPayments.size,
             maintenanceRecordCount = filteredMaintenance.size,
             fuelRecordCount = filteredFuel.size + filteredCharging.size,
+            chargingRecordCount = filteredCharging.size,
             modRecordCount = filteredMods.size,
             includeModsInCost = includeMods,
             purchasePrice = purchasePrice,

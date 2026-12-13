@@ -441,6 +441,23 @@
 
     <!-- Vehicle Card -->
     <string name="vehicle_card_no_mileage">کوئی مائلیج نہیں</string>
+    <!-- vehicle-fixes -->
+    <string name="tab_charging">چارجنگ</string>
+    <string name="cost_charging_spent">چارجنگ پر خرچ</string>
+    <plurals name="cost_charging_sessions">
+        <item quantity="one">%d چارجنگ سیشن</item>
+        <item quantity="other">%d چارجنگ سیشن</item>
+    </plurals>
+    <string name="maint_edit_title">دیکھ بھال کے ریکارڈ میں ترمیم کریں</string>
+    <string name="vehicle_vin_nonstandard_hint">معیاری VIN میں %1$d حروف ہوتے ہیں (اس میں %2$d ہیں)۔ پرانی گاڑیوں میں یہ چھوٹا ہو سکتا ہے۔</string>
+    <string name="vehicle_save_check_title">VIN چیک کریں</string>
+    <string name="vehicle_save_check_vin_length">اس VIN میں %1$d حروف ہیں؛ معیاری VIN میں %2$d ہوتے ہیں۔ کچھ پرانی گاڑیوں اور موٹر سائیکلوں میں یہ عام ہے۔</string>
+    <string name="vehicle_save_check_vin_duplicate">آپ کی %1$s میں یہ VIN پہلے سے موجود ہے۔</string>
+    <string name="vehicle_save_anyway">پھر بھی محفوظ کریں</string>
+    <string name="odo_lower_hint">آخری ریڈنگ سے کم (%1$s)</string>
+    <string name="odo_lower_title">آخری ریڈنگ سے کم</string>
+    <string name="odo_lower_message">%1$s آخری ریڈنگ %2$s سے کم ہے۔ کیا پھر بھی محفوظ کریں؟</string>
+    <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
     <string name="specs_empty_message">ابھی کوئی خصوصیات نہیں۔\nانہیں شامل کرنے کے لیے ترمیم کا بٹن ٹیپ کریں، یا ترمیم اسکرین پر اس گاڑی کا VIN ڈی کوڈ کریں۔</string>

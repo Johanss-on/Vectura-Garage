@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.fearmikey.garage.ui.components.verticalScrollbar
+import com.fearmikey.garage.ui.vehicle.EvWording
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -95,8 +96,10 @@ fun CostOfOwnershipScreen(
     viewModel: CostOfOwnershipViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val isPureEv by viewModel.isPureEv.collectAsStateWithLifecycle()
     CostOfOwnershipContent(
         uiState = uiState,
+        isPureEv = isPureEv,
         onTimeFilterSelected = viewModel::setTimeFilter,
         onIncludeModsToggled = viewModel::toggleIncludeMods,
         onIncludePurchaseToggled = viewModel::toggleIncludePurchase,
@@ -106,6 +109,7 @@ fun CostOfOwnershipScreen(
 @Composable
 private fun CostOfOwnershipContent(
     uiState: CostOfOwnershipUiState,
+    isPureEv: Boolean = false,
     onTimeFilterSelected: (TimeFilter) -> Unit,
     onIncludeModsToggled: (Boolean) -> Unit,
     onIncludePurchaseToggled: (Boolean) -> Unit = {},
@@ -134,6 +138,7 @@ private fun CostOfOwnershipContent(
             item {
                 TotalCostCard(
                     uiState = uiState,
+                    isPureEv = isPureEv,
                     onIncludeModsToggled = onIncludeModsToggled,
                     onIncludePurchaseToggled = onIncludePurchaseToggled,
                 )
@@ -164,6 +169,7 @@ private fun CostOfOwnershipContent(
 @Composable
 private fun TotalCostCard(
     uiState: CostOfOwnershipUiState,
+    isPureEv: Boolean = false,
     onIncludeModsToggled: (Boolean) -> Unit,
     onIncludePurchaseToggled: (Boolean) -> Unit,
 ) {
@@ -274,10 +280,15 @@ private fun TotalCostCard(
                         .fillMaxHeight(),
                 )
 
+                val chargingWording = EvWording.usesChargingWording(
+                    isPureEv = isPureEv,
+                    fuelFillUps = uiState.fuelRecordCount - uiState.chargingRecordCount,
+                    chargingSessions = uiState.chargingRecordCount,
+                )
                 CostSubStat(
-                    title = stringResource(R.string.cost_fuel_spent),
+                    title = stringResource(EvWording.energySpentTitleRes(chargingWording)),
                     amount = uiState.fuelCost,
-                    countText = pluralStringResource(R.plurals.cost_fillups, uiState.fuelRecordCount, uiState.fuelRecordCount),
+                    countText = pluralStringResource(EvWording.energyCountRes(chargingWording), uiState.fuelRecordCount, uiState.fuelRecordCount),
                     icon = Icons.Default.LocalGasStation,
                     currencySymbol = uiState.currencySymbol,
                     modifier = Modifier

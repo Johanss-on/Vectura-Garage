@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.fearmikey.garage.util.VinValidator
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -174,6 +175,14 @@ fun AddEditVehicleScreen(
         )
     }
 
+    uiState.saveCheck?.let { check ->
+        VehicleSaveCheckDialog(
+            check = check,
+            onSaveAnyway = { viewModel.onSave(confirmed = true) },
+            onDismiss = viewModel::onSaveCheckDismissed,
+        )
+    }
+
     AddEditVehicleContent(
         uiState = uiState,
         onBack = handleBack,
@@ -205,8 +214,37 @@ fun AddEditVehicleScreen(
         onReplaceImagePicked = viewModel::onReplaceImagePicked,
         onRemovePhoto = viewModel::onRemovePhoto,
         onImageOffsetYChanged = viewModel::onImageOffsetYChanged,
-        onSave = viewModel::onSave,
+        onSave = { viewModel.onSave() },
         onDelete = viewModel::onDeleteVehicle,
+    )
+}
+
+/** Lists the non-blocking VIN issues found on save; "Save anyway" saves without asking again. */
+@Composable
+private fun VehicleSaveCheckDialog(
+    check: VehicleSaveCheck,
+    onSaveAnyway: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.vehicle_save_check_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                check.nonStandardVinLength?.let { length ->
+                    Text(stringResource(R.string.vehicle_save_check_vin_length, length, VinValidator.VIN_LENGTH))
+                }
+                check.duplicateVehicleName?.let { name ->
+                    Text(stringResource(R.string.vehicle_save_check_vin_duplicate, name))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onSaveAnyway) { Text(stringResource(R.string.vehicle_save_anyway)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+        },
     )
 }
 
@@ -576,6 +614,9 @@ private fun AddEditVehicleContent(
                     }
                     uiState.vinDecodeWarning != null -> {
                         { Text(uiState.vinDecodeWarning) }
+                    }
+                    VehicleFormRules.isNonStandardVin(uiState.vin) -> {
+                        { Text(stringResource(R.string.vehicle_vin_nonstandard_hint, VinValidator.VIN_LENGTH, uiState.vin.length)) }
                     }
                     else -> null
                 },

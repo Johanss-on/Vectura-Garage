@@ -3,6 +3,9 @@ package com.fearmikey.garage.ui.vehicle
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import java.math.BigDecimal
+import java.math.RoundingMode
+import java.text.NumberFormat
+import java.util.Locale
 import kotlin.math.roundToLong
 
 /**
@@ -36,11 +39,19 @@ object SpecUnits {
 
     fun displacementUnit(isMotorcycle: Boolean): String = if (isMotorcycle) "cc" else "L"
 
-    /** Stored litres -> display text: "1,6 L" for cars, "452 cc" for motorcycles. */
-    fun formatDisplacement(stored: String, isMotorcycle: Boolean): String {
-        if (!isBareNumber(stored)) return stored
-        if (!isMotorcycle) return withUnit(stored, "L")
-        return "${toCc(stored.trim().parseToDoubleOrNull()!!)} cc"
+    /**
+     * Stored litres -> display text: "1.6 L" ("1,6 L" in German) for cars, rounded to one decimal
+     * (NHTSA returns values like 2.998832712), and "452 cc" for motorcycles.
+     */
+    fun formatDisplacement(stored: String, isMotorcycle: Boolean, locale: Locale = Locale.getDefault()): String {
+        val number = stored.trim().parseToDoubleOrNull() ?: return stored
+        if (isMotorcycle) return "${toCc(number)} cc"
+        val format = NumberFormat.getNumberInstance(locale).apply {
+            minimumFractionDigits = 1
+            maximumFractionDigits = 1
+            roundingMode = RoundingMode.HALF_UP
+        }
+        return "${format.format(number)} L"
     }
 
     /** Stored litres -> text for the edit field (cc number for motorcycles). */

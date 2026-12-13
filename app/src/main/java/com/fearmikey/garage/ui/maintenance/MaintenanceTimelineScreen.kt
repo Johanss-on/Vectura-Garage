@@ -104,6 +104,9 @@ import com.fearmikey.garage.ui.util.toDisplayDate
 import com.fearmikey.garage.ui.util.toUtcDatePickerMillis
 import java.io.File
 import com.fearmikey.garage.ui.components.ScrollToTopOnInsert
+import com.fearmikey.garage.ui.components.LowerOdometerConfirmDialog
+import com.fearmikey.garage.ui.components.LowerOdometerHint
+import com.fearmikey.garage.ui.components.OdometerReadings
 
 @Composable
 fun MaintenanceTimelineScreen(
@@ -312,7 +315,11 @@ private fun MaintenanceRecordRow(
                 }
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)} · %s%s".format(currencySymbol, "%.2f".format(record.cost)),
+                    if (record.isOdometerOnlyEntry) {
+                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}"
+                    } else {
+                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)} · %s%s".format(currencySymbol, "%.2f".format(record.cost))
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -480,7 +487,11 @@ internal fun AddEditMaintenanceRecordSheet(
                 .verticalScrollbar(sheetScrollState),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.maint_add_title), style = MaterialTheme.typography.titleLarge)
+            val isEditingRecord = (initial != null) && (initial.id != 0L)
+            Text(
+                stringResource(if (isEditingRecord) R.string.maint_edit_title else R.string.maint_add_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
 
             Box(modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(
@@ -827,6 +838,35 @@ internal fun AddOdometerUpdateDialog(
     var date by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(value = false) }
     val focusManager = LocalFocusManager.current
+    val canonicalInput = mileage.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) }
+    val isBelowLatest = canonicalInput != null && OdometerReadings.isBelowLatest(canonicalInput, latestMileage)
+    var showLowerConfirm by remember { mutableStateOf(value = false) }
+
+    val save = {
+        val parsedDistance = mileage.parseToIntOrNull() ?: 0
+        val baseMileage = UnitConverter.canonicalMilesFromInput(parsedDistance, unitSystem)
+        val record = MaintenanceRecord(
+            vehicleId = 0L, // will be replaced in viewModel
+            date = date,
+            mileage = baseMileage,
+            description = ODOMETER_UPDATE_DESCRIPTION,
+            cost = 0.0,
+            category = MaintenanceCategory.OTHER,
+        )
+        onSave(record)
+    }
+
+    if (showLowerConfirm && canonicalInput != null && latestMileage != null) {
+        LowerOdometerConfirmDialog(
+            newReading = UnitConverter.formatDistance(canonicalInput, unitSystem),
+            latestReading = UnitConverter.formatDistance(latestMileage, unitSystem),
+            onConfirm = {
+                showLowerConfirm = false
+                save()
+            },
+            onDismiss = { showLowerConfirm = false },
+        )
+    }
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = date.toUtcDatePickerMillis())
@@ -883,25 +923,16 @@ internal fun AddOdometerUpdateDialog(
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
+                    supportingText = latestMileage?.takeIf { isBelowLatest }?.let { latest ->
+                        { LowerOdometerHint(UnitConverter.formatDistance(latest, unitSystem)) }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
         confirmButton = {
             Button(
-                onClick = {
-                    val parsedDistance = mileage.parseToIntOrNull() ?: 0
-                    val baseMileage = UnitConverter.canonicalMilesFromInput(parsedDistance, unitSystem)
-                    val record = MaintenanceRecord(
-                        vehicleId = 0L, // will be replaced in viewModel
-                        date = date,
-                        mileage = baseMileage,
-                        description = ODOMETER_UPDATE_DESCRIPTION,
-                        cost = 0.0,
-                        category = MaintenanceCategory.OTHER,
-                    )
-                    onSave(record)
-                },
+                onClick = { if (isBelowLatest) showLowerConfirm = true else save() },
                 enabled = mileage.isNotBlank()
             ) {
                 Text(stringResource(R.string.common_save))

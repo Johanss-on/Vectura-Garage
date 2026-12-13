@@ -12,6 +12,7 @@ import com.fearmikey.garage.data.local.entity.VehicleType
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
+import com.fearmikey.garage.ui.components.OdometerReadings
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.navigation.Destinations
 import com.fearmikey.garage.ui.util.UnitSystem
@@ -78,7 +79,11 @@ class MaintenanceTimelineViewModel @Inject constructor(
 
     fun clearFilters() = _filter.update { TimelineFilter() }
 
-    val latestMileage: StateFlow<Double?> = maintenanceRepository.getLatestMileageForVehicle(vehicleId)
+    /** Highest logged reading, or the vehicle's initial mileage while nothing has been logged. */
+    val latestMileage: StateFlow<Double?> = combine(
+        maintenanceRepository.getLatestMileageForVehicle(vehicleId),
+        vehicleRepository.getVehicleById(vehicleId),
+    ) { latest, vehicle -> OdometerReadings.knownMileage(latest, vehicle?.initialMileage) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun receiptFileFor(filename: String): File? = maintenanceRepository.imageFileFor(filename)
