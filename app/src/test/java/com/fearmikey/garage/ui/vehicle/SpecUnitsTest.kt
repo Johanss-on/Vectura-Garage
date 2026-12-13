@@ -8,7 +8,8 @@ class SpecUnitsTest {
 
     @Test
     fun displacement_commaDecimalGetsLitreUnitForCars() {
-        assertEquals("1,6 L", SpecUnits.formatDisplacement("1,6", isMotorcycle = false))
+        assertEquals("1,6 L", SpecUnits.formatDisplacement("1,6", isMotorcycle = false, locale = java.util.Locale.GERMANY))
+        assertEquals("1.6 L", SpecUnits.formatDisplacement("1,6", isMotorcycle = false, locale = java.util.Locale.US))
         assertEquals("1.8L", SpecUnits.formatDisplacement("1.8L", isMotorcycle = false))
     }
 

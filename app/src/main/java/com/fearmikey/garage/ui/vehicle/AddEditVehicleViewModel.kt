@@ -68,6 +68,10 @@ data class AddEditVehicleUiState(
     val deleteComplete: Boolean = false,
     /** Specs decoded alongside the last successful VIN decode; persisted once the vehicle is saved. */
     val pendingSpecs: VehicleSpecs? = null,
+    /** The VIN [pendingSpecs] (and the decoded trim/drivetrain/fuel type) belong to. */
+    val decodedVin: String? = null,
+    /** Non-blocking issues to confirm before saving (non-standard or duplicate VIN), or null. */
+    val saveCheck: VehicleSaveCheck? = null,
 ) {
     val imageFilename: String? get() = photos.firstOrNull()?.filename
     val imageFile: File? get() = photos.firstOrNull()?.file
@@ -97,6 +101,9 @@ class AddEditVehicleViewModel @Inject constructor(
 
     // Per-vehicle tab visibility isn't edited on this screen, so it must be carried over on save.
     private var originalHiddenTabs: String = ""
+
+    // The stored VIN when editing (blank for a new vehicle): decoded specs/trim are tied to it.
+    private var originalVin: String = ""
 
     /** Translated [res], or the English [fallback] when there's no context (unit tests). */
     private fun text(@StringRes res: Int, fallback: String, vararg args: Any): String =
@@ -132,6 +139,7 @@ class AddEditVehicleViewModel @Inject constructor(
                     }
                     originalImageFilenames = vehicle.photos.map { it.uri }
                     originalHiddenTabs = vehicle.hiddenTabs
+                    originalVin = vehicle.vin
                     val displayInitial = vehicle.initialMileage?.let { UnitConverter.displayDistanceValue(it, system) }?.toString().orEmpty()
                     val purchasePriceString = reg?.purchasePrice?.let {
                         if (it % 1.0 == 0.0) "%.0f".format(it) else "%.2f".format(it)
@@ -220,20 +228,26 @@ class AddEditVehicleViewModel @Inject constructor(
             _uiState.update { it.copy(isDecodingVin = true, vinDecodeError = null, vinDecodeWarning = null) }
             when (val result = vehicleRepository.decodeVin(vin)) {
                 is VinLookupResult.Success -> _uiState.update {
+                    // The VIN was edited again while this decode ran: its result is for another VIN.
+                    if (it.vin != vin) return@update it.copy(isDecodingVin = false)
+                    // A different VIN than the one the form's decoded values came from: blank
+                    // decoded fields clear the old vehicle's trim/drivetrain/fuel type.
+                    val replaceStale = VehicleFormRules.replacesStaleValues(it.decodedVin ?: originalVin, vin)
                     it.copy(
                         isDecodingVin = false,
                         year = result.info.year?.toString() ?: it.year,
                         make = result.info.make.ifBlank { it.make },
                         model = result.info.model.ifBlank { it.model },
-                        trim = result.info.trim.ifBlank { it.trim },
+                        trim = VehicleFormRules.decodedText(result.info.trim, it.trim, replaceStale),
                         vehicleType = result.info.vehicleType ?: it.vehicleType,
                         drivetrain = if (result.info.vehicleType == VehicleType.MOTORCYCLE) {
                             Drivetrain.UNKNOWN
                         } else {
-                            result.info.drivetrain ?: it.drivetrain
+                            result.info.drivetrain ?: if (replaceStale) Drivetrain.UNKNOWN else it.drivetrain
                         },
-                        fuelType = result.info.specs.fuelType?.ifBlank { it.fuelType } ?: it.fuelType,
+                        fuelType = VehicleFormRules.decodedText(result.info.specs.fuelType, it.fuelType, replaceStale),
                         pendingSpecs = result.info.specs,
+                        decodedVin = vin,
                         vinDecodeWarning = result.warningRes?.let { res -> text(res, result.warning.orEmpty()) }
                             ?: result.warning,
                     )
@@ -347,10 +361,24 @@ class AddEditVehicleViewModel @Inject constructor(
 
     fun onImageOffsetYChanged(offsetY: Float) = onImageOffsetYChanged(0, offsetY)
 
-    fun onSave() {
-        val state = _uiState.value
+    /**
+     * Saves the vehicle. A new or changed VIN that isn't 17 characters, or that another vehicle
+     * already uses, first shows [AddEditVehicleUiState.saveCheck]; [confirmed] = true (from
+     * "Save anyway") skips that check. Neither issue blocks saving: old cars and motorcycles can
+     * have shorter VINs.
+     */
+    fun onSave(confirmed: Boolean = false) {
+        val state = _uiState.value.copy(saveCheck = null)
         viewModelScope.launch {
-            _uiState.update { it.copy(isSaving = true) }
+            if (!confirmed) {
+                val vehicles = vehicleRepository.getAllVehicles().first()
+                val check = VehicleFormRules.saveCheckFor(state.vin, originalVin, vehicles, vehicleId)
+                if (check != null) {
+                    _uiState.update { it.copy(saveCheck = check) }
+                    return@launch
+                }
+            }
+            _uiState.update { it.copy(isSaving = true, saveCheck = null) }
             try {
                 val photo1 = state.photos.getOrNull(0)
                 val photo2 = state.photos.getOrNull(1)
@@ -390,10 +418,14 @@ class AddEditVehicleViewModel @Inject constructor(
                 val targetVehicleId = if (isEditing) vehicleId else newOrUpdatedId
 
                 val existingSpecs = if (isEditing) vehicleRepository.getVehicleSpecsOnce(targetVehicleId) else null
-                val baseSpecs = existingSpecs ?: state.pendingSpecs ?: VehicleSpecs(vehicleId = targetVehicleId)
-                val updatedSpecs = baseSpecs.copy(
+                val updatedSpecs = VehicleFormRules.specsToSave(
                     vehicleId = targetVehicleId,
-                    fuelType = state.fuelType.trim().takeIf { it.isNotBlank() },
+                    existing = existingSpecs,
+                    pending = state.pendingSpecs,
+                    pendingVin = state.decodedVin,
+                    originalVin = originalVin,
+                    currentVin = state.vin,
+                    fuelType = state.fuelType,
                 )
                 vehicleRepository.saveVehicleSpecs(targetVehicleId, updatedSpecs)
 
@@ -434,6 +466,8 @@ class AddEditVehicleViewModel @Inject constructor(
             }
         }
     }
+
+    fun onSaveCheckDismissed() = _uiState.update { it.copy(saveCheck = null) }
 
     fun onDeleteVehicle() {
         if (!isEditing) return

@@ -82,6 +82,13 @@ private fun MaintenanceRecord.matchesQuery(needle: String): Boolean =
 internal const val ODOMETER_UPDATE_DESCRIPTION = "Odometer Update"
 
 /**
+ * A mileage-only entry (widget/LubeLogger odometer check-in or Timeline odometer update) with no
+ * cost: the Timeline shows its reading without a meaningless "$0.00".
+ */
+val MaintenanceRecord.isOdometerOnlyEntry: Boolean
+    get() = cost == 0.0 && (isOdometerCheckIn || (taskName == null && description == ODOMETER_UPDATE_DESCRIPTION))
+
+/**
  * Whether this record is an automatic/bookkeeping entry rather than real maintenance work:
  * odometer check-ins (widget/LubeLogger), Timeline odometer updates, and OBD2 scan/clear logs.
  */

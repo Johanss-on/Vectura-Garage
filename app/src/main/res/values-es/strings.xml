@@ -440,6 +440,24 @@
 
     <!-- Vehicle Card -->
     <string name="vehicle_card_no_mileage">Sin kilometraje</string>
+    <!-- vehicle-fixes -->
+    <string name="tab_charging">Carga</string>
+    <string name="cost_charging_spent">Gasto en carga</string>
+    <plurals name="cost_charging_sessions">
+        <item quantity="one">%d sesión de carga</item>
+        <item quantity="many">%d sesiones de carga</item>
+        <item quantity="other">%d sesiones de carga</item>
+    </plurals>
+    <string name="maint_edit_title">Editar registro de mantenimiento</string>
+    <string name="vehicle_vin_nonstandard_hint">Los VIN estándar tienen %1$d caracteres (este tiene %2$d). Los vehículos antiguos pueden tener menos.</string>
+    <string name="vehicle_save_check_title">Revisa el VIN</string>
+    <string name="vehicle_save_check_vin_length">Este VIN tiene %1$d caracteres; los VIN estándar tienen %2$d. Es normal en algunos coches y motos antiguos.</string>
+    <string name="vehicle_save_check_vin_duplicate">Tu %1$s ya tiene este VIN.</string>
+    <string name="vehicle_save_anyway">Guardar igualmente</string>
+    <string name="odo_lower_hint">Inferior a la última lectura (%1$s)</string>
+    <string name="odo_lower_title">Inferior a la última lectura</string>
+    <string name="odo_lower_message">%1$s es inferior a la última lectura de %2$s. ¿Guardar igualmente?</string>
+    <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
     <string name="specs_empty_message">No hay especificaciones aún.\nToca el botón de editar para añadirlas o decodifica el VIN en la pantalla Editar.</string>

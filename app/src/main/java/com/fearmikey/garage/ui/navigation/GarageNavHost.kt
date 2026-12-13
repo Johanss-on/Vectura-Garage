@@ -9,6 +9,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -102,9 +103,15 @@ fun GarageNavHost(
         )
     }
 
-    val startDestination = if (isOnboardingCompleted) Destinations.DASHBOARD else Destinations.STARTUP
+    // Fixed for the lifetime of this host: finishing onboarding flips isOnboardingCompleted, and a
+    // new startDestination would rebuild the graph and drop the Add Vehicle screen that
+    // "Add my first vehicle" just opened (back to an empty dashboard).
+    val startDestination = remember { startDestinationFor(isOnboardingCompleted) }
 
-    SharedTransitionLayout {
+    // Edge-to-edge + adjustResize: the window no longer pans for the keyboard (which pushed top
+    // app bars off screen), so every screen is laid out above the keyboard instead. Bottom sheets
+    // and dialogs are separate windows and pad for the keyboard themselves.
+    SharedTransitionLayout(modifier = Modifier.fillMaxSize().imePadding()) {
         NavHost(
             navController = navController,
             startDestination = startDestination,
@@ -285,3 +292,7 @@ fun GarageNavHost(
         }
     }
 }
+
+/** The graph's start: onboarding until it has been completed once, then the dashboard. */
+internal fun startDestinationFor(onboardingCompleted: Boolean): String =
+    if (onboardingCompleted) Destinations.DASHBOARD else Destinations.STARTUP

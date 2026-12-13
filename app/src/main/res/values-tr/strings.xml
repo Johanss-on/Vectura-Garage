@@ -438,6 +438,23 @@
 
     <!-- Vehicle Card -->
     <string name="vehicle_card_no_mileage">Kilometre verisi yok</string>
+    <!-- vehicle-fixes -->
+    <string name="tab_charging">Şarj</string>
+    <string name="cost_charging_spent">Şarj harcaması</string>
+    <plurals name="cost_charging_sessions">
+        <item quantity="one">%d şarj</item>
+        <item quantity="other">%d şarj</item>
+    </plurals>
+    <string name="maint_edit_title">Bakım kaydını düzenle</string>
+    <string name="vehicle_vin_nonstandard_hint">Standart VIN\'ler %1$d karakterdir (bu %2$d karakter). Eski araçlarda daha kısa olabilir.</string>
+    <string name="vehicle_save_check_title">VIN\'i kontrol edin</string>
+    <string name="vehicle_save_check_vin_length">Bu VIN %1$d karakter; standart VIN\'ler %2$d karakterdir. Bazı eski otomobil ve motosikletlerde bu normaldir.</string>
+    <string name="vehicle_save_check_vin_duplicate">%1$s aracınızda bu VIN zaten var.</string>
+    <string name="vehicle_save_anyway">Yine de kaydet</string>
+    <string name="odo_lower_hint">Son okumadan düşük (%1$s)</string>
+    <string name="odo_lower_title">Son okumadan düşük</string>
+    <string name="odo_lower_message">%1$s, son okuma olan %2$s değerinden düşük. Yine de kaydedilsin mi?</string>
+    <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
     <string name="specs_empty_message">Henüz teknik özellik yok.\nEklemek için düzenle düğmesine dokunun veya VIN numarasını Düzenle ekranında çözün.</string>

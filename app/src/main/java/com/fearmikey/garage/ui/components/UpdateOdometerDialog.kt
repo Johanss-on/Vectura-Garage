@@ -58,7 +58,9 @@ fun UpdateOdometerDialog(
     }
 
     val latestMileageFlow = remember(selectedVehicle.id) { getLatestMileageFlow(selectedVehicle.id) }
-    val currentMileage by latestMileageFlow.collectAsStateWithLifecycle(initialValue = null)
+    val latestReading by latestMileageFlow.collectAsStateWithLifecycle(initialValue = null)
+    // Falls back to the vehicle's initial mileage while nothing has been logged yet.
+    val currentMileage = OdometerReadings.knownMileage(latestReading, selectedVehicle.initialMileage)
 
     val displayCurrentMileage = currentMileage?.let {
         UnitConverter.displayDistanceValue(it, unitSystem)
@@ -73,6 +75,33 @@ fun UpdateOdometerDialog(
 
     val numericInput = mileageInput.parseToIntOrNull()
     val canSave = (numericInput != null) && (numericInput > 0)
+    val canonicalInput = numericInput?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) }
+    val isBelowLatest = canonicalInput != null && OdometerReadings.isBelowLatest(canonicalInput, currentMileage)
+    var showLowerConfirm by remember { mutableStateOf(false) }
+
+    val save = {
+        val input = mileageInput.parseToIntOrNull() ?: 0
+        val canonicalMileage = UnitConverter.canonicalMilesFromInput(input, unitSystem)
+        onSave(
+            selectedVehicle.id,
+            canonicalMileage,
+            selectedDate,
+            // Stays English: LubeLoggerMapper uses this exact text to recognise odometer check-ins.
+            notesInput.ifBlank { "Odometer check-in" },
+        )
+    }
+
+    if (showLowerConfirm && currentMileage != null && canonicalInput != null) {
+        LowerOdometerConfirmDialog(
+            newReading = UnitConverter.formatDistance(canonicalInput, unitSystem),
+            latestReading = UnitConverter.formatDistance(currentMileage, unitSystem),
+            onConfirm = {
+                showLowerConfirm = false
+                save()
+            },
+            onDismiss = { showLowerConfirm = false },
+        )
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -138,6 +167,9 @@ fun UpdateOdometerDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     visualTransformation = com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation(),
                     singleLine = true,
+                    supportingText = currentMileage?.takeIf { isBelowLatest }?.let { latest ->
+                        { LowerOdometerHint(UnitConverter.formatDistance(latest, unitSystem)) }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                 )
 
@@ -164,17 +196,7 @@ fun UpdateOdometerDialog(
         },
         confirmButton = {
             TextButton(
-                onClick = {
-                    val input = mileageInput.parseToIntOrNull() ?: 0
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(input, unitSystem)
-                    onSave(
-                        selectedVehicle.id,
-                        canonicalMileage,
-                        selectedDate,
-                        // Stays English: LubeLoggerMapper uses this exact text to recognise odometer check-ins.
-                        notesInput.ifBlank { "Odometer check-in" },
-                    )
-                },
+                onClick = { if (isBelowLatest) showLowerConfirm = true else save() },
                 enabled = canSave,
             ) {
                 Text(stringResource(R.string.common_save))
@@ -184,6 +206,36 @@ fun UpdateOdometerDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.common_cancel))
             }
+        },
+    )
+}
+
+/** Inline note under a reading lower than the vehicle's latest one ([latestReading] is formatted). */
+@Composable
+internal fun LowerOdometerHint(latestReading: String) {
+    Text(
+        stringResource(R.string.odo_lower_hint, latestReading),
+        color = MaterialTheme.colorScheme.error,
+    )
+}
+
+/** Asks before saving a reading lower than the latest one; the user may still save it (e.g. a typo fix or an old receipt). */
+@Composable
+internal fun LowerOdometerConfirmDialog(
+    newReading: String,
+    latestReading: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.odo_lower_title)) },
+        text = { Text(stringResource(R.string.odo_lower_message, newReading, latestReading)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text(stringResource(R.string.vehicle_save_anyway)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }
