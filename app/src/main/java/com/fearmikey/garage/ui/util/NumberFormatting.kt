@@ -4,10 +4,63 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
+import java.text.DecimalFormat
+import java.text.NumberFormat
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /** Formats a raw mileage value for display with thousands separators, e.g. "15,230". */
 fun Int.toDisplayMileage(): String = "%,d".format(this)
+
+/**
+ * Money for display in the app's language, with the user's chosen currency symbol placed and
+ * separated the way that language does it: "$1,560.00" (English), "1.560,00 €" (German),
+ * "1 560,00 €" (French). Display only: stored values, CSV/PDF data exports and sync keep plain
+ * numbers. [locale] defaults to the current app language (read on every call).
+ */
+fun formatMoney(
+    amount: Double,
+    currencySymbol: String,
+    minFractionDigits: Int = 2,
+    maxFractionDigits: Int = minFractionDigits,
+    locale: Locale = Locale.getDefault(),
+): String {
+    // No symbol (e.g. a chart axis): just the number, without a dangling separator space.
+    if (currencySymbol.isBlank()) return formatDecimal(amount, minFractionDigits, maxFractionDigits, locale)
+    val format = NumberFormat.getCurrencyInstance(locale)
+    format.minimumFractionDigits = minFractionDigits
+    format.maximumFractionDigits = maxOf(minFractionDigits, maxFractionDigits)
+    if (format !is DecimalFormat) {
+        return currencySymbol + formatDecimal(amount, minFractionDigits, maxFractionDigits, locale)
+    }
+    val symbols = format.decimalFormatSymbols
+    symbols.currencySymbol = currencySymbol
+    format.decimalFormatSymbols = symbols
+    return format.format(amount)
+}
+
+/** A price per unit, e.g. "$0.725/mi" or "0,4505 €/km"; prices keep 3 decimals by default. */
+fun formatMoneyPerUnit(
+    amount: Double,
+    currencySymbol: String,
+    unit: String,
+    minFractionDigits: Int = 3,
+    maxFractionDigits: Int = minFractionDigits,
+    locale: Locale = Locale.getDefault(),
+): String = "${formatMoney(amount, currencySymbol, minFractionDigits, maxFractionDigits, locale)}/$unit"
+
+/** A plain number with the language's grouping and decimal separators, e.g. "1,234.5" / "1.234,5". */
+fun formatDecimal(
+    value: Double,
+    minFractionDigits: Int,
+    maxFractionDigits: Int = minFractionDigits,
+    locale: Locale = Locale.getDefault(),
+): String {
+    val format = NumberFormat.getNumberInstance(locale)
+    format.minimumFractionDigits = minFractionDigits
+    format.maximumFractionDigits = maxOf(minFractionDigits, maxFractionDigits)
+    return format.format(value)
+}
 
 /**
  * Parses a string to a [Double] accepting both dot ('.') and comma (',') as decimal separators,

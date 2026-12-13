@@ -1,5 +1,6 @@
 package com.fearmikey.garage.widget
 
+import com.fearmikey.garage.ui.util.formatMoney
 import android.content.Context
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
@@ -182,7 +183,7 @@ internal class WidgetDataLoader(private val context: Context) {
     }
 
     private fun activityLine(date: Long, cost: Double, currency: AppCurrency): String =
-        listOfNotNull(date.toDisplayDate(), cost.takeIf { it > 0.0 }?.let { "%s%.2f".format(currency.symbol, it) })
+        listOfNotNull(date.toDisplayDate(), cost.takeIf { it > 0.0 }?.let { formatMoney(it, currency.symbol) })
             .joinToString(" · ")
 
     private fun dueText(status: ReminderStatus, delta: DueDelta, nextDueDate: Long?, unitSystem: UnitSystem): String {

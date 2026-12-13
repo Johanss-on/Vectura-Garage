@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.cost
 
+import com.fearmikey.garage.ui.util.formatMoneyPerUnit
 import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import com.fearmikey.garage.R
@@ -262,7 +263,7 @@ class CostOfOwnershipViewModel @Inject constructor(
                     titleRes = R.string.cost_fuel_fillup,
                     cost = record.totalCost,
                     mileage = record.mileage,
-                    detail = "%.1f %s @ %s%.2f/%s".format(displayVolume, volumeUnit, currency.symbol, displayPrice, volumeUnit),
+                    detail = "%.1f %s @ %s".format(displayVolume, volumeUnit, formatMoneyPerUnit(displayPrice, currency.symbol, volumeUnit, 2)),
                 )
             }.toList()
             categoryItems.add(

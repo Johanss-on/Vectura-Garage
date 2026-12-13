@@ -1,5 +1,8 @@
 package com.fearmikey.garage.ui.vehicle
 
+import androidx.compose.ui.text.style.TextOverflow
+import com.fearmikey.garage.ui.util.calendarDaysUntil
+import com.fearmikey.garage.ui.util.formatMoney
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -206,8 +209,10 @@ private fun RegistrationInsuranceContent(
                 .padding(innerPadding),
         ) {
             if (!hasData) {
+                // Keep the text clear of the three stacked buttons in the bottom-right corner.
                 EmptyState(
                     message = stringResource(R.string.doc_empty_message),
+                    modifier = Modifier.padding(bottom = DOCUMENTS_FAB_STACK_CLEARANCE),
                     icon = Icons.AutoMirrored.Filled.Assignment,
                 )
             } else {
@@ -218,7 +223,7 @@ private fun RegistrationInsuranceContent(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScrollbar(listState),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 88.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = DOCUMENTS_FAB_STACK_CLEARANCE),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     if (record != null) {
@@ -508,7 +513,7 @@ private fun RegistrationCard(
                 InfoRow(
                     icon = Icons.Default.CreditCard,
                     label = stringResource(R.string.doc_renewal_fee),
-                    value = "%s%.2f".format(currencySymbol, fee),
+                    value = formatMoney(fee, currencySymbol),
                     isCopyable = false,
                 )
             }
@@ -987,7 +992,7 @@ private fun InsuranceCard(
                 InfoRow(
                     icon = Icons.Default.CreditCard,
                     label = stringResource(R.string.doc_premium),
-                    value = "%s%.2f".format(currencySymbol, premium),
+                    value = formatMoney(premium, currencySymbol),
                     isCopyable = false,
                 )
             }
@@ -1092,7 +1097,7 @@ private fun PurchaseCard(
                 InfoRow(
                     icon = Icons.Default.Payments,
                     label = stringResource(R.string.vehicle_purchase_price),
-                    value = "%s%.2f".format(currencySymbol, price),
+                    value = formatMoney(price, currencySymbol),
                     isCopyable = false,
                 )
             }
@@ -1276,12 +1281,18 @@ internal fun InfoRow(
     }
 }
 
+/**
+ * Space under the Documents list so its end scrolls clear of the FAB stack: FAB 56 dp + two small
+ * FABs 40 dp with 8 dp gaps + the 16 dp Scaffold margin = 168 dp, plus 16 dp breathing room.
+ */
+private val DOCUMENTS_FAB_STACK_CLEARANCE = 184.dp
+
 @Composable
 internal fun ExpirationStatusChip(expirationDate: Long?) {
     if (expirationDate == null) return
 
-    val now = System.currentTimeMillis()
-    val daysLeft = TimeUnit.MILLISECONDS.toDays(expirationDate - now)
+    // Calendar days in the device time zone, not 24-hour blocks (those came out one day short).
+    val daysLeft = calendarDaysUntil(expirationDate, System.currentTimeMillis())
 
     val (label, color) = when {
         daysLeft < 0 -> stringResource(R.string.doc_status_expired, -daysLeft) to StatusOverdue
@@ -1292,7 +1303,16 @@ internal fun ExpirationStatusChip(expirationDate: Long?) {
     AssistChip(
         onClick = {},
         enabled = false,
-        label = { Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) },
+        label = {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         leadingIcon = {
             Box(
                 modifier = Modifier

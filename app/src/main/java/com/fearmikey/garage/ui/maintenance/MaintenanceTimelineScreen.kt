@@ -95,6 +95,7 @@ import com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.formatTaskName
+import com.fearmikey.garage.ui.util.isUnchangedEdit
 import com.fearmikey.garage.ui.util.localizedTaskName
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import com.fearmikey.garage.ui.util.parseToIntOrNull
@@ -751,8 +752,10 @@ internal fun AddEditMaintenanceRecordSheet(
             Button(
                 onClick = {
                     val inputMileage = mileage.parseToIntOrNull() ?: 0
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem)
-                    onSave(
+                    // Unchanged fields keep their stored values (no unit-rounding drift).
+                    val stored = initial?.takeIf { it.id != 0L }
+                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, stored?.mileage)
+                    val edited =
                         MaintenanceRecord(
                             id = initial?.id ?: 0,
                             vehicleId = initial?.vehicleId ?: 0,
@@ -765,16 +768,16 @@ internal fun AddEditMaintenanceRecordSheet(
                             notes = notes.trimEnd(),
                             attachments = keptAttachments,
                             isDeferred = isDeferred,
-                            deferredMiles = deferredMiles.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) },
+                            deferredMiles = deferredMiles.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, stored?.deferredMiles) },
                             deferredMonths = deferredMonths.parseToIntOrNull(),
                             lubeLoggerId = initial?.lubeLoggerId,
                             lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
                             lubeLoggerRecordType = initial?.lubeLoggerRecordType,
                             lubeLoggerFileLocations = initial?.lubeLoggerFileLocations.orEmpty(),
-                        ),
-                        pickedFiles,
-                        removedAttachments,
-                    )
+                        )
+                    val unchanged = pickedFiles.isEmpty() && removedAttachments.isEmpty() &&
+                        isUnchangedEdit(stored, edited) { it.copy(uuid = "", updatedAt = 0L) }
+                    if (unchanged) onDismiss() else onSave(edited, pickedFiles, removedAttachments)
                 },
                 enabled = canSave,
                 modifier = Modifier.fillMaxWidth(),

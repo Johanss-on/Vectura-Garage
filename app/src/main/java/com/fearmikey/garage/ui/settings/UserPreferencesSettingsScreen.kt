@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.settings
 
+import com.fearmikey.garage.ui.util.formatMoneyPerUnit
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -153,8 +154,8 @@ fun UserPreferencesSettingsScreen(
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.prefs_mileage_rate_title)) },
                     supportingContent = {
-                        val rate = uiState.mileageReimbursementRate.toBigDecimal().stripTrailingZeros().toPlainString()
-                        Text(stringResource(R.string.prefs_mileage_rate_summary, "$currencySymbol$rate/$distanceUnit"))
+                        val rate = formatMoneyPerUnit(uiState.mileageReimbursementRate, currencySymbol, distanceUnit, 2, 4)
+                        Text(stringResource(R.string.prefs_mileage_rate_summary, rate))
                     },
                     leadingContent = { Icon(Icons.Filled.Commute, contentDescription = null) },
                     modifier = Modifier

@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.maintenance.export
 
+import com.fearmikey.garage.ui.util.formatMoney
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -226,7 +227,7 @@ fun MaintenanceExportScreen(
                         ) {
                             Text(stringResource(R.string.export_total_investment), style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                text = "%s%.2f".format(uiState.currencySymbol, uiState.totalCareInvestment),
+                                text = formatMoney(uiState.totalCareInvestment, uiState.currencySymbol),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -260,7 +261,7 @@ fun MaintenanceExportScreen(
                                         R.plurals.export_mods_items,
                                         uiState.modificationRecords.size,
                                         uiState.modificationRecords.size,
-                                        "%s%.2f".format(uiState.currencySymbol, uiState.totalModificationCost),
+                                        formatMoney(uiState.totalModificationCost, uiState.currencySymbol),
                                     ),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Medium,
@@ -1005,17 +1006,17 @@ suspend fun generatePdf(
         color = colorSlate900
         isAntiAlias = true
     }
-    canvas.drawText("%s%.2f".format(currencySymbol, totalCareInvestment), mX, yPos + 48f, totalValPaint)
+    canvas.drawText(formatMoney(totalCareInvestment, currencySymbol), mX, yPos + 48f, totalValPaint)
 
     mX += metricWidth
     canvas.drawText(fit(str(R.string.pdf_maintenance_care), labelPaint, metricTextWidth), mX, yPos + 32f, labelPaint)
-    canvas.drawText("%s%.2f".format(currencySymbol, totalMaintCost), mX, yPos + 47f, valueBoldPaint)
+    canvas.drawText(formatMoney(totalMaintCost, currencySymbol), mX, yPos + 47f, valueBoldPaint)
     val recordsLogged = plural(R.plurals.pdf_records_logged, maintenanceRecords.size, maintenanceRecords.size)
     canvas.drawText(fit(recordsLogged, metricSubPaint, metricTextWidth), mX, yPos + 58f, metricSubPaint)
 
     mX += metricWidth
     canvas.drawText(fit(str(R.string.pdf_upgrades_mods), labelPaint, metricTextWidth), mX, yPos + 32f, labelPaint)
-    canvas.drawText("%s%.2f".format(currencySymbol, totalModCost), mX, yPos + 47f, valueBoldPaint)
+    canvas.drawText(formatMoney(totalModCost, currencySymbol), mX, yPos + 47f, valueBoldPaint)
     val itemsInstalled = plural(R.plurals.pdf_installed_items, modificationRecords.size, modificationRecords.size)
     canvas.drawText(fit(itemsInstalled, metricSubPaint, metricTextWidth), mX, yPos + 58f, metricSubPaint)
 
@@ -1208,7 +1209,7 @@ suspend fun generatePdf(
             canvas.drawText(fit(mod.title, valueBoldPaint, 154f), marginLeft + 70f, yPos + 10f, valueBoldPaint)
             canvas.drawText(fit(str(mod.category.labelRes), valueNormalPaint, 86f), marginLeft + 230f, yPos + 10f, valueNormalPaint)
             canvas.drawText(fit(mod.description, valueNormalPaint, 164f), marginLeft + 320f, yPos + 10f, valueNormalPaint)
-            val costStr = "%s%.2f".format(currencySymbol, mod.cost)
+            val costStr = formatMoney(mod.cost, currencySymbol)
             canvas.drawText(costStr, marginRight - 48f, yPos + 10f, valueBoldPaint)
 
             yPos += 18f
@@ -1277,7 +1278,7 @@ suspend fun generatePdf(
             canvas.drawText(UnitConverter.formatDistance(entry.mileage, unitSystem), marginLeft + 72f, yPos + 10f, valueNormalPaint)
             canvas.drawText(fit(entry.type, valueNormalPaint, 83f), marginLeft + 138f, yPos + 10f, valueNormalPaint)
             canvas.drawText(fit(entry.details, valueNormalPaint, 240f), marginLeft + 225f, yPos + 10f, valueNormalPaint)
-            val costStr = "%s%.2f".format(currencySymbol, entry.cost)
+            val costStr = formatMoney(entry.cost, currencySymbol)
             canvas.drawText(costStr, marginRight - 8f, yPos + 10f, rightCostPaint)
             yPos += 18f
         }
@@ -1383,7 +1384,7 @@ suspend fun generatePdf(
                 staticLayout.draw(this)
             }
 
-            val costStr = "%s%.2f".format(currencySymbol, record.cost)
+            val costStr = formatMoney(record.cost, currencySymbol)
             canvas.drawText(costStr, marginRight - 8f, yPos + 11f, rightCostPaint)
 
             yPos += rowHeight

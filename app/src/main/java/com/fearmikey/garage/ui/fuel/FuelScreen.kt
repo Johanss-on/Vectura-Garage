@@ -1,6 +1,5 @@
 package com.fearmikey.garage.ui.fuel
 
-import kotlin.math.roundToInt
 import java.util.Locale
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -110,7 +109,11 @@ import com.fearmikey.garage.ui.theme.FuelWorstOnContainerLight
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.SampleData
 import com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation
+import com.fearmikey.garage.ui.components.ChipLabel
 import com.fearmikey.garage.ui.util.UnitConverter
+import com.fearmikey.garage.ui.util.formatMoney
+import com.fearmikey.garage.ui.util.formatMoneyPerUnit
+import com.fearmikey.garage.ui.util.saveIfChanged
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
@@ -461,7 +464,7 @@ private fun ChargingSummaryCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = "%s%.2f".format(currencySymbol, totalSpent),
+                    text = formatMoney(totalSpent, currencySymbol),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -573,6 +576,7 @@ private fun BatteryHealthCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChargingRecordRow(
     record: ChargingRecord,
@@ -613,7 +617,11 @@ private fun ChargingRecordRow(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                // FlowRow: chips move to the next line instead of squeezing to one letter per line.
+                FlowRow(
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     Text(
                         "%.2f kWh".format(record.kwhAdded),
                         style = MaterialTheme.typography.titleMedium,
@@ -621,12 +629,12 @@ private fun ChargingRecordRow(
                     AssistChip(
                         onClick = {},
                         enabled = false,
-                        label = { Text(record.chargerSpeed.label()) },
+                        label = { ChipLabel(record.chargerSpeed.label()) },
                     )
                     AssistChip(
                         onClick = {},
                         enabled = false,
-                        label = { Text(record.vendor.ifBlank { record.vendorType.label() }) },
+                        label = { ChipLabel(record.vendor.ifBlank { record.vendorType.label() }) },
                     )
                 }
                 Text(
@@ -637,7 +645,7 @@ private fun ChargingRecordRow(
                 Text(
                     stringResource(
                         R.string.fuel_total_line,
-                        "%s%.2f".format(currencySymbol, record.totalCost),
+                        formatMoney(record.totalCost, currencySymbol),
                         "%d%% → %d%%".format(record.batteryPercentStart, record.batteryPercentEnd),
                     ),
                     style = MaterialTheme.typography.bodyMedium,
@@ -666,7 +674,7 @@ private fun ChargingRecordRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun AddEditChargingRecordSheet(
     onDismiss: () -> Unit,
@@ -810,23 +818,23 @@ internal fun AddEditChargingRecordSheet(
             )
 
             Text(stringResource(R.string.fuel_charger_speed), style = MaterialTheme.typography.labelMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChargerSpeed.entries.forEach { speed ->
                     FilterChip(
                         selected = chargerSpeed == speed,
                         onClick = { chargerSpeed = speed },
-                        label = { Text(speed.label()) },
+                        label = { ChipLabel(speed.label()) },
                     )
                 }
             }
 
             Text(stringResource(R.string.fuel_location_vendor), style = MaterialTheme.typography.labelMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChargerVendorType.entries.forEach { type ->
                     FilterChip(
                         selected = vendorType == type,
                         onClick = { vendorType = type },
-                        label = { Text(type.label()) },
+                        label = { ChipLabel(type.label()) },
                     )
                 }
             }
@@ -950,14 +958,21 @@ internal fun AddEditChargingRecordSheet(
             Button(
                 onClick = {
                     val inputMileage = mileage.parseToIntOrNull() ?: 0
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem)
+                    // Unchanged fields keep their stored values (no unit-rounding drift).
+                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
                     val canonicalKwh = kwhValue ?: 0.0
                     val finalTotalCost = totalCostValue ?: 0.0
                     val inputEstRange = estRange100.parseToIntOrNull()
-                    val canonicalEstRange = inputEstRange?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) }
+                    val canonicalEstRange = inputEstRange?.let {
+                        UnitConverter.canonicalWholeMilesFromInput(it, unitSystem, initial?.estimatedRangeAt100)
+                    }
 
-                    onSave(
-                        ChargingRecord(
+                    saveIfChanged(
+                        initial = initial?.takeIf { it.id != 0L },
+                        normalize = { it.copy(uuid = "", updatedAt = 0L) },
+                        onSave = onSave,
+                        onUnchanged = onDismiss,
+                        edited = ChargingRecord(
                             id = initial?.id ?: 0,
                             vehicleId = initial?.vehicleId ?: 0,
                             date = date,
@@ -969,10 +984,10 @@ internal fun AddEditChargingRecordSheet(
                             totalCost = finalTotalCost,
                             vendor = vendorName,
                             vendorType = vendorType,
-                            estimatedRangeAt100 = canonicalEstRange?.roundToInt(),
+                            estimatedRangeAt100 = canonicalEstRange,
                             lubeLoggerId = initial?.lubeLoggerId,
                             lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
-                        )
+                        ),
                     )
                 },
                 enabled = canSave,
@@ -1078,7 +1093,7 @@ private fun FuelSummaryCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = "%s%.2f".format(currencySymbol, totalSpent),
+                    text = formatMoney(totalSpent, currencySymbol),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -1120,6 +1135,7 @@ private fun MpgStatBox(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FuelRecordRow(
     record: FuelRecord,
@@ -1167,16 +1183,20 @@ private fun FuelRecordRow(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // FlowRow: chips move to the next line instead of squeezing to one letter per line.
+                FlowRow(
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(
                         UnitConverter.formatVolume(record.gallons, unitSystem),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     fuelGradeLabel(record.fuelGrade)?.let { grade ->
-                        AssistChip(onClick = {}, enabled = false, label = { Text(grade) })
+                        AssistChip(onClick = {}, enabled = false, label = { ChipLabel(grade) })
                     }
                     if (!record.isFullTank) {
-                        AssistChip(onClick = {}, enabled = false, label = { Text(stringResource(R.string.fuel_partial)) })
+                        AssistChip(onClick = {}, enabled = false, label = { ChipLabel(stringResource(R.string.fuel_partial)) })
                     }
                 }
                 if (record.missedFuelUp) {
@@ -1194,7 +1214,7 @@ private fun FuelRecordRow(
                 Text(
                     stringResource(
                         R.string.fuel_total_line,
-                        "%s%.2f".format(currencySymbol, record.totalCost),
+                        formatMoney(record.totalCost, currencySymbol),
                         UnitConverter.formatPricePerVolume(record.pricePerGallon, unitSystem, currencySymbol),
                     ),
                     style = MaterialTheme.typography.bodyMedium,
@@ -1302,7 +1322,7 @@ internal fun AddEditFuelRecordSheet(
     }
     var gallons by remember {
         mutableStateOf(
-            initial?.let { "%.3f".format(UnitConverter.displayVolumeValue(it.gallons, unitSystem)) }.orEmpty()
+            initial?.let { UnitConverter.volumeInputText(it.gallons, unitSystem) }.orEmpty()
         )
     }
     var totalCost by remember { mutableStateOf(initial?.totalCost?.toString().orEmpty()) }
@@ -1426,7 +1446,7 @@ internal fun AddEditFuelRecordSheet(
                 supportingText = {
                     if ((gallonsValue != null) && (gallonsValue > 0.0) && (totalCostValue != null)) {
                         val unitLabel = unitSystem.volumeUnit
-                        Text("%s%.3f / %s".format(currencySymbol, totalCostValue / gallonsValue, unitLabel))
+                        Text(formatMoneyPerUnit(totalCostValue / gallonsValue, currencySymbol, unitLabel))
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
@@ -1533,7 +1553,7 @@ internal fun AddEditFuelRecordSheet(
                             selectedGrade = if (selectedGrade == grade) null else grade
                             isCustomGrade = false
                         },
-                        label = { Text(grade.label()) },
+                        label = { ChipLabel(grade.label()) },
                     )
                 }
                 FilterChip(
@@ -1603,19 +1623,29 @@ internal fun AddEditFuelRecordSheet(
             Button(
                 onClick = {
                     val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem)
+                    // Unchanged fields keep their stored values (no unit-rounding drift).
+                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
                     val inputGallons = gallonsValue ?: 0.0
-                    val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem)
+                    val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem, initial?.gallons)
                     val finalTotalCost = totalCostValue ?: 0.0
-                    onSave(
-                        FuelRecord(
+                    val pricePerGallon = when {
+                        (initial != null) && (canonicalGallons == initial.gallons) && (finalTotalCost == initial.totalCost) -> initial.pricePerGallon
+                        canonicalGallons > 0.0 -> finalTotalCost / canonicalGallons
+                        else -> 0.0
+                    }
+                    saveIfChanged(
+                        initial = initial?.takeIf { it.id != 0L },
+                        normalize = { it.copy(uuid = "", updatedAt = 0L) },
+                        onSave = onSave,
+                        onUnchanged = onDismiss,
+                        edited = FuelRecord(
                             id = initial?.id ?: 0,
                             vehicleId = initial?.vehicleId ?: 0,
                             date = date,
                             mileage = canonicalMileage,
                             gallons = canonicalGallons,
                             totalCost = finalTotalCost,
-                            pricePerGallon = if (canonicalGallons > 0.0) finalTotalCost / canonicalGallons else 0.0,
+                            pricePerGallon = pricePerGallon,
                             isFullTank = isFullTank,
                             missedFuelUp = missedFuelUp,
                             lubeLoggerId = initial?.lubeLoggerId,
@@ -1624,7 +1654,7 @@ internal fun AddEditFuelRecordSheet(
                                 isCustomGrade -> customGrade.trim().takeIf { it.isNotEmpty() }
                                 else -> selectedGrade?.name
                             },
-                        )
+                        ),
                     )
                 },
                 enabled = canSave,

@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.mod
 
+import com.fearmikey.garage.ui.util.formatMoney
 import android.net.Uri
 import android.widget.Toast
 import com.fearmikey.garage.util.UrlLauncher
@@ -324,7 +325,7 @@ private fun ModsSummaryHeader(
                 )
                 if (totalCost > 0) {
                     Text(
-                        text = stringResource(R.string.mods_total_spent, "%s%.2f".format(currencySymbol, totalCost)),
+                        text = stringResource(R.string.mods_total_spent, formatMoney(totalCost, currencySymbol)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.SemiBold,
@@ -477,7 +478,7 @@ private fun ModGridCard(
                 if (mod.cost > 0) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "%s%.2f".format(currencySymbol, mod.cost),
+                        text = formatMoney(mod.cost, currencySymbol),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -598,7 +599,7 @@ private fun ModCard(
 
                     if (mod.cost > 0) {
                         Text(
-                            text = "%s%.2f".format(currencySymbol, mod.cost),
+                            text = formatMoney(mod.cost, currencySymbol),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
@@ -1199,7 +1200,7 @@ private fun ViewModSheet(
                 )
 
                 if (mod.cost > 0) {
-                    val costText = "%s%.2f".format(currencySymbol, mod.cost)
+                    val costText = formatMoney(mod.cost, currencySymbol)
                     Text(
                         text = costText,
                         style = MaterialTheme.typography.titleMedium,

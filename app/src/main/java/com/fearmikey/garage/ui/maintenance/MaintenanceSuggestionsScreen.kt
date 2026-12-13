@@ -575,7 +575,7 @@ private fun AddCustomMaintenanceRuleSheet(
             Button(
                 onClick = {
                     val inputMiles = intervalMiles.filter(Char::isDigit).toIntOrNull()
-                    val canonicalIntervalMiles = inputMiles?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) }
+                    val canonicalIntervalMiles = inputMiles?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initialRule?.intervalMiles) }
                     onSave(
                         CustomMaintenanceRule(
                             vehicleId = 0,

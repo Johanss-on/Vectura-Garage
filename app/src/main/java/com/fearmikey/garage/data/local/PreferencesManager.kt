@@ -15,6 +15,7 @@ import com.fearmikey.garage.data.sync.SettingsSync
 import com.fearmikey.garage.obd.ObdAdapterConfig
 import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.ui.util.AppCurrency
+import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -99,6 +100,21 @@ class PreferencesManager(private val context: Context) {
         val SETTINGS_LOCAL_CHANGE_KEY = longPreferencesKey("settings_sync_local_change_at")
 
         private class Shared<T>(val key: Preferences.Key<T>, val default: T?)
+
+        /**
+         * The mileage reimbursement rate is money per distance unit shown (per mi or per km), so a
+         * user switch between miles and km converts it (0.725/mi -> 0.4505/km) in the same edit.
+         * Null = keep the stored rate (same distance unit). Only local unit changes run this: values
+         * adopted from Garage Server (applySyncedSettings) arrive as a matching units + rate pair
+         * and are written as they are, so nothing is converted twice.
+         */
+        internal fun mileageRateAfterUnitChange(storedUnits: String?, newUnits: String, storedRate: Double?): Double? {
+            val from = UnitSystem.fromString(storedUnits ?: "imperial")
+            val to = UnitSystem.fromString(newUnits)
+            if (from.distanceUnit == to.distanceUnit) return null
+            val rate = storedRate ?: DEFAULT_MILEAGE_REIMBURSEMENT_RATE
+            return UnitConverter.convertRatePerDistance(rate, from, to)
+        }
 
         /** DataStore key and default behind each [SettingsSync] key. */
         private val SHARED: Map<String, Shared<*>> = mapOf(
@@ -416,7 +432,13 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setUnitsType(units: String) {
-        context.dataStore.edit { it.setShared(SettingsSync.UNITS, UNITS_KEY, units, "imperial") }
+        context.dataStore.edit {
+            val convertedRate = mileageRateAfterUnitChange(it[UNITS_KEY], units, it[MILEAGE_REIMBURSEMENT_RATE_KEY])
+            it.setShared(SettingsSync.UNITS, UNITS_KEY, units, "imperial")
+            if (convertedRate != null) {
+                it.setShared(SettingsSync.MILEAGE_RATE, MILEAGE_REIMBURSEMENT_RATE_KEY, convertedRate, DEFAULT_MILEAGE_REIMBURSEMENT_RATE)
+            }
+        }
     }
 
     suspend fun setCurrencyCode(currencyCode: String) {

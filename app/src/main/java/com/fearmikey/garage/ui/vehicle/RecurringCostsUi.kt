@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -149,14 +150,14 @@ internal fun RecurringCostCard(
             InfoRow(
                 icon = Icons.Default.Payments,
                 label = stringResource(R.string.recurring_cost_amount),
-                value = "%s%.2f · %s".format(currencySymbol, cost.amount, cost.interval.label()),
+                value = "${formatMoney(cost.amount, currencySymbol)} · ${cost.interval.label()}",
                 isCopyable = false,
             )
             if (cost.interval != RecurringCostInterval.ANNUAL) {
                 InfoRow(
                     icon = Icons.Default.EventRepeat,
                     label = stringResource(R.string.recurring_cost_per_year),
-                    value = "%s%.2f".format(currencySymbol, cost.amount * 12 / cost.interval.months),
+                    value = formatMoney(cost.amount * 12 / cost.interval.months, currencySymbol),
                     isCopyable = false,
                 )
             }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.fearmikey.garage.R
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,7 +36,7 @@ fun StatusChip(status: ReminderStatus, modifier: Modifier = Modifier) {
         onClick = {},
         enabled = false,
         modifier = modifier,
-        label = { Text(label) },
+        label = { ChipLabel(label) },
         leadingIcon = {
             Box(
                 modifier = Modifier
@@ -49,6 +50,16 @@ fun StatusChip(status: ReminderStatus, modifier: Modifier = Modifier) {
             disabledLeadingIconContentColor = color,
         ),
     )
+}
+
+/**
+ * One-line chip label. Chips placed in a Row next to other content otherwise get squeezed and
+ * wrap one letter per line ("Parti/al", "H/o/m/e"); this keeps the word whole and ellipsizes
+ * only if a single chip is wider than the screen. Put such chips in a FlowRow.
+ */
+@Composable
+fun ChipLabel(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier = modifier, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
 }
 
 @Preview(showBackground = true)
