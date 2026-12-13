@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">%1$s 版新功能</string>
+    <string name="whats_new_got_it">知道了</string>
+    <string name="whats_new_see_all">查看全部更新</string>
+    <string name="whats_new_settings_summary">此版本的主要更新</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">现名 Vectura Garage</string>
+    <string name="whats_new_160_name_desc">同一款应用，换了新名称和新的仪表盘图标。您的数据和设置保持不变。</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">与您自己托管的服务器双向同步，并在网页仪表板中查看您的车辆。</string>
+    <string name="whats_new_160_widgets_title">全新设计的小部件</string>
+    <string name="whats_new_160_widgets_desc">四个小部件均可适应任意尺寸，跟随您的配色，并可切换车辆。</string>
+    <string name="whats_new_160_missed_title">漏记的加油</string>
+    <string name="whats_new_160_missed_desc">标记一次漏记的加油，这段间隔就不会计入油耗。</string>
+    <string name="whats_new_160_pdf_title">PDF 文件</string>
+    <string name="whats_new_160_pdf_desc">行驶证、保险卡和购车发票除了照片，也可以添加 PDF。</string>
+    <string name="whats_new_160_costs_title">定期费用和自定义项目</string>
+    <string name="whats_new_160_costs_desc">将保险、车船税或贷款还款计入总用车成本，并保存您自己的保养项目。</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Nowości w wersji %1$s</string>
+    <string name="whats_new_got_it">Rozumiem</string>
+    <string name="whats_new_see_all">Wszystkie zmiany</string>
+    <string name="whats_new_settings_summary">Najważniejsze zmiany w tej wersji</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Teraz Vectura Garage</string>
+    <string name="whats_new_160_name_desc">Ta sama aplikacja z nową nazwą i nową ikoną wskaźnika. Twoje dane i ustawienia pozostają bez zmian.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Synchronizuj w obie strony z własnym serwerem i przeglądaj pojazdy w panelu webowym.</string>
+    <string name="whats_new_160_widgets_title">Nowe widżety</string>
+    <string name="whats_new_160_widgets_desc">Wszystkie cztery widżety dopasowują się do każdego rozmiaru, używają Twoich kolorów i mogą przełączać pojazd.</string>
+    <string name="whats_new_160_missed_title">Pominięte tankowania</string>
+    <string name="whats_new_160_missed_desc">Oznacz pominięte tankowanie, aby ta luka nie zawyżała spalania.</string>
+    <string name="whats_new_160_pdf_title">Dokumenty PDF</string>
+    <string name="whats_new_160_pdf_desc">Dowód rejestracyjny, polisa i umowa kupna-sprzedaży przyjmują PDF, nie tylko zdjęcie.</string>
+    <string name="whats_new_160_costs_title">Koszty cykliczne i własne zadania</string>
+    <string name="whats_new_160_costs_desc">Licz ubezpieczenie, podatek lub raty w całkowitym koszcie posiadania i zapisuj własne zadania serwisowe.</string>
+</resources>

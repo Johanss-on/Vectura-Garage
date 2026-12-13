@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Neu in %1$s</string>
+    <string name="whats_new_got_it">Verstanden</string>
+    <string name="whats_new_see_all">Alle Änderungen</string>
+    <string name="whats_new_settings_summary">Die Highlights dieser Version</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Jetzt Vectura Garage</string>
+    <string name="whats_new_160_name_desc">Dieselbe App mit neuem Namen und neuem Tacho-Symbol. Ihre Daten und Einstellungen bleiben erhalten.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Synchronisieren Sie in beide Richtungen mit Ihrem eigenen Server und sehen Sie Ihre Fahrzeuge im Web-Dashboard.</string>
+    <string name="whats_new_160_widgets_title">Neu gestaltete Widgets</string>
+    <string name="whats_new_160_widgets_desc">Alle vier Widgets passen sich jeder Größe an, folgen Ihren Farben und können das Fahrzeug wechseln.</string>
+    <string name="whats_new_160_missed_title">Vergessene Tankvorgänge</string>
+    <string name="whats_new_160_missed_desc">Markieren Sie einen vergessenen Tankvorgang, damit die Lücke nicht in den Verbrauch einfließt.</string>
+    <string name="whats_new_160_pdf_title">PDF-Dokumente</string>
+    <string name="whats_new_160_pdf_desc">Zulassung, Versicherungskarte und Kaufvertrag nehmen neben Fotos auch PDFs an.</string>
+    <string name="whats_new_160_costs_title">Laufende Kosten und eigene Aufgaben</string>
+    <string name="whats_new_160_costs_desc">Versicherung, Steuer oder Kreditraten zählen zu den Gesamtkosten, und eigene Wartungsaufgaben bleiben gespeichert.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Что нового в %1$s</string>
+    <string name="whats_new_got_it">Понятно</string>
+    <string name="whats_new_see_all">Все изменения</string>
+    <string name="whats_new_settings_summary">Главное в этой версии</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Теперь Vectura Garage</string>
+    <string name="whats_new_160_name_desc">То же приложение с новым названием и новым значком-спидометром. Ваши данные и настройки сохранены.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Двусторонняя синхронизация с вашим собственным сервером и веб-панель с вашими автомобилями.</string>
+    <string name="whats_new_160_widgets_title">Новые виджеты</string>
+    <string name="whats_new_160_widgets_desc">Все четыре виджета подстраиваются под любой размер, используют ваши цвета и умеют переключать автомобиль.</string>
+    <string name="whats_new_160_missed_title">Пропущенные заправки</string>
+    <string name="whats_new_160_missed_desc">Отметьте пропущенную заправку, чтобы этот промежуток не искажал расход топлива.</string>
+    <string name="whats_new_160_pdf_title">Документы в PDF</string>
+    <string name="whats_new_160_pdf_desc">Для СТС, страхового полиса и договора купли-продажи можно добавить PDF, а не только фото.</string>
+    <string name="whats_new_160_costs_title">Регулярные расходы и свои задания</string>
+    <string name="whats_new_160_costs_desc">Учитывайте страховку, налог или платежи по кредиту в стоимости владения и сохраняйте свои задания обслуживания.</string>
+</resources>

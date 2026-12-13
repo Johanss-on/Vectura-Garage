@@ -12,6 +12,8 @@ import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.vehicle.VehicleTab
+import com.fearmikey.garage.ui.whatsnew.WhatsNewEntry
+import com.fearmikey.garage.ui.whatsnew.WhatsNewPolicy
 import com.fearmikey.garage.widget.WidgetRefresher
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
@@ -109,9 +111,32 @@ class MainViewModel @Inject constructor(
     private val _pendingDeepLink = MutableStateFlow<PendingDeepLink?>(null)
     val pendingDeepLink: StateFlow<PendingDeepLink?> = _pendingDeepLink.asStateFlow()
 
+    private val _whatsNew = MutableStateFlow<WhatsNewEntry?>(null)
+
+    /** The "What's new" entry to show on the dashboard once after an update, or null. */
+    val whatsNew: StateFlow<WhatsNewEntry?> = _whatsNew.asStateFlow()
+
     init {
         viewModelScope.launch {
             preferencesRepository.incrementAppOpenCount()
+        }
+        viewModelScope.launch {
+            _whatsNew.value = WhatsNewPolicy.resolve(
+                preferences = preferencesRepository,
+                currentVersionCode = BuildConfig.VERSION_CODE,
+                currentVersionName = BuildConfig.VERSION_NAME,
+            )
+        }
+    }
+
+    /** "Got it", "See all changes" or dismissing the dialog: this version's notes count as seen. */
+    fun onWhatsNewDismissed() {
+        if (_whatsNew.value == null) return
+        _whatsNew.value = null
+        // One popup per launch: the support prompt waits for another session.
+        _dismissedBuyMeACoffeeForSession.value = true
+        viewModelScope.launch {
+            preferencesRepository.setLastSeenVersionCode(BuildConfig.VERSION_CODE)
         }
     }
 

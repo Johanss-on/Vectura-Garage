@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Novedades de la %1$s</string>
+    <string name="whats_new_got_it">Entendido</string>
+    <string name="whats_new_see_all">Ver todos los cambios</string>
+    <string name="whats_new_settings_summary">Lo más destacado de esta versión</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Ahora Vectura Garage</string>
+    <string name="whats_new_160_name_desc">La misma app con un nombre nuevo y un nuevo icono de indicador. Tus datos y ajustes no cambian.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Sincroniza en ambos sentidos con tu propio servidor y consulta tus vehículos en un panel web.</string>
+    <string name="whats_new_160_widgets_title">Widgets rediseñados</string>
+    <string name="whats_new_160_widgets_desc">Los cuatro widgets se adaptan a cualquier tamaño, siguen tus colores y pueden cambiar de vehículo.</string>
+    <string name="whats_new_160_missed_title">Repostajes olvidados</string>
+    <string name="whats_new_160_missed_desc">Marca un repostaje olvidado para que ese tramo no cuente en el consumo.</string>
+    <string name="whats_new_160_pdf_title">Documentos en PDF</string>
+    <string name="whats_new_160_pdf_desc">El permiso de circulación, la tarjeta del seguro y el contrato de compraventa admiten un PDF además de una foto.</string>
+    <string name="whats_new_160_costs_title">Gastos recurrentes y tareas propias</string>
+    <string name="whats_new_160_costs_desc">Suma seguro, impuestos o cuotas de préstamo al costo total de propiedad y guarda tus propias tareas de mantenimiento.</string>
+</resources>

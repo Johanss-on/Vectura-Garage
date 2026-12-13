@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Nouveautés de la %1$s</string>
+    <string name="whats_new_got_it">Compris</string>
+    <string name="whats_new_see_all">Voir toutes les modifications</string>
+    <string name="whats_new_settings_summary">Les points forts de cette version</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Désormais Vectura Garage</string>
+    <string name="whats_new_160_name_desc">La même app avec un nouveau nom et une nouvelle icône de jauge. Vos données et réglages restent inchangés.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Synchronisez dans les deux sens avec votre propre serveur et consultez vos véhicules dans un tableau de bord web.</string>
+    <string name="whats_new_160_widgets_title">Widgets repensés</string>
+    <string name="whats_new_160_widgets_desc">Les quatre widgets s\'adaptent à toutes les tailles, suivent vos couleurs et peuvent changer de véhicule.</string>
+    <string name="whats_new_160_missed_title">Pleins oubliés</string>
+    <string name="whats_new_160_missed_desc">Signalez un plein oublié pour que l\'écart ne fausse pas votre consommation.</string>
+    <string name="whats_new_160_pdf_title">Documents PDF</string>
+    <string name="whats_new_160_pdf_desc">La carte grise, la carte d\'assurance et le certificat de cession acceptent un PDF en plus d\'une photo.</string>
+    <string name="whats_new_160_costs_title">Coûts récurrents et tâches personnalisées</string>
+    <string name="whats_new_160_costs_desc">Comptez l\'assurance, les taxes ou les mensualités dans le coût total de possession et enregistrez vos propres tâches d\'entretien.</string>
+</resources>

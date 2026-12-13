@@ -42,6 +42,7 @@ class MainActivity : ComponentActivity() {
             val pendingDeepLink by mainViewModel.pendingDeepLink.collectAsStateWithLifecycle()
             val isOnboardingCompleted by mainViewModel.isOnboardingCompleted.collectAsStateWithLifecycle()
             val showBuyMeACoffeePrompt by mainViewModel.showBuyMeACoffeePrompt.collectAsStateWithLifecycle()
+            val whatsNew by mainViewModel.whatsNew.collectAsStateWithLifecycle()
             val uriHandler = rememberSafeUriHandler()
 
             val isDarkTheme = when (themeType) {
@@ -63,7 +64,8 @@ class MainActivity : ComponentActivity() {
                     isOnboardingCompleted = isOnboardingCompleted,
                 )
 
-                if (showBuyMeACoffeePrompt) {
+                // Never stack the support prompt on top of the "What's new" dialog.
+                if (showBuyMeACoffeePrompt && whatsNew == null) {
                     BuyMeACoffeeDialog(
                         onSupportClicked = {
                             mainViewModel.onBuyMeACoffeeClicked()

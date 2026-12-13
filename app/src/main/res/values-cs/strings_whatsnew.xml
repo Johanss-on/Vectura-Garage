@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Novinky ve verzi %1$s</string>
+    <string name="whats_new_got_it">Rozumím</string>
+    <string name="whats_new_see_all">Všechny změny</string>
+    <string name="whats_new_settings_summary">Hlavní novinky této verze</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Nově Vectura Garage</string>
+    <string name="whats_new_160_name_desc">Stejná aplikace s novým názvem a novou ikonou budíku. Vaše data a nastavení zůstávají.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Obousměrná synchronizace s vaším vlastním serverem a přehled vozidel ve webovém rozhraní.</string>
+    <string name="whats_new_160_widgets_title">Nové widgety</string>
+    <string name="whats_new_160_widgets_desc">Všechny čtyři widgety se přizpůsobí každé velikosti, převezmou vaše barvy a umí přepnout vozidlo.</string>
+    <string name="whats_new_160_missed_title">Zapomenutá tankování</string>
+    <string name="whats_new_160_missed_desc">Označte zapomenuté tankování, aby mezera nezkreslila spotřebu.</string>
+    <string name="whats_new_160_pdf_title">Dokumenty v PDF</string>
+    <string name="whats_new_160_pdf_desc">Technický průkaz, kartička pojištění a kupní smlouva přijmou kromě fotky i PDF.</string>
+    <string name="whats_new_160_costs_title">Pravidelné náklady a vlastní úkony</string>
+    <string name="whats_new_160_costs_desc">Pojištění, daň nebo splátky se započítají do nákladů na vlastnictví a vlastní servisní úkony zůstanou uložené.</string>
+</resources>
