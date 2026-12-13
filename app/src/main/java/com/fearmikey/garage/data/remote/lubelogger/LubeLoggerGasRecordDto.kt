@@ -22,8 +22,10 @@ data class LubeLoggerGasRecordDto(
     // rejected -- they must be sent as "True"/"False". GET returns them as strings too.
     @SerializedName("isFillToFull") val isFillToFull: String? = null,
     @SerializedName("missedFuelUp") val missedFuelUp: String? = null,
-    @SerializedName("startingSoc") val startingSoc: String? = "20",
-    @SerializedName("endingSoc") val endingSoc: String? = "80",
+    // State of charge, only meaningful for EV charging records. Optional in LubeLogger's API: a
+    // blank value is stored as 20/80, so gas fill-ups leave them out (null is never sent).
+    @SerializedName("startingSoc") val startingSoc: String? = null,
+    @SerializedName("endingSoc") val endingSoc: String? = null,
     @SerializedName("notes") val notes: String? = "",
     @SerializedName("tags") val tags: String? = null,
     @SerializedName("extraFields") val extraFields: List<LubeLoggerExtraFieldDto>? = null,

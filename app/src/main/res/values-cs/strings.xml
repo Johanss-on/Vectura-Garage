@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vectura Garage</string>
+    <!-- sync-backup-fixes -->
+    <string name="backup_import_confirm_title">Nahradit všechna data?</string>
+    <string name="backup_import_confirm_message">Vše, co je teď ve Vectura Garage (vozidla, záznamy, připomínky a fotky), bude nahrazeno touto zálohou. Tuto akci nelze vrátit, proto si nejdřív exportujte zálohu, pokud chcete současná data zachovat.</string>
+    <string name="backup_import_confirm_replace">Nahradit</string>
 
     <!-- Language -->
     <string name="language_system_default">Podle systému</string>

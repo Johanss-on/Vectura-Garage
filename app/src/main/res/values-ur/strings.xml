@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vectura Garage</string>
+    <!-- sync-backup-fixes -->
+    <string name="backup_import_confirm_title">تمام ڈیٹا تبدیل کریں؟</string>
+    <string name="backup_import_confirm_message">اس وقت Vectura Garage میں موجود ہر چیز (گاڑیاں، ریکارڈز، یاد دہانیاں اور تصاویر) اس بیک اپ سے تبدیل ہو جائے گی۔ اسے واپس نہیں کیا جا سکتا، اس لیے اگر آپ اپنا موجودہ ڈیٹا رکھنا چاہتے ہیں تو پہلے بیک اپ ایکسپورٹ کر لیں۔</string>
+    <string name="backup_import_confirm_replace">تبدیل کریں</string>
 
     <!-- Language -->
     <string name="language_system_default">سسٹم ڈیفالٹ</string>

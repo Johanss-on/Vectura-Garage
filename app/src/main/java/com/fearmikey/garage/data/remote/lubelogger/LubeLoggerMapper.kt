@@ -181,7 +181,10 @@ fun FuelRecord.toLubeLoggerDto(
         cost = "%.2f".format(Locale.US, this.totalCost),
         isFillToFull = lubeLoggerBool(this.isFullTank),
         missedFuelUp = lubeLoggerBool(this.missedFuelUp),
-        // Garage doesn't track notes or tags on fill-ups: keep the server's.
+        // Garage doesn't track notes or tags on fill-ups: keep the server's. State of charge is
+        // EV-only: a new fill-up leaves it out, an update sends the server's values back unchanged.
+        startingSoc = remote?.startingSoc,
+        endingSoc = remote?.endingSoc,
         notes = remote?.notes.orEmpty(),
         tags = remote?.tags,
         extraFields = mergeExtraFields(remote?.extraFields, garageFields, FUEL_FIELDS),

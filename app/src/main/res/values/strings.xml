@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Vectura Garage</string>
+    <!-- sync-backup-fixes -->
+    <string name="backup_import_confirm_title">Replace all data?</string>
+    <string name="backup_import_confirm_message">Everything in Vectura Garage right now (vehicles, records, reminders and photos) will be replaced by this backup. This can\'t be undone, so export a backup first if you want to keep your current data.</string>
+    <string name="backup_import_confirm_replace">Replace</string>
     <!-- Home-screen icon and widget picker label: owner decision to keep it short. The full name is app_name. -->
     <string name="launcher_name" translatable="false">Garage</string>
 

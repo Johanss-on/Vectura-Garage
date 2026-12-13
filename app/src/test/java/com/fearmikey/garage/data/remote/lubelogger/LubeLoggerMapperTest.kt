@@ -575,4 +575,91 @@ class LubeLoggerMapperTest {
         val dateAfter = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { set(2024, Calendar.MAY, 1, 12, 0) }.timeInMillis
         assertEquals(25000.0, estimateMileageAtDate(dateAfter, readings, initialMileage), 0.0)
     }
+
+    // ---- EV fuel type and state of charge (LubeLogger API contract) -------------------------
+
+    private val tesla = LubeLoggerVehicleDto(
+        id = 7, year = 2022, make = "Tesla", model = "Model 3", licensePlate = "EV1",
+        vehicleIdentifier = "LicensePlate",
+    )
+    private val teslaPush = VehicleSyncDetails("", "Used", "", year = "2022", make = "Tesla", model = "Model 3", trim = "Long Range")
+
+    @Test
+    fun `vehicle update keeps electric when the server reports it`() {
+        val update = tesla.copy(isElectric = true).toUpdateDto(teslaPush, "imperial")!!
+        assertEquals("Electric", update.fuelType)
+    }
+
+    @Test
+    fun `vehicle update never turns a garage EV into gasoline when the server omits isElectric`() {
+        // GET /api/vehicles without the isElectric field (older or third-party servers).
+        val update = tesla.toUpdateDto(teslaPush, "imperial", garageIsElectric = true)!!
+        assertEquals("Electric", update.fuelType)
+    }
+
+    @Test
+    fun `server fuel type flags win over garage's EV guess`() {
+        assertEquals("Gasoline", lubeLoggerFuelType(isElectric = false, isDiesel = false, garageIsElectric = true))
+        assertEquals("Diesel", lubeLoggerFuelType(isElectric = false, isDiesel = true, garageIsElectric = true))
+        assertEquals("Electric", lubeLoggerFuelType(isElectric = true, isDiesel = null, garageIsElectric = false))
+        assertEquals("Gasoline", lubeLoggerFuelType(isElectric = null, isDiesel = null, garageIsElectric = false))
+        assertEquals("Diesel", lubeLoggerFuelType(isElectric = null, isDiesel = true, garageIsElectric = true))
+    }
+
+    @Test
+    fun `isElectric from GET vehicles is parsed`() {
+        val json = """[{"id":7,"year":2022,"make":"Tesla","model":"Model 3","licensePlate":"EV1","isElectric":true,"isDiesel":false,"useHours":false}]"""
+        val vehicles = com.google.gson.Gson().fromJson(json, Array<LubeLoggerVehicleDto>::class.java)
+        assertEquals(true, vehicles.single().isElectric)
+    }
+
+    @Test
+    fun `vehicle add response id is read from vehicleId`() {
+        // POST /api/vehicles/add answers OperationResponse.Succeed("Vehicle Added", new { vehicleId }).
+        val json = """{"success":true,"message":"Vehicle Added","additionalData":{"vehicleId":12}}"""
+        val response = com.google.gson.Gson().fromJson(json, LubeLoggerOperationResponse::class.java)
+        assertEquals(12, response.additionalData?.createdId)
+        val record = com.google.gson.Gson().fromJson(
+            """{"success":true,"message":"ok","additionalData":{"recordId":34}}""", LubeLoggerOperationResponse::class.java,
+        )
+        assertEquals(34, record.additionalData?.createdId)
+    }
+
+    private val fillUp = FuelRecord(
+        id = 1L, vehicleId = 5L, date = 1_736_942_400_000L, mileage = 1000.0, gallons = 10.0,
+        totalCost = 30.0, pricePerGallon = 3.0, isFullTank = true,
+    )
+
+    @Test
+    fun `new gas fill-up leaves state of charge out of the request`() {
+        val dto = fillUp.toLubeLoggerDto(99)
+        assertNull(dto.startingSoc)
+        assertNull(dto.endingSoc)
+        val json = com.google.gson.Gson().toJsonTree(dto).asJsonObject
+        assertFalse(json.has("startingSoc"))
+        assertFalse(json.has("endingSoc"))
+        assertFalse(flattenJsonToFormFields(json).containsKey("startingSoc"))
+    }
+
+    @Test
+    fun `gas fill-up update sends the server's state of charge back unchanged`() {
+        val remote = LubeLoggerGasRecordDto(id = 3, date = "2025-01-15", startingSoc = "20", endingSoc = "80")
+        val dto = fillUp.copy(lubeLoggerId = 3).toLubeLoggerDto(99, remote = remote)
+        assertEquals("20", dto.startingSoc)
+        assertEquals("80", dto.endingSoc)
+    }
+
+    @Test
+    fun `charging session sends its real state of charge`() {
+        val charge = com.fearmikey.garage.data.local.entity.ChargingRecord(
+            vehicleId = 5L, date = 1_736_942_400_000L, mileage = 1000.0, kwhAdded = 40.0,
+            batteryPercentStart = 15, batteryPercentEnd = 90,
+        )
+        val dto = charge.toLubeLoggerDto(99)
+        assertEquals("15", dto.startingSoc)
+        assertEquals("90", dto.endingSoc)
+        val back = dto.copy(id = 3).toChargingRecord(5L)!!
+        assertEquals(15, back.batteryPercentStart)
+        assertEquals(90, back.batteryPercentEnd)
+    }
 }

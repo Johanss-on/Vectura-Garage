@@ -149,11 +149,29 @@ private fun mergeField(local: String, remote: String?, base: String?, localIsUns
 }
 
 /**
+ * The `fuelType` to send back in a vehicle update. The server's own flags win. When the server
+ * didn't report `isElectric` at all (null: an older or third-party server), a vehicle Garage
+ * knows is electric ([garageIsElectric]) stays "Electric": a missing field must never turn an EV
+ * into a gasoline vehicle. An explicit `isElectric = false` is the server's choice and is kept.
+ */
+internal fun lubeLoggerFuelType(isElectric: Boolean?, isDiesel: Boolean?, garageIsElectric: Boolean): String = when {
+    isElectric == true -> "Electric"
+    isDiesel == true -> "Diesel"
+    isElectric == null && garageIsElectric -> "Electric"
+    else -> "Gasoline"
+}
+
+/**
  * Builds the PUT /api/vehicles/update body that writes [details] into this vehicle's custom
  * extra fields, keeping every other server value as-is. Returns null when the server already
  * matches, or when LubeLogger would reject the update (missing year/make/model or plate).
+ * [garageIsElectric]: Garage's own EV flag, used only when the server omits `isElectric`.
  */
-fun LubeLoggerVehicleDto.toUpdateDto(details: VehicleSyncDetails, lubeLoggerUnitSystem: String): LubeLoggerVehicleUpdateDto? {
+fun LubeLoggerVehicleDto.toUpdateDto(
+    details: VehicleSyncDetails,
+    lubeLoggerUnitSystem: String,
+    garageIsElectric: Boolean = false,
+): LubeLoggerVehicleUpdateDto? {
     val isMetric = lubeLoggerUnitSystem.equals("metric", ignoreCase = true)
     val serverMileage = details.purchaseMiles?.toDoubleOrNull()
         ?.let { (if (isMetric) UnitConverter.milesToKm(it) else it).roundToInt() }
@@ -191,11 +209,7 @@ fun LubeLoggerVehicleDto.toUpdateDto(details: VehicleSyncDetails, lubeLoggerUnit
         model = newModel,
         licensePlate = newPlate.orEmpty(),
         identifier = identifier,
-        fuelType = when {
-            isElectric == true -> "Electric"
-            isDiesel == true -> "Diesel"
-            else -> "Gasoline"
-        },
+        fuelType = lubeLoggerFuelType(isElectric, isDiesel, garageIsElectric),
         useEngineHours = (useHours == true).toString(),
         odometerOptional = (odometerOptional == true).toString(),
         extraFields = fields,

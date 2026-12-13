@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vectura Garage</string>
+    <!-- sync-backup-fixes -->
+    <string name="backup_import_confirm_title">Remplacer toutes les données ?</string>
+    <string name="backup_import_confirm_message">Tout ce qui se trouve actuellement dans Vectura Garage (véhicules, entrées, rappels et photos) sera remplacé par cette sauvegarde. Cette action est irréversible : exportez d\'abord une sauvegarde si vous voulez conserver vos données actuelles.</string>
+    <string name="backup_import_confirm_replace">Remplacer</string>
 
     <!-- Language -->
     <string name="language_system_default">Par défaut du système</string>
