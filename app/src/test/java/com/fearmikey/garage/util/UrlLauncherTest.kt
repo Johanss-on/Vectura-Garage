@@ -17,7 +17,7 @@ class UrlLauncherTest {
 
     @Test
     fun isAmazonUrl_returnsFalseForNonAmazonLinks() {
-        assertFalse(UrlLauncher.isAmazonUrl("https://github.com/fearmikey/Garage"))
+        assertFalse(UrlLauncher.isAmazonUrl("https://github.com/fearmikey/Vectura-Garage"))
         assertFalse(UrlLauncher.isAmazonUrl("https://buymeacoffee.com/XimW7nXI1j"))
         assertFalse(UrlLauncher.isAmazonUrl("https://www.nhtsa.gov/recalls"))
         assertFalse(UrlLauncher.isAmazonUrl("invalid-url"))

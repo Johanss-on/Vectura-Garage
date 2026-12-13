@@ -14,6 +14,6 @@ object FlavorConfig {
 
     fun launchOssLicenses(context: Context) {
         // UrlLauncher shows a toast instead of crashing when no browser is installed.
-        UrlLauncher.openUrl(context, "https://github.com/fearmikey/Garage/blob/master/LICENSE")
+        UrlLauncher.openUrl(context, "https://github.com/fearmikey/Vectura-Garage/blob/master/LICENSE")
     }
 }

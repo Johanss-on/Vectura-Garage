@@ -276,7 +276,7 @@ fun SettingsScreen(
                     leadingContent = { Icon(Icons.AutoMirrored.Filled.Help, contentDescription = null) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { uriHandler.openUri("https://github.com/fearmikey/Garage/discussions") },
+                        .clickable { uriHandler.openUri("https://github.com/fearmikey/Vectura-Garage/discussions") },
                 )
             }
             item {
@@ -331,7 +331,7 @@ fun SettingsScreen(
                     OutlinedButton(
                         onClick = {
                             showBugReportFeedbackDialog = false
-                            uriHandler.openUri("https://github.com/fearmikey/Garage/issues")
+                            uriHandler.openUri("https://github.com/fearmikey/Vectura-Garage/issues")
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -346,7 +346,7 @@ fun SettingsScreen(
                     OutlinedButton(
                         onClick = {
                             showBugReportFeedbackDialog = false
-                            uriHandler.openUri("https://github.com/fearmikey/Garage/discussions")
+                            uriHandler.openUri("https://github.com/fearmikey/Vectura-Garage/discussions")
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
