@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Ler para conectar</string>
+    <string name="sync_scan_summary">Leia o código QR do Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">Configure em um passo</string>
+    <string name="sync_scan_empty_body">No Vectura Garage Server, abra “Settings › Connect a phone” e crie um código QR (ele também aparece logo após configurar o servidor). Leia-o aqui ou preencha os campos abaixo manualmente.</string>
+    <string name="sync_scan_instruction">Aponte a câmera para o código QR do Vectura Garage Server</string>
+    <string name="sync_scan_failed">Nenhum código QR encontrado. Segure o celular parado sobre o código e tente de novo.</string>
+    <string name="sync_scan_not_connect_code">Isso não é um código de conexão do Vectura Garage Server.</string>
+    <string name="sync_scan_unsupported_version">Este código é de um Vectura Garage Server mais novo. Atualize o Vectura Garage e leia de novo.</string>
+    <string name="sync_scan_bad_url">O código não contém um endereço de servidor http ou https válido.</string>
+    <string name="sync_scan_missing_fields">Falta o nome de usuário ou a senha de app no código.</string>
+    <string name="sync_scan_confirm_title">Conectar a este servidor?</string>
+    <string name="sync_scan_confirm_body">Estas configurações de sincronização serão salvas e a conexão será testada. Nada é sincronizado até você ativar a sincronização.</string>
+    <string name="sync_scan_confirm_body_sync_on">Estas configurações de sincronização serão salvas e a conexão será testada. A sincronização está ativada, então depois este celular sincroniza com este servidor.</string>
+    <string name="sync_scan_http_warning">Esta conexão não é criptografada (http). Use-a só na sua rede doméstica ou com Tailscale.</string>
+    <string name="sync_scan_replaces">Isto substitui o servidor atual, %1$s.</string>
+    <string name="sync_scan_webdav_too">O WebDAV Cloud Sync também é preenchido com este servidor. Os backups ficam desativados até você ativá-los.</string>
+    <string name="sync_scan_connect">Conectar</string>
+    <string name="sync_scan_saved_test_failed">Configurações salvas, mas o teste de conexão falhou: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Ativar a sincronização agora? Se este celular e o servidor tiverem dados, você escolhe primeiro como combiná-los.</string>
+    <string name="sync_scan_connected_sync_now">Sincronizar com este servidor agora? Se este celular e o servidor tiverem dados, você escolhe primeiro como combiná-los.</string>
+    <string name="sync_scan_turn_on">Ativar sincronização</string>
+    <string name="sync_scan_not_now">Agora não</string>
+</resources>

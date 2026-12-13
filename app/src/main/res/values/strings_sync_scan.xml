@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Scan to connect</string>
+    <string name="sync_scan_summary">Scan the QR code from Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">Set up in one step</string>
+    <string name="sync_scan_empty_body">On Vectura Garage Server, open Settings › Connect a phone and create a QR code (it is also shown right after you set up the server). Scan it here, or fill in the fields below by hand.</string>
+    <string name="sync_scan_instruction">Point the camera at the QR code on Vectura Garage Server</string>
+    <string name="sync_scan_failed">No QR code found. Hold the phone steady over the code and try again.</string>
+    <string name="sync_scan_not_connect_code">That isn\'t a Vectura Garage Server connection code.</string>
+    <string name="sync_scan_unsupported_version">This code is from a newer Vectura Garage Server. Update Vectura Garage and scan again.</string>
+    <string name="sync_scan_bad_url">The code doesn\'t contain a valid http or https server address.</string>
+    <string name="sync_scan_missing_fields">The code is missing the username or the app password.</string>
+    <string name="sync_scan_confirm_title">Connect to this server?</string>
+    <string name="sync_scan_confirm_body">These sync settings will be saved and the connection tested. Nothing syncs until you turn sync on.</string>
+    <string name="sync_scan_confirm_body_sync_on">These sync settings will be saved and the connection tested. Sync is on, so this phone then syncs with this server.</string>
+    <string name="sync_scan_http_warning">This connection isn\'t encrypted (http). Use it only on your home network or Tailscale.</string>
+    <string name="sync_scan_replaces">This replaces the current server, %1$s.</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync is filled in with this server too. Its backups stay off until you turn them on.</string>
+    <string name="sync_scan_connect">Connect</string>
+    <string name="sync_scan_saved_test_failed">Settings saved, but the connection test failed: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Turn on sync now? If this phone and the server both have data, you\'ll choose how to combine them first.</string>
+    <string name="sync_scan_connected_sync_now">Sync with this server now? If this phone and the server both have data, you\'ll choose how to combine them first.</string>
+    <string name="sync_scan_turn_on">Turn on sync</string>
+    <string name="sync_scan_not_now">Not now</string>
+</resources>

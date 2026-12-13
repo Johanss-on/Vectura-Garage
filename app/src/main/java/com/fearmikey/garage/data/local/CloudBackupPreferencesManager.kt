@@ -139,7 +139,7 @@ open class CloudBackupPreferencesManager @Inject constructor(
      * this is dispatched off the calling thread even though the API itself
      * isn't `suspend`-aware internally.
      */
-    suspend fun setWebdavPassword(password: String) = withContext(Dispatchers.IO) {
+    open suspend fun setWebdavPassword(password: String) = withContext(Dispatchers.IO) {
         encryptedPrefs().edit().putString(WEBDAV_PASSWORD_KEY, password).apply()
     }
 

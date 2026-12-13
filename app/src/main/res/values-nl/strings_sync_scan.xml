@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Scannen om te verbinden</string>
+    <string name="sync_scan_summary">Scan de QR-code van Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">In één stap instellen</string>
+    <string name="sync_scan_empty_body">Open in Vectura Garage Server “Settings › Connect a phone” en maak een QR-code (die verschijnt ook direct na het instellen van de server). Scan hem hier, of vul de velden hieronder zelf in.</string>
+    <string name="sync_scan_instruction">Richt de camera op de QR-code van Vectura Garage Server</string>
+    <string name="sync_scan_failed">Geen QR-code gevonden. Houd de telefoon stil boven de code en probeer het opnieuw.</string>
+    <string name="sync_scan_not_connect_code">Dat is geen verbindingscode van Vectura Garage Server.</string>
+    <string name="sync_scan_unsupported_version">Deze code komt van een nieuwere Vectura Garage Server. Werk Vectura Garage bij en scan opnieuw.</string>
+    <string name="sync_scan_bad_url">De code bevat geen geldig http- of https-serveradres.</string>
+    <string name="sync_scan_missing_fields">In de code ontbreekt de gebruikersnaam of het app-wachtwoord.</string>
+    <string name="sync_scan_confirm_title">Verbinden met deze server?</string>
+    <string name="sync_scan_confirm_body">Deze synchronisatie-instellingen worden opgeslagen en de verbinding wordt getest. Er wordt pas gesynchroniseerd als je synchronisatie aanzet.</string>
+    <string name="sync_scan_confirm_body_sync_on">Deze synchronisatie-instellingen worden opgeslagen en de verbinding wordt getest. Synchronisatie staat aan, dus daarna synchroniseert deze telefoon met deze server.</string>
+    <string name="sync_scan_http_warning">Deze verbinding is niet versleuteld (http). Gebruik haar alleen op je thuisnetwerk of via Tailscale.</string>
+    <string name="sync_scan_replaces">Dit vervangt de huidige server, %1$s.</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync wordt ook met deze server ingevuld. De back-ups blijven uit tot je ze aanzet.</string>
+    <string name="sync_scan_connect">Verbinden</string>
+    <string name="sync_scan_saved_test_failed">Instellingen opgeslagen, maar de verbindingstest is mislukt: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Synchronisatie nu aanzetten? Als deze telefoon en de server allebei gegevens hebben, kies je eerst hoe ze worden samengevoegd.</string>
+    <string name="sync_scan_connected_sync_now">Nu met deze server synchroniseren? Als deze telefoon en de server allebei gegevens hebben, kies je eerst hoe ze worden samengevoegd.</string>
+    <string name="sync_scan_turn_on">Synchronisatie aanzetten</string>
+    <string name="sync_scan_not_now">Niet nu</string>
+</resources>

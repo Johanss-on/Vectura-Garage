@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Bağlanmak için tarayın</string>
+    <string name="sync_scan_summary">Vectura Garage Server\'daki QR kodunu tarayın (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">Tek adımda kurun</string>
+    <string name="sync_scan_empty_body">Vectura Garage Server\'da “Settings › Connect a phone” sayfasını açın ve bir QR kodu oluşturun (sunucuyu kurduktan hemen sonra da gösterilir). Kodu burada tarayın veya aşağıdaki alanları elle doldurun.</string>
+    <string name="sync_scan_instruction">Kamerayı Vectura Garage Server\'daki QR koduna doğrultun</string>
+    <string name="sync_scan_failed">QR kodu bulunamadı. Telefonu kodun üzerinde sabit tutun ve tekrar deneyin.</string>
+    <string name="sync_scan_not_connect_code">Bu bir Vectura Garage Server bağlantı kodu değil.</string>
+    <string name="sync_scan_unsupported_version">Bu kod daha yeni bir Vectura Garage Server\'dan. Vectura Garage\'ı güncelleyin ve tekrar tarayın.</string>
+    <string name="sync_scan_bad_url">Kod geçerli bir http veya https sunucu adresi içermiyor.</string>
+    <string name="sync_scan_missing_fields">Kodda kullanıcı adı veya uygulama şifresi eksik.</string>
+    <string name="sync_scan_confirm_title">Bu sunucuya bağlanılsın mı?</string>
+    <string name="sync_scan_confirm_body">Bu senkronizasyon ayarları kaydedilecek ve bağlantı test edilecek. Senkronizasyonu açana kadar hiçbir şey senkronize edilmez.</string>
+    <string name="sync_scan_confirm_body_sync_on">Bu senkronizasyon ayarları kaydedilecek ve bağlantı test edilecek. Senkronizasyon açık, bu yüzden bu telefon ardından bu sunucuyla senkronize olur.</string>
+    <string name="sync_scan_http_warning">Bu bağlantı şifreli değil (http). Yalnızca ev ağınızda veya Tailscale üzerinden kullanın.</string>
+    <string name="sync_scan_replaces">Bu, mevcut sunucunun (%1$s) yerini alır.</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync de bu sunucuyla doldurulur. Yedeklemeler siz açana kadar kapalı kalır.</string>
+    <string name="sync_scan_connect">Bağlan</string>
+    <string name="sync_scan_saved_test_failed">Ayarlar kaydedildi, ancak bağlantı testi başarısız oldu: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Senkronizasyon şimdi açılsın mı? Hem bu telefonda hem sunucuda veri varsa, önce bunların nasıl birleştirileceğini seçersiniz.</string>
+    <string name="sync_scan_connected_sync_now">Bu sunucuyla şimdi senkronize edilsin mi? Hem bu telefonda hem sunucuda veri varsa, önce bunların nasıl birleştirileceğini seçersiniz.</string>
+    <string name="sync_scan_turn_on">Senkronizasyonu aç</string>
+    <string name="sync_scan_not_now">Şimdi değil</string>
+</resources>

@@ -74,7 +74,9 @@ fun GarageNavHost(
     LaunchedEffect(pendingDeepLink) {
         pendingDeepLink?.let {
             if (!it.openOdometerDialog) {
-                if (it.openDriversLicenseTab) {
+                if (it.openGarageSync) {
+                    navController.navigate(Destinations.SETTINGS_GARAGE_SYNC) { launchSingleTop = true }
+                } else if (it.openDriversLicenseTab) {
                     navController.navigate(Destinations.dashboardRoute(tab = 1)) {
                         popUpTo(Destinations.DASHBOARD) { inclusive = true }
                     }

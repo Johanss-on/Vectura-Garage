@@ -10,6 +10,8 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
 import com.fearmikey.garage.ui.util.rememberSafeUriHandler
+import com.fearmikey.garage.data.sync.ConnectLink
+import com.fearmikey.garage.data.sync.ConnectLinkInbox
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.ui.components.BuyMeACoffeeDialog
 import com.fearmikey.garage.ui.navigation.GarageNavHost
@@ -92,6 +94,16 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleDeepLinkIntent(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW && ConnectLink.looksLikeConnectLink(intent.dataString)) {
+            // Relaunching from Recents redelivers the old intent: don't offer the link again.
+            if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
+                intent.dataString?.let(ConnectLinkInbox::offer)
+                mainViewModel.openGarageSync()
+            }
+            // The link carries the app password: drop it from the activity's intent once handed over.
+            setIntent(Intent(intent).setData(null))
+            return
+        }
         mainViewModel.handleDeepLinkIntent(
             intent.action,
             intent.getLongExtra(EXTRA_VEHICLE_ID, NO_VEHICLE_ID_EXTRA),
