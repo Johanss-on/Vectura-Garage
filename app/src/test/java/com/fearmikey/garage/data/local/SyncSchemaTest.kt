@@ -16,13 +16,17 @@ import java.sql.DriverManager
  * triggers on a desktop SQLite, and checks what the triggers record for each kind of app write.
  * Room's schema validation of v40 is covered by the instrumented SyncMigrationTest.
  */
-class SyncSchemaTest {
+open class SyncSchemaTest {
     private lateinit var db: Connection
+
+    /** Some Android builds run SQLite with recursive triggers on; see [SyncSchemaRecursiveTriggersTest]. */
+    protected open val recursiveTriggers = false
 
     @Before
     fun setUp() {
         db = DriverManager.getConnection("jdbc:sqlite::memory:")
         exec("PRAGMA foreign_keys = ON")
+        if (recursiveTriggers) exec("PRAGMA recursive_triggers = ON")
         v39CreateStatements().forEach(::exec)
         exec("INSERT INTO vehicles (id, vin, make, model, trim) VALUES (1, '', 'Honda', 'Civic', ''), (2, '', 'Ford', 'F-150', '')")
         exec("INSERT INTO maintenance_records (id, vehicleId, date, mileage, description, cost, category) VALUES (10, 1, 1000, 2000, 'Brakes', 100.0, 'BRAKES')")
@@ -154,7 +158,7 @@ class SyncSchemaTest {
 
     @Test
     fun setupIsIdempotentAndClearsAStaleApplyingFlag() {
-        exec("INSERT INTO sync_state (k, v) VALUES ('applying', '1')")
+        exec("INSERT INTO sync_state (k, v) VALUES ('applying', '1'), ('stamping', '1')")
         SyncSchema.setup(40).forEach(::exec)
         SyncSchema.setup(40).forEach(::exec)
         exec("UPDATE vehicles SET make = 'Acura' WHERE id = 1")
@@ -183,4 +187,12 @@ class SyncSchemaTest {
             (listOf(entity.get("createSql").asString) + indices).map { it.replace("\${TABLE_NAME}", entity.get("tableName").asString) }
         }
     }
+}
+
+/**
+ * The same checks with `PRAGMA recursive_triggers = ON`. A Pixel on Android 17 crashed with "too many
+ * levels of trigger recursion" on every edit: the update trigger's own stamping UPDATE re-fired it.
+ */
+class SyncSchemaRecursiveTriggersTest : SyncSchemaTest() {
+    override val recursiveTriggers = true
 }

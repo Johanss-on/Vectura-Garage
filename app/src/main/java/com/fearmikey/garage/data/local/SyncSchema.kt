@@ -13,6 +13,9 @@ package com.fearmikey.garage.data.local
  *   queue it;
  * - while `sync_state.applying = '1'` (the sync engine writing server data) the triggers do nothing.
  *
+ * Every trigger also works with `PRAGMA recursive_triggers = ON` (seen on Android 17): a trigger's
+ * own stamping UPDATE runs under the `stamping` flag, which the update trigger skips.
+ *
  * Trigger bodies never use `INSERT OR IGNORE/REPLACE`: SQLite applies the *outer* statement's
  * conflict policy inside triggers, and Room writes with `UPDATE OR ABORT` / `INSERT OR REPLACE`.
  *
@@ -108,7 +111,7 @@ object SyncSchema {
         "CREATE TABLE IF NOT EXISTS `sync_state` (`k` TEXT NOT NULL PRIMARY KEY, `v` TEXT)",
         "CREATE TABLE IF NOT EXISTS `sync_stash` (`tbl` TEXT NOT NULL PRIMARY KEY, `uuid` TEXT, `updatedAt` INTEGER)",
         // A stale flag (e.g. a crash mid-apply restored from a backup) must never disable tracking.
-        "DELETE FROM `sync_state` WHERE k = 'applying'",
+        "DELETE FROM `sync_state` WHERE k IN ('applying', 'stamping')",
     )
 
     /** The uuid expression for a row of [t], written against `NEW`. */
@@ -153,10 +156,13 @@ object SyncSchema {
                 "UPDATE sync_outbox SET seq = (SELECT COALESCE(MAX(seq), 0) + 1 FROM sync_outbox) WHERE tbl = '$n' AND uuid = $uuidOfRow; " +
                 "DELETE FROM sync_stash WHERE tbl = '$n'; " +
                 "END",
-            // Skips the insert trigger's stamping; its own UPDATE doesn't re-fire it (recursive
-            // triggers are off in SQLite and Room).
+            // Skips the insert trigger's stamping, and raises the same flag around its own stamping
+            // UPDATE: some Android builds run SQLite with recursive triggers on, and that UPDATE
+            // then re-fires this trigger until "too many levels of trigger recursion".
             "CREATE TRIGGER `sync_${n}_au` AFTER UPDATE ON `$n` WHEN $NOT_APPLYING AND $NOT_STAMPING BEGIN " +
+                "INSERT INTO sync_state(k, v) VALUES ('stamping', '1'); " +
                 "UPDATE `$n` SET uuid = $updateUuid, updatedAt = MAX($NOW_MS, OLD.updatedAt + 1) WHERE $matchNew; " +
+                "DELETE FROM sync_state WHERE k = 'stamping'; " +
                 "INSERT INTO sync_outbox(tbl, uuid, base) SELECT '$n', $uuidOfRow, OLD.updatedAt " +
                 "WHERE NOT EXISTS (SELECT 1 FROM sync_outbox WHERE tbl = '$n' AND uuid = $uuidOfRow); " +
                 "UPDATE sync_outbox SET seq = (SELECT COALESCE(MAX(seq), 0) + 1 FROM sync_outbox) WHERE tbl = '$n' AND uuid = $uuidOfRow; " +
