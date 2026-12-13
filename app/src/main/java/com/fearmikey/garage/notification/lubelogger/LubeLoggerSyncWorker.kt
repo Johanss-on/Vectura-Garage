@@ -194,7 +194,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                     )
                     val createResp = api.addVehicle(importDto)
                     if (createResp.isSuccessful) {
-                        createResp.body()?.additionalData?.recordId?.let { newRemoteId ->
+                        createResp.body()?.additionalData?.createdId?.let { newRemoteId ->
                             credentialsManager.saveVehicleMapping(local.id, newRemoteId)
                         }
                     }
@@ -266,8 +266,11 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 val mappedId = credentialsManager.getVehicleMapping(mappedLocal.id) ?: continue
                 val remoteVehicle = remoteVehicles.find { it.id == mappedId }
 
+                // Garage's EV flag includes the specs (fuel type), not just make/model keywords.
+                val garageIsElectric = mappedLocal.isPureEv(vehicleRepository.getVehicleSpecsOnce(mappedLocal.id))
+
                 // Two-way sync of VIN / purchase condition / purchase mileage.
-                val local = remoteVehicle?.let { syncVehicleDetails(api, mappedLocal, it, unitSystem) } ?: mappedLocal
+                val local = remoteVehicle?.let { syncVehicleDetails(api, mappedLocal, it, unitSystem, garageIsElectric) } ?: mappedLocal
 
                 remoteVehicle?.let { syncPurchaseInfo(api, local.id, mappedId, it) }
                 syncVehicleImage(api, local, mappedId, remoteVehicle)
@@ -276,7 +279,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 moveRecordsBetweenServiceAndRepair(api, local.id)
 
                 val pendingDeletes = pendingDeleteDao.getPendingDeletesForVehicleSync(local.id)
-                if (remoteVehicle?.isElectric == true || local.isPureEv()) {
+                if (remoteVehicle?.isElectric == true || garageIsElectric) {
                     syncChargingRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
                 } else {
                     syncGasRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
@@ -985,6 +988,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
         local: Vehicle,
         remote: LubeLoggerVehicleDto,
         unitSystem: String,
+        garageIsElectric: Boolean,
     ): Vehicle {
         val registration = registrationDao.getByVehicleId(local.id).first()
         val remoteDetails = remote.syncDetails(unitSystem)
@@ -1005,7 +1009,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
             )
         }
 
-        val update = remote.toUpdateDto(merged, unitSystem)
+        val update = remote.toUpdateDto(merged, unitSystem, garageIsElectric)
         if (update != null) {
             val response = api.updateVehicle(update)
             if (response.body()?.success != true) {

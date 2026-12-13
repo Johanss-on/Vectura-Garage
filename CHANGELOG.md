@@ -12,6 +12,9 @@
 ### Fixed
 
 * **Crash When Saving an Edit:** On some phones (seen on a Pixel with Android 17), saving a change to an existing entry, such as a supply's quantity, crashed the app with "too many levels of trigger recursion". Edits now save normally on every Android version, and they are still sent to Vectura Garage Server.
+* **Electric Vehicles Stay Electric in LubeLogger Sync:** If the LubeLogger server didn't report a vehicle's fuel type, a sync that updated the vehicle sent it back as Gasoline, even for an EV added as Electric. Vehicles Vectura Garage knows are electric (including from their decoded specs) now go back as Electric in that case and sync charging sessions, and a vehicle added to LubeLogger is linked right away.
+* **No Battery Levels on Gas Fill-Ups:** Fill-ups sent to LubeLogger no longer include a made-up 20% → 80% state of charge. Only charging sessions send battery levels; edited fill-ups keep whatever the server has.
+* **Confirm Before Importing a Backup:** Settings › Data, Backup & Sync › Import backup now asks "Replace all data?" after you pick the file, and nothing changes until you tap Replace. Cancel leaves your data as it is.
 
 ## [1.6.0] - 2026-12-12
 

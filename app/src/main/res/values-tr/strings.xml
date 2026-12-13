@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vectura Garage</string>
+    <!-- sync-backup-fixes -->
+    <string name="backup_import_confirm_title">Tüm veriler değiştirilsin mi?</string>
+    <string name="backup_import_confirm_message">Şu anda Vectura Garage\'da bulunan her şey (araçlar, kayıtlar, hatırlatıcılar ve fotoğraflar) bu yedekle değiştirilecek. Bu işlem geri alınamaz; mevcut verilerinizi korumak istiyorsanız önce bir yedek dışa aktarın.</string>
+    <string name="backup_import_confirm_replace">Değiştir</string>
 
     <!-- Language -->
     <string name="language_system_default">Sistem Varsayılanı</string>

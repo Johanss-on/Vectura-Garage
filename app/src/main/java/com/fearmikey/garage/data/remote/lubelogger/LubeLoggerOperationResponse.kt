@@ -8,6 +8,11 @@ data class LubeLoggerOperationResponse(
     @SerializedName("additionalData") val additionalData: AdditionalData?
 ) {
     data class AdditionalData(
-        @SerializedName("recordId") val recordId: Int?
-    )
+        @SerializedName("recordId") val recordId: Int? = null,
+        // POST /api/vehicles/add answers `{ vehicleId }` instead of `{ recordId }`.
+        @SerializedName("vehicleId") val vehicleId: Int? = null,
+    ) {
+        /** The new record's (or vehicle's) server id. */
+        val createdId: Int? get() = recordId ?: vehicleId
+    }
 }
