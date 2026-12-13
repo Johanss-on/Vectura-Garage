@@ -39,9 +39,10 @@ At the end of each session, if any files, features, data flows, or package struc
 
 ## RELEASE WORKFLOW (GITHUB + F-DROID REPRODUCIBLE BUILDS)
 
-### F-Droid state: D (merged, reproducible). Last checked 2026-11-25.
+### F-Droid state: D (merged, reproducible). Last checked 2026-12-12 (1.6.0 release).
 * Recipe: `metadata/com.fearmikey.garage.yml` on fdroiddata `master` (https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.fearmikey.garage.yml). This repo does **not** contain a copy. The inclusion MR (!49352) was merged on 2026-10-02; never push to or reuse its branch.
 * `Binaries: https://github.com/fearmikey/Vectura-Garage/releases/download/v%v/app-release.apk`
+  * **Pending rename MR (owner decision, 2026-12-12):** The live recipe still has the old `https://github.com/fearmikey/Garage/...` URLs (`SourceCode`, `IssueTracker`, `Changelog`, `Repo`, `Binaries`), because the owner's MR !61944 ("update repo URLs after rename", branch `garage-vectura-rename`) is still open. GitHub redirects (301) the old asset URL to the new repo, so releases work either way. 1.6.0 was released with !61944 open, and its asset hash was identical through both URLs. Until !61944 is merged, the old URLs in the recipe and an open !61944 are expected and are **not** a reason to stop a release. Still confirm the redirect: `curl -sI https://github.com/fearmikey/Garage/releases/download/v<last version>/app-release.apk` must return 301 to `fearmikey/Vectura-Garage`. Any other open MR, or any other recipe change, still means stop and ask. Once !61944 is merged, delete this note.
 * `AllowedAPKSigningKeys: 4171af965565fe07585f8fd7d2f936f5724d8d9fabe70f1d9a6c7cee8a8a327b`
 * `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`. Build entries use `subdir: app` and `gradle: yes`, with no prebuild/rm/sudo/gradleprops.
 * How it works: F-Droid's checkupdates bot adds a build entry for each new `vX.Y.Z` tag. F-Droid then builds it, checks that its build equals our GitHub `app-release.apk` apart from the signature, and ships **our** signed APK. If the GitHub asset is missing, misnamed, or built differently, the F-Droid build fails.
