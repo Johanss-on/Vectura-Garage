@@ -19,8 +19,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.SyncProblem
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -40,6 +43,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,7 +61,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.sync.ConflictEntry
+import com.fearmikey.garage.data.sync.ConnectLink
+import com.fearmikey.garage.data.sync.WebDavSyncOverlap
 import com.fearmikey.garage.ui.components.verticalScrollbar
+import com.fearmikey.garage.ui.vehicle.scan.CustomScannerActivity
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import java.time.LocalDate
 import kotlin.math.abs
 
@@ -88,6 +97,48 @@ fun GarageSyncScreen(
     var firstSyncDialogDismissed by rememberSaveable { mutableStateOf(false) }
     val replaceBackupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         uri?.let(viewModel::replaceWithServer)
+    }
+    // Scan to connect: the existing zxing scanner (it asks for the camera itself), QR codes only.
+    val scanInstruction = stringResource(R.string.sync_scan_instruction)
+    val scanFailed = stringResource(R.string.sync_scan_failed)
+    val scanLauncher = rememberLauncherForActivityResult(ScanContract()) { result ->
+        result.contents?.let(viewModel::onScanResult)
+    }
+    val startScan = {
+        scanLauncher.launch(
+            ScanOptions().apply {
+                setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                setPrompt(scanInstruction)
+                setBeepEnabled(false)
+                setOrientationLocked(false)
+                captureActivity = CustomScannerActivity::class.java
+                addExtra(CustomScannerActivity.EXTRA_INSTRUCTION, scanInstruction)
+                addExtra(CustomScannerActivity.EXTRA_FAILED_MESSAGE, scanFailed)
+            },
+        )
+    }
+    ui.scanned?.let { payload ->
+        ScanConfirmSheet(
+            payload = payload,
+            currentServer = s.serverUrl,
+            syncOn = s.enabled,
+            fillsWebDav = ui.scannedFillsWebDav,
+            onConnect = viewModel::confirmScanned,
+            onDismiss = viewModel::dismissScanned,
+        )
+    }
+    if (ui.connectedAfterScan) {
+        AlertDialog(
+            onDismissRequest = viewModel::dismissConnectedAfterScan,
+            title = { Text(stringResource(R.string.sync_test_ok)) },
+            text = { Text(stringResource(if (s.enabled) R.string.sync_scan_connected_sync_now else R.string.sync_scan_connected_turn_on)) },
+            confirmButton = {
+                TextButton(onClick = viewModel::startSyncAfterScan) {
+                    Text(stringResource(if (s.enabled) R.string.sync_now else R.string.sync_scan_turn_on))
+                }
+            },
+            dismissButton = { TextButton(onClick = viewModel::dismissConnectedAfterScan) { Text(stringResource(R.string.sync_scan_not_now)) } },
+        )
     }
     val choosing = s.enabled && s.firstSyncChoicePending
     if (choosing && !firstSyncDialogDismissed && !running && !ui.backingUp) {
@@ -124,6 +175,31 @@ fun GarageSyncScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
+            }
+            item {
+                if (!s.configured) {
+                    // Empty state: the one-step setup first, the manual fields below.
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(stringResource(R.string.sync_scan_empty_title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.sync_scan_empty_body), style = MaterialTheme.typography.bodyMedium)
+                            Button(onClick = startScan) {
+                                Icon(Icons.Filled.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Text(stringResource(R.string.sync_scan_title), modifier = Modifier.padding(start = 8.dp))
+                            }
+                        }
+                    }
+                } else {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.sync_scan_title)) },
+                        supportingContent = { Text(stringResource(R.string.sync_scan_summary)) },
+                        leadingContent = { Icon(Icons.Filled.QrCodeScanner, contentDescription = null) },
+                        modifier = Modifier.fillMaxWidth().clickable(enabled = !ui.testing) { startScan() },
+                    )
+                }
             }
             item {
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -252,6 +328,52 @@ fun GarageSyncScreen(
                 }
             }
         }
+    }
+}
+
+/**
+ * Scan to connect: what the code would set, before anything is saved. The password is masked;
+ * plain HTTP to a non-LAN host gets the same warning as the URL field.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ScanConfirmSheet(
+    payload: ConnectLink.Payload,
+    currentServer: String,
+    syncOn: Boolean,
+    fillsWebDav: Boolean,
+    onConnect: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.sync_scan_confirm_title), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(if (syncOn) R.string.sync_scan_confirm_body_sync_on else R.string.sync_scan_confirm_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ScanField(stringResource(R.string.sync_server_url), payload.serverUrl)
+            ScanField(stringResource(R.string.sync_username), payload.username)
+            ScanField(stringResource(R.string.sync_app_password), "•".repeat(payload.password.length.coerceIn(8, 16)))
+            if (isInsecurePublicUrl(payload.serverUrl)) {
+                Text(stringResource(R.string.sync_scan_http_warning), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            }
+            if (currentServer.isNotBlank() && !WebDavSyncOverlap.sameServer(currentServer, payload.serverUrl)) {
+                Text(stringResource(R.string.sync_scan_replaces, currentServer), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (fillsWebDav) {
+                Text(stringResource(R.string.sync_scan_webdav_too), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, androidx.compose.ui.Alignment.End)) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+                Button(onClick = onConnect) { Text(stringResource(R.string.sync_scan_connect)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScanField(label: String, value: String) {
+    Column {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.bodyLarge)
     }
 }
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">扫码连接</string>
+    <string name="sync_scan_summary">扫描 Vectura Garage Server 上的二维码（Settings › Connect a phone）</string>
+    <string name="sync_scan_empty_title">一步完成设置</string>
+    <string name="sync_scan_empty_body">请在 Vectura Garage Server 中打开“Settings › Connect a phone”并创建二维码（服务器设置完成后也会立即显示）。在此扫描，或手动填写下面的字段。</string>
+    <string name="sync_scan_instruction">请将相机对准 Vectura Garage Server 上的二维码</string>
+    <string name="sync_scan_failed">未找到二维码。请将手机稳定地对准二维码后重试。</string>
+    <string name="sync_scan_not_connect_code">这不是 Vectura Garage Server 的连接码。</string>
+    <string name="sync_scan_unsupported_version">此二维码来自更新版本的 Vectura Garage Server。请更新 Vectura Garage 后重新扫描。</string>
+    <string name="sync_scan_bad_url">二维码中没有有效的 http 或 https 服务器地址。</string>
+    <string name="sync_scan_missing_fields">二维码中缺少用户名或应用密码。</string>
+    <string name="sync_scan_confirm_title">要连接到此服务器吗？</string>
+    <string name="sync_scan_confirm_body">将保存这些同步设置并测试连接。在您开启同步之前，不会同步任何内容。</string>
+    <string name="sync_scan_confirm_body_sync_on">将保存这些同步设置并测试连接。同步已开启，之后此手机将与此服务器同步。</string>
+    <string name="sync_scan_http_warning">此连接未加密（http）。请仅在家庭网络或 Tailscale 中使用。</string>
+    <string name="sync_scan_replaces">这将替换当前服务器 %1$s。</string>
+    <string name="sync_scan_webdav_too">WebDAV 云同步也会填入此服务器。在您开启之前，其备份保持关闭。</string>
+    <string name="sync_scan_connect">连接</string>
+    <string name="sync_scan_saved_test_failed">设置已保存，但连接测试失败：%1$s</string>
+    <string name="sync_scan_connected_turn_on">现在开启同步吗？如果此手机和服务器都有数据，您需要先选择如何合并。</string>
+    <string name="sync_scan_connected_sync_now">现在与此服务器同步吗？如果此手机和服务器都有数据，您需要先选择如何合并。</string>
+    <string name="sync_scan_turn_on">开启同步</string>
+    <string name="sync_scan_not_now">以后再说</string>
+</resources>

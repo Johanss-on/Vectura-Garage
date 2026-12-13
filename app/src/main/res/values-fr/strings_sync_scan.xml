@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Scanner pour se connecter</string>
+    <string name="sync_scan_summary">Scannez le code QR de Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">Configurer en une étape</string>
+    <string name="sync_scan_empty_body">Dans Vectura Garage Server, ouvrez « Settings › Connect a phone » et créez un code QR (il s\'affiche aussi juste après la configuration du serveur). Scannez-le ici, ou remplissez les champs ci-dessous à la main.</string>
+    <string name="sync_scan_instruction">Pointez l\'appareil photo vers le code QR de Vectura Garage Server</string>
+    <string name="sync_scan_failed">Aucun code QR trouvé. Tenez le téléphone immobile au-dessus du code et réessayez.</string>
+    <string name="sync_scan_not_connect_code">Ce n\'est pas un code de connexion Vectura Garage Server.</string>
+    <string name="sync_scan_unsupported_version">Ce code provient d\'une version plus récente de Vectura Garage Server. Mettez à jour Vectura Garage et scannez à nouveau.</string>
+    <string name="sync_scan_bad_url">Le code ne contient pas d\'adresse de serveur http ou https valide.</string>
+    <string name="sync_scan_missing_fields">Il manque le nom d\'utilisateur ou le mot de passe d\'application dans le code.</string>
+    <string name="sync_scan_confirm_title">Se connecter à ce serveur ?</string>
+    <string name="sync_scan_confirm_body">Ces paramètres de synchronisation seront enregistrés et la connexion testée. Rien n\'est synchronisé tant que vous n\'activez pas la synchronisation.</string>
+    <string name="sync_scan_confirm_body_sync_on">Ces paramètres de synchronisation seront enregistrés et la connexion testée. La synchronisation est active : ce téléphone se synchronisera ensuite avec ce serveur.</string>
+    <string name="sync_scan_http_warning">Cette connexion n\'est pas chiffrée (http). Utilisez-la uniquement sur votre réseau domestique ou via Tailscale.</string>
+    <string name="sync_scan_replaces">Ceci remplace le serveur actuel, %1$s.</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync est aussi rempli avec ce serveur. Ses sauvegardes restent désactivées jusqu\'à ce que vous les activiez.</string>
+    <string name="sync_scan_connect">Se connecter</string>
+    <string name="sync_scan_saved_test_failed">Paramètres enregistrés, mais le test de connexion a échoué : %1$s</string>
+    <string name="sync_scan_connected_turn_on">Activer la synchronisation maintenant ? Si ce téléphone et le serveur ont tous deux des données, vous choisirez d\'abord comment les combiner.</string>
+    <string name="sync_scan_connected_sync_now">Synchroniser avec ce serveur maintenant ? Si ce téléphone et le serveur ont tous deux des données, vous choisirez d\'abord comment les combiner.</string>
+    <string name="sync_scan_turn_on">Activer la synchronisation</string>
+    <string name="sync_scan_not_now">Plus tard</string>
+</resources>

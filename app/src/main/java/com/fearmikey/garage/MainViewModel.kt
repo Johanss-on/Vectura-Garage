@@ -39,6 +39,8 @@ data class PendingDeepLink(
     val openAdd: Boolean = false,
     val openDriversLicenseTab: Boolean = false,
     val openOdometerDialog: Boolean = false,
+    /** Scan to connect link: open Settings > Data, Backup & Sync > Vectura Garage Server sync. */
+    val openGarageSync: Boolean = false,
 )
 
 @HiltViewModel
@@ -169,6 +171,11 @@ class MainViewModel @Inject constructor(
      * Resolves a widget-launched [action]/[vehicleIdExtra] (see [MainActivity]'s
      * ACTION_LOG_SERVICE/ACTION_LOG_FUEL/ACTION_UPDATE_ODOMETER) into a navigable [PendingDeepLink].
      */
+    /** A tapped vecturagarage://connect link (already in ConnectLinkInbox): show the sync screen. */
+    fun openGarageSync() {
+        _pendingDeepLink.value = PendingDeepLink(vehicleId = MainActivity.NO_VEHICLE_ID_EXTRA, tab = 0, openGarageSync = true)
+    }
+
     fun handleDeepLinkIntent(action: String?, vehicleIdExtra: Long) {
         if (action == MainActivity.ACTION_OPEN_DRIVERS_LICENSE) {
             _pendingDeepLink.value = PendingDeepLink(

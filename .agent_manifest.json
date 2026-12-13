@@ -495,6 +495,24 @@
         "app/src/main/java/com/fearmikey/garage/ui/settings/GarageSyncScreen.kt",
         "app/src/main/java/com/fearmikey/garage/ui/settings/GarageSyncViewModel.kt"
       ]
+    },
+    "scan_to_connect": {
+      "description": "Scan to connect (server design: Vectura-Garage-Server docs/SYNC-DESIGN.md 12.1). Vectura Garage Server shows a QR code (after its first-run setup and in its Settings > Connect a phone, each with a new app password) holding vecturagarage://connect?v=1&url=&user=&pass= (percent-encoded). ConnectLink.parse (pure Kotlin) rejects other schemes/hosts, other versions, non-http(s) URLs or URLs with credentials/query, and missing user/pass; unknown parameters are ignored, the first of repeated keys wins. GarageSyncScreen: 'Scan to connect' (empty-state card when not configured, list item otherwise) opens the existing zxing CustomScannerActivity (QR only; EXTRA_INSTRUCTION/EXTRA_FAILED_MESSAGE override the VIN texts; the scanner asks for the camera itself). A valid code opens ScanConfirmSheet (URL, username, masked password, http warning via isInsecurePublicUrl, 'replaces current server', 'WebDAV too'); nothing is saved before Connect. Connect = GarageConnectionWriter.applyScanned: the same save path as manual Save (GarageSyncPreferences.saveConnection + cursor reset on a new server), plus the WebDAV Cloud Sync address <url>/dav/ and the same app password only when WebDAV has no server yet (filled in, the backup switch is left alone: turning it on would upload a backup at once, which the server shows as a new dashboard snapshot). Then the normal testConnection; on success a dialog offers 'Turn on sync' / 'Sync now' = setEnabled(true), so the first-sync Replace/Merge/Cancel flow is unchanged. Deep link: MainActivity VIEW intent filter vecturagarage://connect -> ConnectLinkInbox (memory only, never nav args/saved state; FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY ignored, intent data cleared) + PendingDeepLink.openGarageSync -> GarageNavHost opens the sync screen, whose ViewModel shows the same confirmation sheet. Strings in strings_sync_scan.xml (all locales).",
+      "logic": [
+        "app/src/main/java/com/fearmikey/garage/data/sync/ConnectLink.kt",
+        "app/src/main/java/com/fearmikey/garage/data/sync/GarageConnectionWriter.kt"
+      ],
+      "ui": [
+        "app/src/main/java/com/fearmikey/garage/ui/settings/GarageSyncScreen.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/settings/GarageSyncViewModel.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/vehicle/scan/CustomScannerActivity.kt",
+        "app/src/main/java/com/fearmikey/garage/MainActivity.kt",
+        "app/src/main/res/values/strings_sync_scan.xml"
+      ],
+      "tests": [
+        "app/src/test/java/com/fearmikey/garage/data/sync/ConnectLinkTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/sync/GarageConnectionWriterTest.kt"
+      ]
     }
   },
   "package_index": {

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Сканировать для подключения</string>
+    <string name="sync_scan_summary">Отсканируйте QR-код из Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">Настройка в один шаг</string>
+    <string name="sync_scan_empty_body">В Vectura Garage Server откройте «Settings › Connect a phone» и создайте QR-код (он также показывается сразу после настройки сервера). Отсканируйте его здесь или заполните поля ниже вручную.</string>
+    <string name="sync_scan_instruction">Наведите камеру на QR-код в Vectura Garage Server</string>
+    <string name="sync_scan_failed">QR-код не найден. Держите телефон неподвижно над кодом и попробуйте снова.</string>
+    <string name="sync_scan_not_connect_code">Это не код подключения Vectura Garage Server.</string>
+    <string name="sync_scan_unsupported_version">Этот код создан более новой версией Vectura Garage Server. Обновите Vectura Garage и отсканируйте снова.</string>
+    <string name="sync_scan_bad_url">Код не содержит правильного адреса сервера http или https.</string>
+    <string name="sync_scan_missing_fields">В коде нет имени пользователя или пароля приложения.</string>
+    <string name="sync_scan_confirm_title">Подключиться к этому серверу?</string>
+    <string name="sync_scan_confirm_body">Эти настройки синхронизации будут сохранены, а подключение проверено. Ничего не синхронизируется, пока вы не включите синхронизацию.</string>
+    <string name="sync_scan_confirm_body_sync_on">Эти настройки синхронизации будут сохранены, а подключение проверено. Синхронизация включена, поэтому затем телефон будет синхронизироваться с этим сервером.</string>
+    <string name="sync_scan_http_warning">Это подключение не зашифровано (http). Используйте его только в домашней сети или через Tailscale.</string>
+    <string name="sync_scan_replaces">Это заменит текущий сервер, %1$s.</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync тоже будет заполнен этим сервером. Резервные копии останутся выключенными, пока вы их не включите.</string>
+    <string name="sync_scan_connect">Подключить</string>
+    <string name="sync_scan_saved_test_failed">Настройки сохранены, но проверка подключения не удалась: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Включить синхронизацию сейчас? Если и на телефоне, и на сервере есть данные, вы сначала выберете, как их объединить.</string>
+    <string name="sync_scan_connected_sync_now">Синхронизировать с этим сервером сейчас? Если и на телефоне, и на сервере есть данные, вы сначала выберете, как их объединить.</string>
+    <string name="sync_scan_turn_on">Включить синхронизацию</string>
+    <string name="sync_scan_not_now">Не сейчас</string>
+</resources>

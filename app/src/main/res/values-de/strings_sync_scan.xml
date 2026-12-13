@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Zum Verbinden scannen</string>
+    <string name="sync_scan_summary">Scannen Sie den QR-Code von Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">In einem Schritt einrichten</string>
+    <string name="sync_scan_empty_body">Öffnen Sie in Vectura Garage Server „Settings › Connect a phone“ und erstellen Sie einen QR-Code (er erscheint auch direkt nach der Einrichtung des Servers). Scannen Sie ihn hier oder füllen Sie die Felder unten von Hand aus.</string>
+    <string name="sync_scan_instruction">Richten Sie die Kamera auf den QR-Code in Vectura Garage Server</string>
+    <string name="sync_scan_failed">Kein QR-Code gefunden. Halten Sie das Handy ruhig über den Code und versuchen Sie es erneut.</string>
+    <string name="sync_scan_not_connect_code">Das ist kein Verbindungscode von Vectura Garage Server.</string>
+    <string name="sync_scan_unsupported_version">Dieser Code stammt von einem neueren Vectura Garage Server. Aktualisieren Sie Vectura Garage und scannen Sie erneut.</string>
+    <string name="sync_scan_bad_url">Der Code enthält keine gültige http- oder https-Serveradresse.</string>
+    <string name="sync_scan_missing_fields">Im Code fehlt der Benutzername oder das App-Passwort.</string>
+    <string name="sync_scan_confirm_title">Mit diesem Server verbinden?</string>
+    <string name="sync_scan_confirm_body">Diese Sync-Einstellungen werden gespeichert und die Verbindung wird getestet. Es wird erst synchronisiert, wenn Sie die Synchronisierung einschalten.</string>
+    <string name="sync_scan_confirm_body_sync_on">Diese Sync-Einstellungen werden gespeichert und die Verbindung wird getestet. Die Synchronisierung ist an, daher synchronisiert dieses Handy danach mit diesem Server.</string>
+    <string name="sync_scan_http_warning">Diese Verbindung ist nicht verschlüsselt (http). Nutzen Sie sie nur im Heimnetz oder über Tailscale.</string>
+    <string name="sync_scan_replaces">Dies ersetzt den aktuellen Server, %1$s.</string>
+    <string name="sync_scan_webdav_too">WebDAV-Cloud-Sync wird ebenfalls mit diesem Server ausgefüllt. Die Backups bleiben aus, bis Sie sie einschalten.</string>
+    <string name="sync_scan_connect">Verbinden</string>
+    <string name="sync_scan_saved_test_failed">Einstellungen gespeichert, aber der Verbindungstest ist fehlgeschlagen: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Synchronisierung jetzt einschalten? Haben dieses Handy und der Server beide Daten, wählen Sie zuerst, wie sie zusammengeführt werden.</string>
+    <string name="sync_scan_connected_sync_now">Jetzt mit diesem Server synchronisieren? Haben dieses Handy und der Server beide Daten, wählen Sie zuerst, wie sie zusammengeführt werden.</string>
+    <string name="sync_scan_turn_on">Synchronisierung einschalten</string>
+    <string name="sync_scan_not_now">Nicht jetzt</string>
+</resources>

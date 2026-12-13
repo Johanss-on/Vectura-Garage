@@ -7,6 +7,7 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.core.view.ViewCompat
@@ -40,6 +41,8 @@ class CustomScannerActivity : ComponentActivity() {
         // ZXing's own prompt sits at the very bottom edge, under the gesture bar, and duplicates
         // our instruction chip (tv_instruction), so hide it.
         barcodeScannerView.statusView.visibility = View.GONE
+        // Callers other than the VIN scanner (Scan to connect) pass their own instruction.
+        intent.getStringExtra(EXTRA_INSTRUCTION)?.let { findViewById<TextView>(R.id.tv_instruction).text = it }
 
         capture = CaptureManager(this, barcodeScannerView)
         capture.initializeFromIntent(intent, savedInstanceState)
@@ -84,7 +87,7 @@ class CustomScannerActivity : ComponentActivity() {
                         } else {
                             Toast.makeText(
                                 this@CustomScannerActivity,
-                                getString(R.string.scan_vin_failed),
+                                intent.getStringExtra(EXTRA_FAILED_MESSAGE) ?: getString(R.string.scan_vin_failed),
                                 Toast.LENGTH_SHORT,
                             ).show()
                         }
@@ -143,5 +146,12 @@ class CustomScannerActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         capture.onSaveInstanceState(outState)
+    }
+
+    companion object {
+        /** Optional text for the instruction chip (default: the VIN instruction). Pass with ScanOptions.addExtra. */
+        const val EXTRA_INSTRUCTION = "com.fearmikey.garage.scan.INSTRUCTION"
+        /** Optional message when the shutter button finds no code (default: the VIN message). */
+        const val EXTRA_FAILED_MESSAGE = "com.fearmikey.garage.scan.FAILED_MESSAGE"
     }
 }

@@ -3,6 +3,7 @@
 ### Added
 
 * **What's New:** The first time you open the app after an update, a short "What's new" list shows that version's main changes, with "See all changes" for the full release notes. It shows once, only on the home screen, and not after a fresh install. Open it again from Settings › What's new in <version>.
+* **Scan to Connect:** Settings › Data, Backup & Sync › Vectura Garage Server sync has "Scan to connect": scan the QR code Vectura Garage Server shows after its setup or in its Settings › Connect a phone, check the server, username and (hidden) app password, tap Connect, and sync is set up and tested in one step. Turning sync on afterwards asks Replace or Merge as before. If WebDAV Cloud Sync isn't set up yet, it is filled in with the same server (backups stay off until you turn them on). Tapping the code's link on the phone opens the same confirmation.
 
 ## [1.6.0] - 2026-12-12
 

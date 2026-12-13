@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">جوڑنے کے لیے اسکین کریں</string>
+    <string name="sync_scan_summary">Vectura Garage Server کا QR کوڈ اسکین کریں (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">ایک قدم میں سیٹ اپ کریں</string>
+    <string name="sync_scan_empty_body">Vectura Garage Server میں “Settings › Connect a phone” کھولیں اور QR کوڈ بنائیں (یہ سرور سیٹ اپ کرنے کے فوراً بعد بھی دکھایا جاتا ہے)۔ اسے یہاں اسکین کریں، یا نیچے کے خانے خود بھریں۔</string>
+    <string name="sync_scan_instruction">کیمرہ Vectura Garage Server کے QR کوڈ کی طرف کریں</string>
+    <string name="sync_scan_failed">کوئی QR کوڈ نہیں ملا۔ فون کو کوڈ کے اوپر ساکن رکھیں اور دوبارہ کوشش کریں۔</string>
+    <string name="sync_scan_not_connect_code">یہ Vectura Garage Server کا کنکشن کوڈ نہیں ہے۔</string>
+    <string name="sync_scan_unsupported_version">یہ کوڈ Vectura Garage Server کے نئے ورژن کا ہے۔ Vectura Garage اپ ڈیٹ کریں اور دوبارہ اسکین کریں۔</string>
+    <string name="sync_scan_bad_url">کوڈ میں درست http یا https سرور ایڈریس نہیں ہے۔</string>
+    <string name="sync_scan_missing_fields">کوڈ میں صارف نام یا ایپ پاس ورڈ موجود نہیں۔</string>
+    <string name="sync_scan_confirm_title">کیا اس سرور سے جوڑیں؟</string>
+    <string name="sync_scan_confirm_body">یہ سنک ترتیبات محفوظ ہوں گی اور کنکشن ٹیسٹ ہوگا۔ جب تک آپ سنک آن نہ کریں، کچھ سنک نہیں ہوگا۔</string>
+    <string name="sync_scan_confirm_body_sync_on">یہ سنک ترتیبات محفوظ ہوں گی اور کنکشن ٹیسٹ ہوگا۔ سنک آن ہے، اس لیے اس کے بعد یہ فون اسی سرور سے سنک ہوگا۔</string>
+    <string name="sync_scan_http_warning">یہ کنکشن خفیہ کردہ نہیں (http)۔ اسے صرف گھر کے نیٹ ورک یا Tailscale پر استعمال کریں۔</string>
+    <string name="sync_scan_replaces">یہ موجودہ سرور %1$s کی جگہ لے گا۔</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync میں بھی یہی سرور بھر دیا جاتا ہے۔ اس کے بیک اپ تب تک بند رہیں گے جب تک آپ انہیں آن نہ کریں۔</string>
+    <string name="sync_scan_connect">جوڑیں</string>
+    <string name="sync_scan_saved_test_failed">ترتیبات محفوظ ہو گئیں، لیکن کنکشن ٹیسٹ ناکام رہا: %1$s</string>
+    <string name="sync_scan_connected_turn_on">کیا ابھی سنک آن کریں؟ اگر اس فون اور سرور دونوں میں ڈیٹا ہے تو آپ پہلے منتخب کریں گے کہ انہیں کیسے ملایا جائے۔</string>
+    <string name="sync_scan_connected_sync_now">کیا ابھی اس سرور سے سنک کریں؟ اگر اس فون اور سرور دونوں میں ڈیٹا ہے تو آپ پہلے منتخب کریں گے کہ انہیں کیسے ملایا جائے۔</string>
+    <string name="sync_scan_turn_on">سنک آن کریں</string>
+    <string name="sync_scan_not_now">ابھی نہیں</string>
+</resources>

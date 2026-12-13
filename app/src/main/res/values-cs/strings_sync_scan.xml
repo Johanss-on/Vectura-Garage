@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vectura Garage Server sync: Scan to connect (QR code from the server's Backups page) -->
+    <string name="sync_scan_title">Připojit naskenováním</string>
+    <string name="sync_scan_summary">Naskenujte QR kód z Vectura Garage Server (Settings › Connect a phone)</string>
+    <string name="sync_scan_empty_title">Nastavení jedním krokem</string>
+    <string name="sync_scan_empty_body">Ve Vectura Garage Server otevřete „Settings › Connect a phone“ a vytvořte QR kód (zobrazí se také hned po nastavení serveru). Naskenujte ho zde, nebo vyplňte pole níže ručně.</string>
+    <string name="sync_scan_instruction">Namiřte fotoaparát na QR kód ve Vectura Garage Server</string>
+    <string name="sync_scan_failed">QR kód nebyl nalezen. Držte telefon nad kódem v klidu a zkuste to znovu.</string>
+    <string name="sync_scan_not_connect_code">Toto není kód pro připojení k Vectura Garage Server.</string>
+    <string name="sync_scan_unsupported_version">Tento kód pochází z novější verze Vectura Garage Server. Aktualizujte Vectura Garage a naskenujte ho znovu.</string>
+    <string name="sync_scan_bad_url">Kód neobsahuje platnou adresu serveru http ani https.</string>
+    <string name="sync_scan_missing_fields">V kódu chybí uživatelské jméno nebo heslo aplikace.</string>
+    <string name="sync_scan_confirm_title">Připojit k tomuto serveru?</string>
+    <string name="sync_scan_confirm_body">Tato nastavení synchronizace se uloží a připojení se otestuje. Nic se nesynchronizuje, dokud synchronizaci nezapnete.</string>
+    <string name="sync_scan_confirm_body_sync_on">Tato nastavení synchronizace se uloží a připojení se otestuje. Synchronizace je zapnutá, takže se pak tento telefon synchronizuje s tímto serverem.</string>
+    <string name="sync_scan_http_warning">Toto připojení není šifrované (http). Používejte ho jen v domácí síti nebo přes Tailscale.</string>
+    <string name="sync_scan_replaces">Tím nahradíte současný server %1$s.</string>
+    <string name="sync_scan_webdav_too">WebDAV Cloud Sync se také vyplní tímto serverem. Jeho zálohy zůstanou vypnuté, dokud je nezapnete.</string>
+    <string name="sync_scan_connect">Připojit</string>
+    <string name="sync_scan_saved_test_failed">Nastavení uloženo, ale test připojení selhal: %1$s</string>
+    <string name="sync_scan_connected_turn_on">Zapnout synchronizaci teď? Pokud mají data telefon i server, nejprve zvolíte, jak je spojit.</string>
+    <string name="sync_scan_connected_sync_now">Synchronizovat s tímto serverem teď? Pokud mají data telefon i server, nejprve zvolíte, jak je spojit.</string>
+    <string name="sync_scan_turn_on">Zapnout synchronizaci</string>
+    <string name="sync_scan_not_now">Teď ne</string>
+</resources>
