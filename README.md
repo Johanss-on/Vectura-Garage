@@ -1,7 +1,7 @@
 # Vectura Garage
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.5.1-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.6.0-blue.svg)](CHANGELOG.md)
 [![Android Min SDK](https://img.shields.io/badge/Min%20SDK-29-brightgreen.svg)](https://developer.android.com/about/versions/10)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-purple.svg?logo=kotlin)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material3-4285F4.svg?logo=android)](https://developer.android.com/jetpack/compose)
@@ -41,44 +41,63 @@ Vectura Garage is strictly **Free and Open Source Software (FOSS)** built for di
 * **Customizable Dashboard:** Personalize your fleet overview by toggling the visibility of fuel trend graphs and aggregate fleet metrics.
 
 ### Service & Maintenance Tracking
-* **Detailed Service Logs:** Log maintenance activities with date, mileage, service cost, category, service provider, and notes.
+* **Detailed Service Logs:** Log maintenance activities with date, mileage, service cost, category, service provider, and Markdown-formatted notes.
+* **Multiple Attachments:** Attach any number of receipts, photos, or PDFs to each service record.
+* **Custom Service Tasks:** Add your own task names to any category; they stay available for every vehicle and can be renamed or deleted in Settings.
 * **Maintenance Timeline:** Visual chronological history of all past and scheduled service events per vehicle.
 * **Intelligent Maintenance Engine:** Smart recommendations based on current mileage, vehicle age, and custom usage rules.
 * **Document Expiration Alerts:** Track vehicle registration and insurance renewal dates with proactive expiration notifications.
-* **Custom Maintenance Rules:** Create personalized service rules and interval thresholds tailored to specific vehicle requirements.
-* **Automated Notifications:** Background workers powered by **WorkManager** deliver timely reminders for upcoming and overdue maintenance.
+* **Custom Maintenance Rules:** Create personalized service rules and interval thresholds tailored to specific vehicle requirements, and log them straight from the Schedule tab.
+* **Automated Notifications:** Background workers powered by **WorkManager** deliver timely reminders for upcoming and overdue maintenance, alerting once when an item becomes due and then at most daily, weekly, or monthly while it stays overdue.
 
 ### Fuel & EV Charging Logging
-* **Fuel Fill-Up Logs:** Record odometer readings, fuel amounts, price per unit, and total cost during fill-ups.
-* **EV Charging Calculator & History:** Complete support for electric vehicle charging sessions, kWh energy tracking, charging rates, and electricity costs.
+* **Fuel Fill-Up Logs:** Record odometer readings (or the trip distance since the last reading), fuel amounts, price per unit, and total cost during fill-ups. Tap any entry to edit it.
+* **Missed Fill-Ups:** Mark a fill-up as following a forgotten one, so the gap is left out of fuel economy instead of showing a false spike.
+* **EV Charging Calculator & History:** Complete support for electric vehicle charging sessions, kWh energy tracking, charging rates, price per kWh, and electricity costs.
 * **Multi-Unit Efficiency Calculations:** Automatically computes efficiency in **MPG (US/UK)**, **L/100km**, **km/L**, or **kWh/100mi**.
 * **Expense Patterns:** Monitor fuel and charging expense trends over time.
 
 ### Cost of Ownership Analytics
 * **Total Expense Breakdown:** In-depth visual breakdown comparing maintenance, fuel, charging, and part expenses.
+* **Recurring Costs:** Add insurance, tax, registration, loan/lease, or other payments that repeat monthly, quarterly, or annually; every payment made in the selected period is counted.
 * **Cost Metrics:** Calculate precise cost-per-mile / cost-per-kilometer metrics and operational cost trends over time.
+
+### Trips, Mods & Knowledge Base
+* **Trip & Mileage Tracking:** Log trips manually or with GPS, separating business and personal mileage, with a mileage reimbursement rate.
+* **Modifications:** Track upgrades with categories, costs, photos, and product links.
+* **Knowledge Base:** Built-in torque specification catalog plus your own vehicle notes.
 
 ### NHTSA Safety Recalls & Campaign Management
 * **Recall Lookup & Status Tracking:** Query the official **NHTSA Recall API** for safety recalls matching your vehicle's **year, make, and model**, and track campaign resolution status (Open, Serviced/Completed, Does Not Affect) per vehicle.
 * **VIN Verification on NHTSA.gov:** NHTSA's public API does not support VIN-specific recall lookups, so results cover the general year/make/model. If a VIN is saved, Vectura Garage provides a one-tap link to NHTSA.gov's VIN lookup to confirm which recalls actually apply to your vehicle.
 
 ### OBD2 Vehicle Diagnostics
-* **Bluetooth OBD2 Scanner:** Connect to standard Bluetooth OBD2 adapters to read live engine telemetry (RPM, speed, coolant temperature, fuel level, VIN) and scan diagnostic trouble codes (DTCs).
+* **OBD2 Scanner:** Connect to ELM327-compatible Bluetooth, Bluetooth LE, or Wi-Fi OBD2 adapters to read live engine telemetry (RPM, speed, coolant temperature, fuel level, VIN) and scan diagnostic trouble codes (DTCs).
 
 ### Vehicle Parts Directory & Estimator
 * **Parts Cheat Sheet:** Track exact part numbers and specifications for essential components—such as oil filters, air filters, cabin filters, spark plugs, wiper blades, tire sizes, battery types, and fluid capacities.
 * **Cost Estimator:** Estimate parts costs and plan upcoming routine replacement budgets accurately.
+* **Supplies:** Keep a list of parts and fluids you've bought or have in stock, with part numbers, suppliers, quantities, costs, and product links.
+
+### Vehicle Documents
+* **Registration, Insurance & Bill of Sale:** Store photos or PDFs of your documents, with renewal dates and expiration reminders.
 
 ### PDF Report Export
 * **Exportable Maintenance Histories:** Generate professional, formatted PDF service records ready for personal archiving, insurance, or vehicle resale value verification.
 
-### Home Screen Widgets & Launcher Shortcuts
-* **Android Glance Widgets:** Access home screen widgets for viewing maintenance status, logging fuel fill-ups, or updating vehicle odometers.
+### Home Screen Widgets, Tiles & Launcher Shortcuts
+* **Android Glance Widgets:** Four resizable widgets (Maintenance, Log Fuel, Odometer, Quick Actions) that follow the app's colors. Each can show a different vehicle; the Maintenance widget lists every overdue and upcoming task.
+* **Quick Settings Tiles:** Log a fill-up or update the odometer from the Quick Settings panel.
 * **Quick Launcher Shortcuts:** Fast action shortcuts on the app icon for quick access to fuel logging and odometer updates.
+
+### Languages
+* Available in English, Chinese (Simplified), Czech, Dutch, French, German, Italian, Polish, Portuguese, Russian, Spanish, Turkish, and Urdu (right-to-left), with an in-app language picker on every supported Android version.
 
 ### Privacy & Data Backup
 * **Local-First Storage:** Fully functional offline data storage backed by **Room Persistence Library**.
-* **Self-Hosted LubeLogger Sync:** Seamlessly sync service records and fuel fill-up logs with your personal LubeLogger server.
+* **Vectura Garage Server Sync:** Two-way sync of vehicles, logs, photos, attachments, and shared settings with a self-hosted Vectura Garage Server. Syncs shortly after each edit and in the background, merges without duplicates on the first sync, and keeps a conflict log.
+* **Self-Hosted LubeLogger Sync:** Sync vehicles, service and repair records (with notes and attachments), fuel and charging logs, mods, supplies, and notes with your personal LubeLogger server.
+* **Import from Other Apps:** Bring in fuel logs and service costs from Spritmonitor, Fuelly, Fuelio, or any CSV fuel log.
 * **Full ZIP Backup & Restore:** Export your entire garage as a single `.zip` containing the Room SQLite database and your vehicle photo library, and restore it on any device. Restores are validated (schema version check, Zip Slip protection) before any live data is replaced.
 * **Automatic Local Folder Backup:** Write `garage-backup.zip` to a folder of your choice via the Storage Access Framework.
 * **Secure WebDAV Cloud Backup:** Schedule or run automated uploads of the same ZIP backup to a WebDAV server, backed by **AndroidX Security Crypto** for credential protection.
@@ -93,6 +112,8 @@ A few behaviors that aren't obvious from the UI alone:
 * **Odometer updates are log entries.** "Update Odometer" (dialog, widget, or launcher shortcut) saves a zero-cost *Odometer Check-in* maintenance record, which then feeds the computed current mileage.
 * **Recalls are year/make/model-level.** See [NHTSA Safety Recalls](#nhtsa-safety-recalls--campaign-management); use the NHTSA.gov VIN link for vehicle-specific confirmation.
 * **Backups are complete snapshots.** A backup is the raw database plus images, so restoring replaces *all* current data. Backups from a newer app version are rejected rather than risking an unreadable database.
+* **Sync merges, backups replace.** Vectura Garage Server sync works record by record, and the newest edit wins. While sync is on, WebDAV backups to the same server are paused, because the server already has your data; local backups keep running.
+* **Missed fill-ups break the chain.** Fuel economy is measured between consecutive fill-ups, so a fill-up flagged as following a missed one doesn't count toward averages, best/worst, widgets, or charts.
 
 ---
 
@@ -112,7 +133,7 @@ Vectura Garage is engineered according to modern Android development standards f
 | **Background Tasks** | [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager) | Reliable periodic background task scheduling |
 | **Camera & Barcode Scanning** | [CameraX](https://developer.android.com/training/camerax) + [ZXing Embedded](https://github.com/journeyapps/zxing-android-embedded) | Open-source, on-device camera barcode scanning for VINs |
 | **App Widgets** | [Android Glance](https://developer.android.com/jetpack/compose/glance) | Declarative Compose-based home screen app widgets |
-| **Networking** | [Retrofit](https://square.github.io/retrofit/) + [OkHttp](https://square.github.io/okhttp/) + [Gson](https://github.com/google/gson) | Type-safe HTTP client for NHTSA API & WebDAV communication |
+| **Networking** | [Retrofit](https://square.github.io/retrofit/) + [OkHttp](https://square.github.io/okhttp/) + [Gson](https://github.com/google/gson) | HTTP clients for NHTSA, WebDAV, LubeLogger & Vectura Garage Server sync |
 | **Image Loading** | [Coil 3](https://coil-kt.github.io/coil/) | Kotlin-first image loading library for Compose |
 
 ---
@@ -125,13 +146,18 @@ Garage/
 │   ├── src/main/
 │   │   ├── java/com/fearmikey/garage/
 │   │   │   ├── data/             # Local Room DB, Entities, DAOs, Repositories, DTOs & Fuel Engine
+│   │   │   │   ├── cost/         # Cost of ownership & recurring cost math
 │   │   │   │   ├── fuel/         # Fuel economy calculator & logs
+│   │   │   │   ├── importer/     # Importers for other apps' exports (Spritmonitor, Fuelly, Fuelio, CSV)
 │   │   │   │   ├── local/        # Room database, converters & preferences
-│   │   │   │   ├── remote/       # Retrofit APIs (NHTSA VIN Decoder & Recalls)
+│   │   │   │   ├── remote/       # Retrofit APIs (NHTSA VIN Decoder & Recalls) & LubeLogger client
 │   │   │   │   ├── repository/   # Data repositories & WebDAV cloud sync
-│   │   │   │   └── schedule/     # Maintenance schedule rules engine
+│   │   │   │   ├── schedule/     # Maintenance schedule rules engine
+│   │   │   │   └── sync/         # Vectura Garage Server sync engine, merge & settings sync
 │   │   │   ├── di/               # Hilt Dependency Injection modules
 │   │   │   ├── notification/     # WorkManager background workers & notifications
+│   │   │   ├── obd/              # OBD2 adapter connections & ELM327 protocol
+│   │   │   ├── service/          # Trip tracking service & Quick Settings tiles
 │   │   │   ├── ui/               # Jetpack Compose UI screens, ViewModels & Material 3 theme
 │   │   │   │   ├── components/   # Reusable UI components
 │   │   │   │   ├── cost/         # Cost of ownership screen & analytics
@@ -144,7 +170,7 @@ Garage/
 │   │   │   │   ├── vehicle/      # Vehicle detail, specs, parts & VIN scanner
 │   │   │   │   └── theme/        # Material Design 3 colors, typography & theme
 │   │   │   ├── util/             # Helpers (VIN validator, formatters, unit converters)
-│   │   │   └── widget/           # Android Glance home screen widget & receiver
+│   │   │   └── widget/           # Android Glance home screen widgets & receivers
 │   │   └── res/                  # Android resources (Strings, Drawables, XML)
 │   └── src/test/                 # Unit tests for repositories, viewmodels & rules engine
 ├── gradle/                       # Gradle wrapper & Version Catalog (libs.versions.toml)
@@ -189,6 +215,12 @@ Garage/
 ### Run Unit Tests
 ```bash
 ./gradlew test
+```
+
+### Continuous Integration
+Every push and pull request runs the unit tests, a debug build, and lint on GitHub Actions (`.github/workflows/ci.yml`):
+```bash
+./gradlew testDebugUnitTest assembleDebug lintDebug
 ```
 
 ---

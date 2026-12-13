@@ -1,0 +1,9 @@
+Garage is now Vectura Garage, with a new icon.
+• Two-way sync with a self-hosted Vectura Garage Server, including settings
+• Import fuel logs from Spritmonitor, Fuelly, Fuelio or CSV
+• Service records: several attachments, Markdown notes, custom tasks
+• Recurring costs; PDFs for registration and insurance
+• Fill-ups by trip distance; missed fill-ups skip economy
+• Redesigned, resizable widgets
+• Czech; Indonesian Rupiah
+• Fewer repeated reminder alerts
