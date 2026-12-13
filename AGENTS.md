@@ -62,14 +62,20 @@ The user saying "do a release" or "new release build" approves committing, taggi
 1. Re-check the F-Droid state (above).
 2. Bump `versionCode` (+1) and `versionName` in `app/build.gradle.kts`. Keep `vcsInfo { include = false }` and `dependenciesInfo { includeInApk = false }`.
 3. Add a new `## [X.Y.Z] - YYYY-MM-DD` section at the top of `CHANGELOG.md`. Never add to an already released section.
-4. Create `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` with concise notes (500 characters max).
-5. Update the version badge in `README.md` (and other README content if needed), plus `.agent_manifest.json` for any code changes.
-6. Make **one** commit, `Release X.Y.Z: <short summary>` (no AI attribution), then create an annotated tag on it: `git tag -a vX.Y.Z -m "Release X.Y.Z"`. There's no follow-up "recipe" commit: the tag points at the release commit.
-7. `git push origin master && git push origin vX.Y.Z`
-8. Run `scripts/build-release.sh vX.Y.Z` in the background (about 5-10 min). It clones the pushed tag from GitHub into a temp dir, runs `git clean -dffx`, builds with `./gradlew --no-daemon assembleRelease` using Android Studio's JBR, signs with `apksigner`, and writes `dist/vX.Y.Z/app-release.apk`.
-9. Check the printed `Certificate SHA-256`: it must equal `AllowedAPKSigningKeys`. The script deletes the APK and fails if it doesn't. Stop if anything differs.
-10. Create the GitHub release: write the version's CHANGELOG section to a temp file, then run `gh release create vX.Y.Z dist/vX.Y.Z/app-release.apk --title "Vectura Garage X.Y.Z" --notes-file <file>`. If `gh` is unavailable, ask the user to upload `app-release.apk` in the browser, keeping that exact file name.
-11. F-Droid follow-up: **none.** The checkupdates bot picks up the tag. Don't open version-bump MRs or edit fdroiddata.
+4. **"What's new" popup:** run `python3 scripts/whatsnew_from_changelog.py X.Y.Z`. It turns the section's bold `* **Title:** text` bullets under Added and Changed (at most 6; `<!-- whatsnew: skip -->` in a bullet drops it, `<!-- whatsnew: headline -->` forces it in from any subsection) into the `X.Y.Z` entry in `ui/whatsnew/WhatsNew.kt` and English strings in `values/strings_whatsnew.xml`, and writes `TODO(translate)` placeholders into the 12 other locales. Then:
+   * Review and trim the English in `values/strings_whatsnew.xml`: a short title and one plain sentence per item, no menu paths unless they are the point. Swap the icon in `WhatsNew.kt` if the keyword guess is off. Re-running the script regenerates the entry, so edit after the last run.
+   * Translate the `whats_new_<version>_*` strings in every `values-*/strings_whatsnew.xml` (same tone and terms as the rest of that locale's strings), and delete each `TODO(translate) ` prefix and the `TODO(whatsnew)` comment. Never leave English or machine placeholders.
+   * Run `./gradlew --no-daemon testDebugUnitTest` (or at least `--tests '*WhatsNew*'`). `WhatsNewEntriesTest` fails while the running versionName has no entry or any TODO is left.
+   * A release that shouldn't pop up (a fix-only patch release, for example): `python3 scripts/whatsnew_from_changelog.py X.Y.Z --silent` lists it in `WhatsNew.silent` instead. Users who skip it still get the earlier versions' headlines on their next update.
+   * `scripts/build-release.sh` runs `scripts/check-whatsnew.sh` on the tag before building and refuses a tag without a complete entry (or silent listing), so do this before tagging.
+5. Create `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` with concise notes (500 characters max).
+6. Update the version badge in `README.md` (and other README content if needed), plus `.agent_manifest.json` for any code changes.
+7. Make **one** commit, `Release X.Y.Z: <short summary>` (no AI attribution), then create an annotated tag on it: `git tag -a vX.Y.Z -m "Release X.Y.Z"`. There's no follow-up "recipe" commit: the tag points at the release commit.
+8. `git push origin master && git push origin vX.Y.Z`
+9. Run `scripts/build-release.sh vX.Y.Z` in the background (about 5-10 min). It clones the pushed tag from GitHub into a temp dir, runs `git clean -dffx`, checks the What's new entry (`scripts/check-whatsnew.sh`), builds with `./gradlew --no-daemon assembleRelease` using Android Studio's JBR, signs with `apksigner`, and writes `dist/vX.Y.Z/app-release.apk`.
+10. Check the printed `Certificate SHA-256`: it must equal `AllowedAPKSigningKeys`. The script deletes the APK and fails if it doesn't. Stop if anything differs.
+11. Create the GitHub release: write the version's CHANGELOG section to a temp file, then run `gh release create vX.Y.Z dist/vX.Y.Z/app-release.apk --title "Vectura Garage X.Y.Z" --notes-file <file>`. If `gh` is unavailable, ask the user to upload `app-release.apk` in the browser, keeping that exact file name.
+12. F-Droid follow-up: **none.** The checkupdates bot picks up the tag. Don't open version-bump MRs or edit fdroiddata.
 
 ### Signing secrets
 The script reads `KEYSTORE`, `KS_PASS`, and optionally `KEY_PASS` and `KEY_ALIAS` from `~/.config/garage-release/release.env` (mode 600), and prompts for anything that's missing. Passwords reach `keytool`/`apksigner` only through environment variables. Agents must **never** read, print, or grep that file, and never ask for passwords in chat. If the file doesn't exist, give the user these commands:

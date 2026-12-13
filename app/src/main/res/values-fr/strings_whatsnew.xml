@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">Nouveautés de la %1$s</string>
     <string name="whats_new_got_it">Compris</string>
     <string name="whats_new_see_all">Voir toutes les modifications</string>
     <string name="whats_new_settings_summary">Les points forts de cette version</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">Nouveautés</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">Version %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">Les mises à jour précédentes (%1$s) sont dans « %2$s ».</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Désormais Vectura Garage</string>
     <string name="whats_new_160_name_desc">La même app avec un nouveau nom et une nouvelle icône de jauge. Vos données et réglages restent inchangés.</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">La carte grise, la carte d\'assurance et le certificat de cession acceptent un PDF en plus d\'une photo.</string>
     <string name="whats_new_160_costs_title">Coûts récurrents et tâches personnalisées</string>
     <string name="whats_new_160_costs_desc">Comptez l\'assurance, les taxes ou les mensualités dans le coût total de possession et enregistrez vos propres tâches d\'entretien.</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.first
 
 /** What to do about the "What's new" dialog on this app start. */
 enum class WhatsNewDecision {
-    /** Show the current version's entry; record the version once the user dismisses it. */
+    /** Show the entries since the last seen version; record the version once the user dismisses it. */
     SHOW,
 
     /** Don't show anything, just record the current version now. */
@@ -23,7 +23,8 @@ object WhatsNewPolicy {
      * @param isExistingInstall whether the app was already set up before this start (onboarding
      *   completed). Tells an update from a pre-"What's new" version apart from a fresh install,
      *   which gets the onboarding instead.
-     * @param hasEntry whether [WhatsNew] has a curated entry for the current version.
+     * @param hasEntry whether [WhatsNew] has at least one entry newer than the last seen version
+     *   and not newer than the current one.
      */
     fun decide(
         currentVersionCode: Int,
@@ -40,28 +41,37 @@ object WhatsNewPolicy {
 
     /**
      * Reads the stored state, applies [decide] and records the version right away unless the
-     * dialog should be shown. Returns the entry to show, or `null`.
+     * dialog should be shown. Returns what to show (every skipped version's entries, capped), or `null`.
      */
     suspend fun resolve(
         preferences: PreferencesRepository,
         currentVersionCode: Int,
         currentVersionName: String,
-        entryFor: (String) -> WhatsNewEntry? = WhatsNew::entryFor,
-    ): WhatsNewEntry? {
-        val entry = entryFor(currentVersionName)
+        updateFor: (lastSeenVersionName: String?, currentVersionName: String) -> WhatsNewUpdate? =
+            { lastSeen, current -> WhatsNew.updateSince(lastSeen, current) },
+    ): WhatsNewUpdate? {
+        val lastSeenCode = preferences.lastSeenVersionCode.first()
+        if (lastSeenCode == currentVersionCode) return null
+        val update = updateFor(preferences.lastSeenVersionName.first(), currentVersionName)
         val decision = decide(
             currentVersionCode = currentVersionCode,
-            lastSeenVersionCode = preferences.lastSeenVersionCode.first(),
+            lastSeenVersionCode = lastSeenCode,
             isExistingInstall = preferences.onboardingCompleted.first(),
-            hasEntry = entry != null,
+            hasEntry = update != null,
         )
         return when (decision) {
-            WhatsNewDecision.SHOW -> entry
+            WhatsNewDecision.SHOW -> update
             WhatsNewDecision.RECORD_ONLY -> {
-                preferences.setLastSeenVersionCode(currentVersionCode)
+                record(preferences, currentVersionCode, currentVersionName)
                 null
             }
             WhatsNewDecision.NOTHING -> null
         }
+    }
+
+    /** Stores the running version as seen (code for same/downgrade checks, name for the skipped-version range). */
+    suspend fun record(preferences: PreferencesRepository, versionCode: Int, versionName: String) {
+        preferences.setLastSeenVersionName(versionName)
+        preferences.setLastSeenVersionCode(versionCode)
     }
 }

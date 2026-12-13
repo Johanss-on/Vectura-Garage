@@ -146,13 +146,13 @@ fun GarageNavHost(
                 // Only on the dashboard: never over onboarding, a restore or a widget deep link.
                 val whatsNew by mainViewModel.whatsNew.collectAsStateWithLifecycle()
                 val uriHandler = rememberSafeUriHandler()
-                whatsNew?.takeIf { pendingDeepLink == null }?.let { entry ->
+                whatsNew?.takeIf { pendingDeepLink == null }?.let { update ->
                     WhatsNewDialog(
-                        entry = entry,
+                        update = update,
                         onDismiss = mainViewModel::onWhatsNewDismissed,
                         onSeeAllChanges = {
                             mainViewModel.onWhatsNewDismissed()
-                            uriHandler.openUri(entry.releaseNotesUrl)
+                            uriHandler.openUri(update.seeAllUrl)
                         },
                     )
                 }

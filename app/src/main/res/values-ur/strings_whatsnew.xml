@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">%1$s میں نیا کیا ہے</string>
     <string name="whats_new_got_it">ٹھیک ہے</string>
     <string name="whats_new_see_all">تمام تبدیلیاں دیکھیں</string>
     <string name="whats_new_settings_summary">اس ورژن کی اہم باتیں</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">نیا کیا ہے</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">ورژن %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">پچھلی اپڈیٹس (%1$s) “%2$s” میں ہیں۔</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">اب Vectura Garage</string>
     <string name="whats_new_160_name_desc">وہی ایپ، نئے نام اور گیج والے نئے آئیکن کے ساتھ۔ آپ کا ڈیٹا اور سیٹنگز ویسے ہی رہیں گی۔</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">رجسٹریشن، انشورنس کارڈ اور بل آف سیل میں تصویر کے ساتھ PDF بھی لگ سکتی ہے۔</string>
     <string name="whats_new_160_costs_title">باقاعدہ اخراجات اور اپنے کام</string>
     <string name="whats_new_160_costs_desc">انشورنس، ٹیکس یا قرض کی قسطیں ملکیت کی کل لاگت میں شامل کریں، اور سروس کے اپنے کام محفوظ کریں۔</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

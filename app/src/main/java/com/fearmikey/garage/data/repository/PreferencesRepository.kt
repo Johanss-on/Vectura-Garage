@@ -33,6 +33,9 @@ interface PreferencesRepository {
     /** versionCode last opened, `null` on a fresh install or before the "What's new" feature existed. */
     val lastSeenVersionCode: Flow<Int?>
         get() = flowOf(null)
+    /** versionName stored with [lastSeenVersionCode], `null` when the last opened version didn't record it. */
+    val lastSeenVersionName: Flow<String?>
+        get() = flowOf(null)
     val isModsGridView: Flow<Boolean>
         get() = flowOf(false)
     val includeModsInCost: Flow<Boolean>
@@ -101,6 +104,7 @@ interface PreferencesRepository {
     suspend fun setBuyMeACoffeeDontAskAgain(dontAskAgain: Boolean)
     suspend fun setBuyMeACoffeeNextPromptOpenCount(openCount: Int)
     suspend fun setLastSeenVersionCode(versionCode: Int) {}
+    suspend fun setLastSeenVersionName(versionName: String) {}
     suspend fun setModsGridView(isGrid: Boolean) {}
     suspend fun setIncludeModsInCost(includeMods: Boolean) {}
     suspend fun setIncludePurchaseInCost(include: Boolean) {}
@@ -151,6 +155,7 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
     override val buyMeACoffeeDontAskAgain: Flow<Boolean> = preferencesManager.buyMeACoffeeDontAskAgain
     override val buyMeACoffeeNextPromptOpenCount: Flow<Int> = preferencesManager.buyMeACoffeeNextPromptOpenCount
     override val lastSeenVersionCode: Flow<Int?> = preferencesManager.lastSeenVersionCode
+    override val lastSeenVersionName: Flow<String?> = preferencesManager.lastSeenVersionName
     override val isModsGridView: Flow<Boolean> = preferencesManager.isModsGridView
     override val includeModsInCost: Flow<Boolean> = preferencesManager.includeModsInCost
     override val includePurchaseInCost: Flow<Boolean> = preferencesManager.includePurchaseInCost
@@ -235,6 +240,10 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
 
     override suspend fun setLastSeenVersionCode(versionCode: Int) {
         preferencesManager.setLastSeenVersionCode(versionCode)
+    }
+
+    override suspend fun setLastSeenVersionName(versionName: String) {
+        preferencesManager.setLastSeenVersionName(versionName)
     }
 
     override suspend fun setModsGridView(isGrid: Boolean) {
