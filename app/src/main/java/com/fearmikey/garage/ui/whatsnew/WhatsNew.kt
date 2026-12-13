@@ -2,11 +2,15 @@ package com.fearmikey.garage.ui.whatsnew
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.PictureAsPdf
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.fearmikey.garage.R
@@ -65,6 +69,17 @@ object WhatsNew {
     const val MAX_VERSIONS_SHOWN = 2
 
     val entries: List<WhatsNewEntry> = listOf(
+        // whatsnew:begin 1.6.1
+        WhatsNewEntry(
+            versionName = "1.6.1",
+            items = listOf(
+                WhatsNewItem(Icons.Filled.QrCodeScanner, R.string.whats_new_161_scan_title, R.string.whats_new_161_scan_desc),
+                WhatsNewItem(Icons.Filled.BugReport, R.string.whats_new_161_crash_title, R.string.whats_new_161_crash_desc),
+                WhatsNewItem(Icons.Filled.AttachMoney, R.string.whats_new_161_money_title, R.string.whats_new_161_money_desc),
+                WhatsNewItem(Icons.Filled.Celebration, R.string.whats_new_161_whats_title, R.string.whats_new_161_whats_desc),
+            ),
+        ),
+        // whatsnew:end 1.6.1
         // whatsnew:begin 1.6.0
         WhatsNewEntry(
             versionName = "1.6.0",

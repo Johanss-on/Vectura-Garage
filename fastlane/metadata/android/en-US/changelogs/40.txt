@@ -1,0 +1,7 @@
+• Fixed a crash when saving an edit on some phones
+• Scan a QR code to connect to Vectura Garage Server
+• "What's new" after each update
+• Money follows your language (thousands separators, currency format)
+• Confirm before importing a backup
+• LubeLogger: EVs stay Electric; no fake battery levels on fill-ups
+• Fixes for VIN changes, odometer warnings, metric edits, document expiry days, EV wording and layout

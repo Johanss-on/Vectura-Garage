@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">版本 %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">更早的更新（%1$s）请见“%2$s”。</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">扫码连接</string>
+    <string name="whats_new_161_scan_desc">扫描服务器显示的二维码，即可设置与 Vectura Garage Server 的同步。</string>
+    <string name="whats_new_161_crash_title">修复保存时崩溃</string>
+    <string name="whats_new_161_crash_desc">在部分手机上，保存对现有条目的修改不再导致应用崩溃。</string>
+    <string name="whats_new_161_money_title">金额本地化显示</string>
+    <string name="whats_new_161_money_desc">金额现在带有千位分隔符，货币符号和小数格式会跟随您的语言。</string>
+    <string name="whats_new_161_whats_title">更新后的新功能</string>
+    <string name="whats_new_161_whats_desc">每次更新后此列表会显示一次。您可以随时在“设置”中再次打开。</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">现名 Vectura Garage</string>
     <string name="whats_new_160_name_desc">同一款应用，换了新名称和新的仪表盘图标。您的数据和设置保持不变。</string>

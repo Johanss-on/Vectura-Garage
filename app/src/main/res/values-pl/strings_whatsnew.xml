@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Wersja %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Wcześniejsze aktualizacje (%1$s) są w „%2$s”.</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">Połącz przez skanowanie</string>
+    <string name="whats_new_161_scan_desc">Skonfiguruj synchronizację z Vectura Garage Server, skanując kod QR wyświetlany przez twój serwer.</string>
+    <string name="whats_new_161_crash_title">Naprawione zapisywanie</string>
+    <string name="whats_new_161_crash_desc">Zapisanie zmiany w istniejącym wpisie nie powoduje już awarii aplikacji na niektórych telefonach.</string>
+    <string name="whats_new_161_money_title">Kwoty w twoim języku</string>
+    <string name="whats_new_161_money_desc">Kwoty mają separatory tysięcy, a symbol waluty i miejsca dziesiętne są zgodne z twoim językiem.</string>
+    <string name="whats_new_161_whats_title">Nowości po aktualizacji</string>
+    <string name="whats_new_161_whats_desc">Ta lista pojawia się raz po każdej aktualizacji. Możesz ją ponownie otworzyć w Ustawieniach.</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Teraz Vectura Garage</string>
     <string name="whats_new_160_name_desc">Ta sama aplikacja z nową nazwą i nową ikoną wskaźnika. Twoje dane i ustawienia pozostają bez zmian.</string>

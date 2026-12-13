@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Versie %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Eerdere updates (%1$s) staan onder ‘%2$s’.</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">Scannen om te verbinden</string>
+    <string name="whats_new_161_scan_desc">Stel synchronisatie met Vectura Garage Server in door de QR-code te scannen die je server toont.</string>
+    <string name="whats_new_161_crash_title">Opslaan hersteld</string>
+    <string name="whats_new_161_crash_desc">Een wijziging in een bestaande invoer opslaan laat de app op sommige telefoons niet meer crashen.</string>
+    <string name="whats_new_161_money_title">Bedragen in jouw taal</string>
+    <string name="whats_new_161_money_desc">Bedragen krijgen scheidingstekens voor duizendtallen, en valutateken en decimalen volgen je taal.</string>
+    <string name="whats_new_161_whats_title">Nieuw na updates</string>
+    <string name="whats_new_161_whats_desc">Deze lijst verschijnt één keer na elke update. Je kunt hem altijd opnieuw openen via Instellingen.</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Nu Vectura Garage</string>
     <string name="whats_new_160_name_desc">Dezelfde app met een nieuwe naam en een nieuw meter-icoon. Je gegevens en instellingen blijven zoals ze waren.</string>

@@ -242,7 +242,8 @@ class WriteTest(unittest.TestCase):
         self.repo.run("9.1.0", silent=True)
         kt = self.repo.kotlin()
         self.assertNotIn("whatsnew:begin 9.1.0", kt)
-        self.assertNotIn("QrCodeScanner", kt)
+        # Its items are gone (QrCodeScanner may still be imported for a real entry that uses it).
+        self.assertNotIn("whats_new_910_", kt)
         self.assertIn('        "9.1.0",\n', kt)
         self.assertNotIn("9.1.0", self.repo.strings("values-de"))
         # Idempotent, and generating an entry again takes it off the silent list.
@@ -285,7 +286,8 @@ class CheckScriptTest(unittest.TestCase):
 
     def test_existingEntryPasses(self):
         self.assertEqual(0, self.check("1.6.0").returncode)
-        self.assertEqual(1, self.check("1.6.1").returncode)
+        # A version that will never be released, so the test doesn't break when a real one ships.
+        self.assertEqual(1, self.check("0.0.1").returncode)
 
 
 class RealChangelogTest(unittest.TestCase):

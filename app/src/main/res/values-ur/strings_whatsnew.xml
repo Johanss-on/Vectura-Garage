@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">ورژن %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">پچھلی اپڈیٹس (%1$s) “%2$s” میں ہیں۔</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">اسکین کر کے جوڑیں</string>
+    <string name="whats_new_161_scan_desc">اپنے سرور پر دکھائے گئے QR کوڈ کو اسکین کر کے Vectura Garage Server سنک سیٹ اپ کریں۔</string>
+    <string name="whats_new_161_crash_title">محفوظ کرنے کا مسئلہ حل</string>
+    <string name="whats_new_161_crash_desc">کسی موجودہ اندراج میں تبدیلی محفوظ کرنے سے اب کچھ فونز پر ایپ کریش نہیں ہوتی۔</string>
+    <string name="whats_new_161_money_title">رقم آپ کی زبان میں</string>
+    <string name="whats_new_161_money_desc">رقوم میں اب ہزار کو الگ کرنے والے نشان ہیں، اور کرنسی کا نشان اور اعشاریہ آپ کی زبان کے مطابق ہیں۔</string>
+    <string name="whats_new_161_whats_title">اپ ڈیٹ کے بعد نیا کیا ہے</string>
+    <string name="whats_new_161_whats_desc">یہ فہرست ہر اپ ڈیٹ کے بعد ایک بار دکھائی دیتی ہے۔ اسے کسی بھی وقت ترتیبات سے دوبارہ کھولیں۔</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">اب Vectura Garage</string>
     <string name="whats_new_160_name_desc">وہی ایپ، نئے نام اور گیج والے نئے آئیکن کے ساتھ۔ آپ کا ڈیٹا اور سیٹنگز ویسے ہی رہیں گی۔</string>

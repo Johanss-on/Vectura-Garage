@@ -1,4 +1,4 @@
-## [Unreleased]
+## [1.6.1] - 2026-12-13
 
 ### Added
 
@@ -11,7 +11,7 @@
 
 ### Fixed
 
-* **Crash When Saving an Edit:** On some phones (seen on a Pixel with Android 17), saving a change to an existing entry, such as a supply's quantity, crashed the app with "too many levels of trigger recursion". Edits now save normally on every Android version, and they are still sent to Vectura Garage Server.
+* **Crash When Saving an Edit:** On some phones (seen on a Pixel with Android 17), saving a change to an existing entry, such as a supply's quantity, crashed the app with "too many levels of trigger recursion". Edits now save normally on every Android version, and they are still sent to Vectura Garage Server. <!-- whatsnew: headline -->
 * **Electric Vehicles Stay Electric in LubeLogger Sync:** If the LubeLogger server didn't report a vehicle's fuel type, a sync that updated the vehicle sent it back as Gasoline, even for an EV added as Electric. Vehicles Vectura Garage knows are electric (including from their decoded specs) now go back as Electric in that case and sync charging sessions, and a vehicle added to LubeLogger is linked right away.
 * **No Battery Levels on Gas Fill-Ups:** Fill-ups sent to LubeLogger no longer include a made-up 20% → 80% state of charge. Only charging sessions send battery levels; edited fill-ups keep whatever the server has.
 * **Confirm Before Importing a Backup:** Settings › Data, Backup & Sync › Import backup now asks "Replace all data?" after you pick the file, and nothing changes until you tap Replace. Cancel leaves your data as it is.
@@ -26,7 +26,7 @@
 * **Edit Maintenance Record Title:** Editing a maintenance record shows "Edit Maintenance Record" instead of "Add Maintenance Record".
 * **Electric Vehicle Wording:** For electric vehicles, the Fuel tab is called Charging, and Expenses shows "Charging Spent" with the number of charging sessions instead of fill-ups.
 * **Saving Without Changes in Metric Units:** Opening a fill-up, charging session or service record and tapping Save without changing anything no longer shifts its odometer or fuel amount slightly (for example 85,600 mi becoming 85,600.095) and no longer marks it as changed for sync.
-* **Money in Your Language:** Totals now have thousands separators ($42,005.85), and the currency symbol, decimal comma and spacing follow the app language (619,39 € in German). This covers Cost of Ownership, recurring costs, documents, fuel and charging, mods, supplies, trips, widgets and the PDF report. Prices per unit (0,725 €/km) follow it too.
+* **Money in Your Language:** Totals now have thousands separators ($42,005.85), and the currency symbol, decimal comma and spacing follow the app language (619,39 € in German). This covers Cost of Ownership, recurring costs, documents, fuel and charging, mods, supplies, trips, widgets and the PDF report. Prices per unit (0,725 €/km) follow it too. <!-- whatsnew: headline -->
 * **Recall Dates:** Recall report dates are shown in your language's date format (Mar 6, 2019) instead of NHTSA's day/month/year text, which read as month/day in the US.
 * **Days Until a Document Expires:** "Expires in" counted 24-hour blocks and showed one day too few for most of the day. It now counts calendar days, so a document expiring Dec 24 shows 11 days all of Dec 13.
 * **Mileage Rate When Switching Units:** Switching between miles and kilometers converts the mileage reimbursement rate (0.725 per mile becomes 0.4505 per km) instead of keeping the number with the new unit. Changing the currency doesn't convert it.

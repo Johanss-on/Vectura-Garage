@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Version %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Earlier updates (%1$s) are under “%2$s”.</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">Scan to connect</string>
+    <string name="whats_new_161_scan_desc">Set up Vectura Garage Server sync by scanning the QR code your server shows.</string>
+    <string name="whats_new_161_crash_title">Saving edits fixed</string>
+    <string name="whats_new_161_crash_desc">Saving a change to an existing entry no longer crashes the app on some phones.</string>
+    <string name="whats_new_161_money_title">Money in your language</string>
+    <string name="whats_new_161_money_desc">Amounts get thousands separators, and the currency symbol and decimals follow your language.</string>
+    <string name="whats_new_161_whats_title">What\'s new after updates</string>
+    <string name="whats_new_161_whats_desc">This list appears once after each update. Open it again any time from Settings.</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Now Vectura Garage</string>
     <string name="whats_new_160_name_desc">Same app with a new name and a new gauge icon. Your data and settings stay as they were.</string>
