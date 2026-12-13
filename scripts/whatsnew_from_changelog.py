@@ -61,6 +61,8 @@ ICON_RULES: list[tuple[tuple[str, ...], str]] = [
     (("icon", "name", "rename", "look"), "AutoAwesome"),
     (("theme", "color", "colors", "palette"), "Palette"),
     (("setting", "settings"), "Settings"),
+    (("link", "url"), "Link"),
+    (("android", "phone"), "PhoneAndroid"),
 ]
 SLUG_STOPWORDS = {"a", "an", "the", "new", "now", "more", "better", "for", "on", "of", "and", "in", "to"}
 MARKER_RE = re.compile(r"\s*<!--\s*whatsnew:\s*(skip|headline)\s*-->\s*", re.I)

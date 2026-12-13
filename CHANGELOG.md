@@ -5,12 +5,13 @@
 * **What's New:** The first time you open the app after an update, a short "What's new" list shows that version's main changes, with "See all changes" for the full release notes. If you skipped versions, it lists the headlines of each one since the version you last opened, newest first (the latest two in full, older ones under "See all changes"). It shows once, only on the home screen, and not after a fresh install. Open it again from Settings › What's new in <version>.
 * **Scan to Connect:** Settings › Data, Backup & Sync › Vectura Garage Server sync has "Scan to connect": scan the QR code Vectura Garage Server shows after its setup or in its Settings › Connect a phone, check the server, username and (hidden) app password, tap Connect, and sync is set up and tested in one step. Turning sync on afterwards asks Replace or Merge as before. If WebDAV Cloud Sync isn't set up yet, it is filled in with the same server (backups stay off until you turn them on). Tapping the code's link on the phone opens the same confirmation.
 
-### Fixed
-
-* **Crash When Saving an Edit:** On some phones (seen on a Pixel with Android 17), saving a change to an existing entry, such as a supply's quantity, crashed the app with "too many levels of trigger recursion". Edits now save normally on every Android version, and they are still sent to Vectura Garage Server.
 ### Changed
 
 * **What's New in Every Release:** `scripts/whatsnew_from_changelog.py X.Y.Z` builds the "What's new" entry and English strings from the version's CHANGELOG section and leaves marked translation placeholders for the other 12 languages. A unit test fails while the app's version has no entry (unless it's listed as silent) or a placeholder is left, and `scripts/build-release.sh` refuses to build such a tag. The release steps in AGENTS.md include it. <!-- whatsnew: skip -->
+
+### Fixed
+
+* **Crash When Saving an Edit:** On some phones (seen on a Pixel with Android 17), saving a change to an existing entry, such as a supply's quantity, crashed the app with "too many levels of trigger recursion". Edits now save normally on every Android version, and they are still sent to Vectura Garage Server.
 
 ## [1.6.0] - 2026-12-12
 
