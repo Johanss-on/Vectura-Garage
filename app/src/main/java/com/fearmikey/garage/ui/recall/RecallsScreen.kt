@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.recall
 
+import com.fearmikey.garage.ui.util.formatNhtsaDate
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -380,7 +381,7 @@ private fun RecallCard(
             Text(recall.component, style = MaterialTheme.typography.titleMedium)
             recall.reportedDate?.let {
                 Text(
-                    stringResource(R.string.recalls_reported, it),
+                    stringResource(R.string.recalls_reported, formatNhtsaDate(it)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

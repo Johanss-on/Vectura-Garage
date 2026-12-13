@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.cost
 
+import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -199,7 +200,7 @@ private fun TotalCostCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "%s%.2f".format(uiState.currencySymbol, uiState.totalCost),
+                        text = formatMoney(uiState.totalCost, uiState.currencySymbol),
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -367,11 +368,12 @@ private fun CostSubStat(
                     text = title,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    // Two lines: "Maintenance & Repairs" (and longer translations) got cut off at one.
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "%s%.2f".format(currencySymbol, amount),
+                    text = formatMoney(amount, currencySymbol),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -481,7 +483,7 @@ private fun CategoryCostCard(
                 }
 
                 Text(
-                    text = "%s%.2f".format(currencySymbol, category.totalCost),
+                    text = formatMoney(category.totalCost, currencySymbol),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -571,7 +573,7 @@ private fun CostEntryRow(
         }
 
         Text(
-            text = "%s%.2f".format(currencySymbol, entry.cost),
+            text = formatMoney(entry.cost, currencySymbol),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
         )

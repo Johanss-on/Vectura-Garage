@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.dashboard
 
+import androidx.compose.ui.text.style.TextOverflow
+import com.fearmikey.garage.ui.util.calendarDaysUntil
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -824,8 +826,8 @@ private fun InfoRow(
 private fun ExpirationStatusChip(expirationDate: Long?) {
     if (expirationDate == null) return
 
-    val now = System.currentTimeMillis()
-    val daysLeft = TimeUnit.MILLISECONDS.toDays(expirationDate - now)
+    // Calendar days in the device time zone, not 24-hour blocks (those came out one day short).
+    val daysLeft = calendarDaysUntil(expirationDate, System.currentTimeMillis())
 
     val (label, color) = when {
         daysLeft < 0 -> stringResource(R.string.doc_status_expired, -daysLeft) to StatusOverdue
@@ -836,7 +838,16 @@ private fun ExpirationStatusChip(expirationDate: Long?) {
     AssistChip(
         onClick = {},
         enabled = false,
-        label = { Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) },
+        label = {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         leadingIcon = {
             Box(
                 modifier = Modifier

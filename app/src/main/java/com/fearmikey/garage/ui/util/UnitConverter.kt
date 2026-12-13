@@ -75,6 +75,49 @@ object UnitConverter {
     fun canonicalMilesFromInput(input: Int, unitSystem: UnitSystem): Double =
         canonicalMilesFromInput(input.toDouble(), unitSystem)
 
+    /*
+     * Edit forms show a stored value rounded to the user's unit (85,600 mi -> "137,760" km), so
+     * converting that text back gives a slightly different number (85,600.0954 mi). Saving an
+     * unchanged field must keep the stored value: the overloads with `stored` return it as-is when
+     * the input still equals what the form displayed for it.
+     */
+
+    /** Like [canonicalMilesFromInput], but returns [stored] when [input] is still its displayed value. */
+    fun canonicalMilesFromInput(input: Int, unitSystem: UnitSystem, stored: Double?): Double =
+        if ((stored != null) && (displayDistanceValue(stored, unitSystem) == input)) stored
+        else canonicalMilesFromInput(input, unitSystem)
+
+    /** Whole-mile variant (e.g. a charge's estimated range) of the overload above. */
+    fun canonicalWholeMilesFromInput(input: Int, unitSystem: UnitSystem, stored: Int?): Int =
+        if ((stored != null) && (displayDistanceValue(stored, unitSystem) == input)) stored
+        else canonicalMilesFromInput(input, unitSystem).roundToInt()
+
+    /** Text an edit form shows for a stored volume (3 decimals in the user's unit and language). */
+    fun volumeInputText(gallons: Double, unitSystem: UnitSystem): String =
+        "%.3f".format(displayVolumeValue(gallons, unitSystem))
+
+    /** Like [canonicalGallonsFromInput], but returns [stored] when [input] is still its displayed value. */
+    fun canonicalGallonsFromInput(input: Double, unitSystem: UnitSystem, stored: Double?): Double {
+        if (stored != null) {
+            val shown = volumeInputText(stored, unitSystem).parseToDoubleOrNull()
+            if ((shown != null) && (abs(shown - input) < VOLUME_INPUT_TOLERANCE)) return stored
+        }
+        return canonicalGallonsFromInput(input, unitSystem)
+    }
+
+    private const val VOLUME_INPUT_TOLERANCE = 0.0000001
+
+    /**
+     * Converts a money-per-distance rate (e.g. the mileage reimbursement rate) when the distance
+     * unit changes: 0.725 per mi -> 0.4505 per km and back. Rounded to 4 decimals so a mi -> km -> mi
+     * round trip gives back the typed rate. Same distance unit (or a UK/imperial switch) = unchanged.
+     */
+    fun convertRatePerDistance(rate: Double, from: UnitSystem, to: UnitSystem): Double {
+        if (from.distanceUnit == to.distanceUnit) return rate
+        val converted = if (to.distanceUnit == "km") rate / KM_PER_MILE else rate * KM_PER_MILE
+        return Math.round(converted * 10_000.0) / 10_000.0
+    }
+
     /** Formats a canonical mileage (miles) with thousands separators and unit label, e.g. "15,230 mi" or "24,510 km". */
     fun formatDistance(miles: Double, unitSystem: UnitSystem): String {
         val value = displayDistanceValue(miles, unitSystem)
@@ -108,8 +151,8 @@ object UnitConverter {
 
     /** Formats price per unit volume, given pricePerGallon. E.g. "$3.500/gal" or "€0.925/L". */
     fun formatPricePerVolume(pricePerGallon: Double, unitSystem: UnitSystem, currencySymbol: String = "$"): String = when (unitSystem) {
-        UnitSystem.IMPERIAL -> "%s%.3f/gal".format(currencySymbol, pricePerGallon)
-        UnitSystem.METRIC, UnitSystem.UK_MIXED -> "%s%.3f/L".format(currencySymbol, pricePerGallon / LITERS_PER_GALLON)
+        UnitSystem.IMPERIAL -> formatMoneyPerUnit(pricePerGallon, currencySymbol, "gal")
+        UnitSystem.METRIC, UnitSystem.UK_MIXED -> formatMoneyPerUnit(pricePerGallon / LITERS_PER_GALLON, currencySymbol, "L")
     }
 
     // Fuel economy conversions

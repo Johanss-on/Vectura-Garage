@@ -31,11 +31,49 @@ data class FuelEconomyEntry(
  * chain: the segment that would end there counts miles whose fuel is unknown, so it is dropped
  * along with any gallons gathered since the last full tank. A full tank marked that way becomes
  * the start of the next segment; a partial one leaves no start until the next full tank.
+ *
+ * A segment spanning an implausible distance is treated the same way (see [isOdometerGap]): an
+ * import of old fill-ups (e.g. 2024 at 45,000 mi next to 2026 fill-ups at 85,000 mi) otherwise
+ * produced one 40,000-mile "tank" and a best of 2,600 mpg.
  */
 object FuelEconomyCalculator {
 
-    /** One entry per full-tank fill-up that completes a measurable segment, oldest first. */
+    /** No real tank covers this much; shorter segments are never treated as gaps. */
+    const val GAP_MIN_MILES = 1_000.0
+
+    /** A segment longer than this many times the vehicle's typical (median) one is a gap. */
+    const val GAP_MEDIAN_FACTOR = 3.0
+
+    /** With no other segment to compare against, only a distance this long counts as a gap. */
+    const val GAP_MILES_WITHOUT_HISTORY = 2_500.0
+
+    /**
+     * True when [miles] between two full tanks is too long to be one tank: over [GAP_MIN_MILES] and
+     * over [GAP_MEDIAN_FACTOR] x the vehicle's typical segment, i.e. the median of its other segments
+     * ([otherSegmentMiles]) that are [GAP_MIN_MILES] or shorter (all others when none is; several
+     * gaps then can't hide each other). With no other segment at all: over [GAP_MILES_WITHOUT_HISTORY].
+     */
+    fun isOdometerGap(miles: Double, otherSegmentMiles: List<Double>): Boolean {
+        if (miles <= GAP_MIN_MILES) return false
+        val reference = otherSegmentMiles.filter { it <= GAP_MIN_MILES }.ifEmpty { otherSegmentMiles }
+        if (reference.isEmpty()) return miles > GAP_MILES_WITHOUT_HISTORY
+        return miles > GAP_MEDIAN_FACTOR * TrendStats.median(reference)
+    }
+
+    /**
+     * One entry per full-tank fill-up that completes a measurable segment, oldest first. Segments
+     * across an odometer gap ([isOdometerGap]) are left out, like a missed fill-up.
+     */
     fun entriesFor(records: List<FuelRecord>): List<FuelEconomyEntry> {
+        val all = segmentsFor(records)
+        if (all.isEmpty()) return all
+        val miles = all.map { it.milesDriven }
+        return all.filterIndexed { i, entry ->
+            !isOdometerGap(entry.milesDriven, miles.filterIndexed { j, _ -> j != i })
+        }
+    }
+
+    private fun segmentsFor(records: List<FuelRecord>): List<FuelEconomyEntry> {
         val sorted = records.sortedBy { it.mileage }
         val entries = mutableListOf<FuelEconomyEntry>()
         var segmentStart: FuelRecord? = null

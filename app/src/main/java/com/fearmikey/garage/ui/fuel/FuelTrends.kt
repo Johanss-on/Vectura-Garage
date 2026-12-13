@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.fuel
 
+import com.fearmikey.garage.ui.util.formatMoneyPerUnit
+import com.fearmikey.garage.ui.util.formatMoney
 import androidx.annotation.StringRes
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
@@ -98,7 +100,7 @@ private fun distanceInDisplayUnits(miles: Double, unitSystem: UnitSystem): Doubl
     UnitSystem.METRIC -> UnitConverter.milesToKm(miles)
 }
 
-private fun money(currency: String, amount: Double) = "%s%.2f".format(currency, amount)
+private fun money(currency: String, amount: Double) = formatMoney(amount, currency)
 
 fun buildFuelTrend(
     metric: FuelTrendMetric,
@@ -169,7 +171,7 @@ fun buildFuelTrend(
                 if (distance > 0.0) segs.sumOf { it.costUsed } / distance else null
             },
             higherIsBetter = false,
-            formatValue = { "%s%.3f/%s".format(currency, it, unitSystem.distanceUnit) },
+            formatValue = { formatMoneyPerUnit(it, currency, unitSystem.distanceUnit) },
             formatDelta = { "%.3f".format(it) },
         )
     }
@@ -201,7 +203,7 @@ fun buildFuelTrend(
                 if (volume > 0.0) recs.sumOf { it.totalCost } / volume else null
             },
             higherIsBetter = false,
-            formatValue = { "%s%.3f/%s".format(currency, it, unitSystem.volumeUnit) },
+            formatValue = { formatMoneyPerUnit(it, currency, unitSystem.volumeUnit) },
             formatDelta = { "%.3f".format(it) },
         )
     }
@@ -265,7 +267,7 @@ fun buildChargingTrend(
                 if (distance > 0.0) segs.sumOf { it.record.totalCost } / distance else null
             },
             higherIsBetter = false,
-            formatValue = { "%s%.3f/%s".format(currency, it, unitSystem.distanceUnit) },
+            formatValue = { formatMoneyPerUnit(it, currency, unitSystem.distanceUnit) },
             formatDelta = { "%.3f".format(it) },
         )
     }
@@ -293,7 +295,7 @@ fun buildChargingTrend(
                 if (kwh > 0.0) recs.sumOf { it.totalCost } / kwh else null
             },
             higherIsBetter = false,
-            formatValue = { "%s%.3f/kWh".format(currency, it) },
+            formatValue = { formatMoneyPerUnit(it, currency, "kWh") },
             formatDelta = { "%.3f".format(it) },
         )
     }

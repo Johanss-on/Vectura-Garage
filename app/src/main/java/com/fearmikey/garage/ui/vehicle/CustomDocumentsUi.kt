@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.util.formatMoney
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -161,7 +162,7 @@ internal fun CustomDocumentCard(
                 InfoRow(
                     icon = Icons.Default.Payments,
                     label = stringResource(R.string.common_cost),
-                    value = "%s%.2f".format(currencySymbol, cost),
+                    value = formatMoney(cost, currencySymbol),
                     isCopyable = false,
                 )
             }

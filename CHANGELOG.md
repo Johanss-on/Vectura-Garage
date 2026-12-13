@@ -25,6 +25,14 @@
 * **Odometer Updates on the Timeline:** Odometer updates and check-ins no longer show a $0.00 cost.
 * **Edit Maintenance Record Title:** Editing a maintenance record shows "Edit Maintenance Record" instead of "Add Maintenance Record".
 * **Electric Vehicle Wording:** For electric vehicles, the Fuel tab is called Charging, and Expenses shows "Charging Spent" with the number of charging sessions instead of fill-ups.
+* **Saving Without Changes in Metric Units:** Opening a fill-up, charging session or service record and tapping Save without changing anything no longer shifts its odometer or fuel amount slightly (for example 85,600 mi becoming 85,600.095) and no longer marks it as changed for sync.
+* **Money in Your Language:** Totals now have thousands separators ($42,005.85), and the currency symbol, decimal comma and spacing follow the app language (619,39 € in German). This covers Cost of Ownership, recurring costs, documents, fuel and charging, mods, supplies, trips, widgets and the PDF report. Prices per unit (0,725 €/km) follow it too.
+* **Recall Dates:** Recall report dates are shown in your language's date format (Mar 6, 2019) instead of NHTSA's day/month/year text, which read as month/day in the US.
+* **Days Until a Document Expires:** "Expires in" counted 24-hour blocks and showed one day too few for most of the day. It now counts calendar days, so a document expiring Dec 24 shows 11 days all of Dec 13.
+* **Mileage Rate When Switching Units:** Switching between miles and kilometers converts the mileage reimbursement rate (0.725 per mile becomes 0.4505 per km) instead of keeping the number with the new unit. Changing the currency doesn't convert it.
+* **Fuel Economy After Importing Old Fill-Ups:** A jump of thousands of miles between two fill-ups (for example older fill-ups imported from Fuelly next to this year's) is treated like a missed fill-up and left out of average, best and worst economy, instead of showing 2,600 mpg.
+* **Chips Wrapping Letter by Letter:** Fuel and charging list labels like "Partial", "Home" or "DC Fast Charging" no longer wrap one letter per line; they move to the next line when there's no room. "Maintenance & Repairs" on the Cost of Ownership card wraps instead of being cut off.
+* **Documents Tab Buttons:** The list and the empty-state text on the Documents tab now scroll clear of the three buttons in the corner.
 
 ## [1.6.0] - 2026-12-12
 

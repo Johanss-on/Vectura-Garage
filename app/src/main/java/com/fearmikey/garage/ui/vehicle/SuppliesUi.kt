@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -86,7 +87,7 @@ internal fun SupplyCard(
                 )
                 if (supply.cost > 0) {
                     Text(
-                        text = "%s%.2f".format(currencySymbol, supply.cost),
+                        text = formatMoney(supply.cost, currencySymbol),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,

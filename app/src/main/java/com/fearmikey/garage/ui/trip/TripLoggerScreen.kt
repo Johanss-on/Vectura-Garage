@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.trip
 
+import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -174,7 +175,6 @@ private fun TripRecordCard(
     onDelete: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(value = false) }
-    val currentLocale = androidx.compose.ui.text.intl.Locale.current.platformLocale
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -232,7 +232,7 @@ private fun TripRecordCard(
                 Text(
                     text = stringResource(
                         R.string.trip_deduction,
-                        currencySymbol + String.format(currentLocale, "%.2f", trip.calculatedDistance * trip.reimbursementRate),
+                        formatMoney(trip.calculatedDistance * trip.reimbursementRate, currencySymbol),
                     ),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary,
