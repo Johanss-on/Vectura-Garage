@@ -2,8 +2,8 @@
 
 ## PRODUCT NAME
 * The app is **Vectura Garage** (companion server: **Vectura Garage Server**). Use that name in UI text, `app_name`, the fastlane title, docs, and release titles.
-* **Launcher label split (owner decision):** `<application android:label="@string/app_name">` is "Vectura Garage" (app info, system settings, title bar). The launcher activity (`MainActivity`) and the widget receivers use `@string/launcher_name` = "Garage" (untranslatable) so the home-screen icon and widget picker stay short. Quick Settings tile and widget labels never get "Vectura".
-* Identifiers keep the old name: package `com.fearmikey.garage`, class names, `Theme.Garage`, `X-Garage-*` headers, LubeLogger "Garage ..." extra fields, `appearance.json` `"app": "Garage"`, `garage-backup.zip`, and GitHub URLs.
+* **Launcher label split (owner decision):** `<application android:label="@string/app_name">` is "Vectura Garage" (app info, system settings, title bar). The launcher activity (`MainActivity`) uses `@string/launcher_name` = "Garage" (untranslatable) so the home-screen label stays short. Widget receivers keep their own short per-widget labels. Quick Settings tile and widget labels never get "Vectura".
+* Identifiers keep the old name: package `com.fearmikey.garage`, class names, `Theme.Garage`, `X-Garage-*` headers, LubeLogger "Garage ..." extra fields, `appearance.json` `"app": "Garage"`, `garage-backup.zip`. The GitHub repo is `fearmikey/Vectura-Garage` (renamed from `Garage`; old URLs redirect).
 
 ## AGENT WORKFLOW & CODE MAP (.agent_manifest.json)
 
@@ -41,7 +41,7 @@ At the end of each session, if any files, features, data flows, or package struc
 
 ### F-Droid state: D (merged, reproducible). Last checked 2026-11-25.
 * Recipe: `metadata/com.fearmikey.garage.yml` on fdroiddata `master` (https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.fearmikey.garage.yml). This repo does **not** contain a copy. The inclusion MR (!49352) was merged on 2026-10-02; never push to or reuse its branch.
-* `Binaries: https://github.com/fearmikey/Garage/releases/download/v%v/app-release.apk`
+* `Binaries: https://github.com/fearmikey/Vectura-Garage/releases/download/v%v/app-release.apk`
 * `AllowedAPKSigningKeys: 4171af965565fe07585f8fd7d2f936f5724d8d9fabe70f1d9a6c7cee8a8a327b`
 * `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`. Build entries use `subdir: app` and `gradle: yes`, with no prebuild/rm/sudo/gradleprops.
 * How it works: F-Droid's checkupdates bot adds a build entry for each new `vX.Y.Z` tag. F-Droid then builds it, checks that its build equals our GitHub `app-release.apk` apart from the signature, and ships **our** signed APK. If the GitHub asset is missing, misnamed, or built differently, the F-Droid build fails.
