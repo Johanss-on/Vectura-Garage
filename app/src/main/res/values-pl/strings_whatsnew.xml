@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">Nowości w wersji %1$s</string>
     <string name="whats_new_got_it">Rozumiem</string>
     <string name="whats_new_see_all">Wszystkie zmiany</string>
     <string name="whats_new_settings_summary">Najważniejsze zmiany w tej wersji</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">Nowości</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">Wersja %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">Wcześniejsze aktualizacje (%1$s) są w „%2$s”.</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Teraz Vectura Garage</string>
     <string name="whats_new_160_name_desc">Ta sama aplikacja z nową nazwą i nową ikoną wskaźnika. Twoje dane i ustawienia pozostają bez zmian.</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">Dowód rejestracyjny, polisa i umowa kupna-sprzedaży przyjmują PDF, nie tylko zdjęcie.</string>
     <string name="whats_new_160_costs_title">Koszty cykliczne i własne zadania</string>
     <string name="whats_new_160_costs_desc">Licz ubezpieczenie, podatek lub raty w całkowitym koszcie posiadania i zapisuj własne zadania serwisowe.</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

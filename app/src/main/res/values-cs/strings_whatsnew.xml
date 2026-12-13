@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">Novinky ve verzi %1$s</string>
     <string name="whats_new_got_it">Rozumím</string>
     <string name="whats_new_see_all">Všechny změny</string>
     <string name="whats_new_settings_summary">Hlavní novinky této verze</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">Novinky</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">Verze %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">Starší aktualizace (%1$s) najdete pod „%2$s“.</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Nově Vectura Garage</string>
     <string name="whats_new_160_name_desc">Stejná aplikace s novým názvem a novou ikonou budíku. Vaše data a nastavení zůstávají.</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">Technický průkaz, kartička pojištění a kupní smlouva přijmou kromě fotky i PDF.</string>
     <string name="whats_new_160_costs_title">Pravidelné náklady a vlastní úkony</string>
     <string name="whats_new_160_costs_desc">Pojištění, daň nebo splátky se započítají do nákladů na vlastnictví a vlastní servisní úkony zůstanou uložené.</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

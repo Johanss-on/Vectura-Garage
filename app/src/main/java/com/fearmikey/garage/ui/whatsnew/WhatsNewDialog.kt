@@ -27,16 +27,26 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fearmikey.garage.R
 
-/**
- * The "What's new" dialog: the release's headlines, "Got it" and "See all changes" (opens the
- * GitHub release). Dismissing it in any way counts as seen.
- */
+/** Single-release form, used by Settings to reopen the latest entry. */
 @Composable
 fun WhatsNewDialog(
     entry: WhatsNewEntry,
     onDismiss: () -> Unit,
     onSeeAllChanges: () -> Unit,
+) = WhatsNewDialog(WhatsNewUpdate(listOf(entry)), onDismiss, onSeeAllChanges)
+
+/**
+ * The "What's new" dialog: the headlines of every version in [update] (newest first, grouped by
+ * version when there are several), "Got it" and "See all changes" (opens [WhatsNewUpdate.seeAllUrl]).
+ * Dismissing it in any way counts as seen.
+ */
+@Composable
+fun WhatsNewDialog(
+    update: WhatsNewUpdate,
+    onDismiss: () -> Unit,
+    onSeeAllChanges: () -> Unit,
 ) {
+    val grouped = update.shown.size > 1
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
@@ -48,7 +58,11 @@ fun WhatsNewDialog(
         },
         title = {
             Text(
-                text = stringResource(R.string.whats_new_title, entry.versionName),
+                text = if (grouped) {
+                    stringResource(R.string.whats_new_title_multi)
+                } else {
+                    stringResource(R.string.whats_new_title, update.shown.single().versionName)
+                },
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -60,7 +74,28 @@ fun WhatsNewDialog(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.verticalScroll(rememberScrollState()),
             ) {
-                entry.items.forEach { item -> WhatsNewRow(item) }
+                update.shown.forEach { entry ->
+                    if (grouped) {
+                        Text(
+                            text = stringResource(R.string.whats_new_version_header, entry.versionName),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                    }
+                    entry.items.forEach { item -> WhatsNewRow(item) }
+                }
+                if (update.earlier.isNotEmpty()) {
+                    Text(
+                        text = stringResource(
+                            R.string.whats_new_earlier_versions,
+                            update.earlier.joinToString(", "),
+                            stringResource(R.string.whats_new_see_all),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         },
         confirmButton = {

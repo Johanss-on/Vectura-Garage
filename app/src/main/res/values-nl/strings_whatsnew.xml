@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">Nieuw in %1$s</string>
     <string name="whats_new_got_it">Begrepen</string>
     <string name="whats_new_see_all">Alle wijzigingen</string>
     <string name="whats_new_settings_summary">De hoogtepunten van deze versie</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">Nieuw</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">Versie %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">Eerdere updates (%1$s) staan onder ‘%2$s’.</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Nu Vectura Garage</string>
     <string name="whats_new_160_name_desc">Dezelfde app met een nieuwe naam en een nieuw meter-icoon. Je gegevens en instellingen blijven zoals ze waren.</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">Kenteken, verzekeringsbewijs en koopovereenkomst accepteren naast een foto ook een PDF.</string>
     <string name="whats_new_160_costs_title">Terugkerende kosten en eigen taken</string>
     <string name="whats_new_160_costs_desc">Tel verzekering, belasting of leningtermijnen mee in de eigendomskosten en bewaar je eigen onderhoudstaken.</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

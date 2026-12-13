@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">Что нового в %1$s</string>
     <string name="whats_new_got_it">Понятно</string>
     <string name="whats_new_see_all">Все изменения</string>
     <string name="whats_new_settings_summary">Главное в этой версии</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">Что нового</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">Версия %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">Более ранние обновления (%1$s) — в разделе «%2$s».</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Теперь Vectura Garage</string>
     <string name="whats_new_160_name_desc">То же приложение с новым названием и новым значком-спидометром. Ваши данные и настройки сохранены.</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">Для СТС, страхового полиса и договора купли-продажи можно добавить PDF, а не только фото.</string>
     <string name="whats_new_160_costs_title">Регулярные расходы и свои задания</string>
     <string name="whats_new_160_costs_desc">Учитывайте страховку, налог или платежи по кредиту в стоимости владения и сохраняйте свои задания обслуживания.</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

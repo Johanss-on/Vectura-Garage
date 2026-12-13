@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <!-- "What's new" dialog (ui/whatsnew). One whatsnew:begin/end block of whats_new_<version>_* keys per release, newest first,
+         written by scripts/whatsnew_from_changelog.py (keep the markers). -->
     <string name="whats_new_title">Novità della %1$s</string>
     <string name="whats_new_got_it">Ho capito</string>
     <string name="whats_new_see_all">Tutte le modifiche</string>
     <string name="whats_new_settings_summary">Le novità principali di questa versione</string>
-    <!-- 1.6.0 -->
+    <string name="whats_new_title_multi">Novità</string>
+    <!-- Section header per version when the dialog covers several skipped versions. -->
+    <string name="whats_new_version_header">Versione %1$s</string>
+    <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
+    <string name="whats_new_earlier_versions">Gli aggiornamenti precedenti (%1$s) sono in «%2$s».</string>
+    <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Ora Vectura Garage</string>
     <string name="whats_new_160_name_desc">La stessa app con un nuovo nome e una nuova icona a forma di indicatore. Dati e impostazioni restano invariati.</string>
     <string name="whats_new_160_server_title">Vectura Garage Server</string>
@@ -18,4 +24,5 @@
     <string name="whats_new_160_pdf_desc">Libretto, carta assicurativa e atto di vendita accettano un PDF oltre a una foto.</string>
     <string name="whats_new_160_costs_title">Costi ricorrenti e attività personalizzate</string>
     <string name="whats_new_160_costs_desc">Conta assicurazione, bollo o rate del prestito nel costo totale di gestione e salva le tue attività di manutenzione.</string>
+    <!-- whatsnew:end 1.6.0 -->
 </resources>

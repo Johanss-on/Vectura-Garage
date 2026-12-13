@@ -12,7 +12,7 @@ import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.vehicle.VehicleTab
-import com.fearmikey.garage.ui.whatsnew.WhatsNewEntry
+import com.fearmikey.garage.ui.whatsnew.WhatsNewUpdate
 import com.fearmikey.garage.ui.whatsnew.WhatsNewPolicy
 import com.fearmikey.garage.widget.WidgetRefresher
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -113,10 +113,10 @@ class MainViewModel @Inject constructor(
     private val _pendingDeepLink = MutableStateFlow<PendingDeepLink?>(null)
     val pendingDeepLink: StateFlow<PendingDeepLink?> = _pendingDeepLink.asStateFlow()
 
-    private val _whatsNew = MutableStateFlow<WhatsNewEntry?>(null)
+    private val _whatsNew = MutableStateFlow<WhatsNewUpdate?>(null)
 
-    /** The "What's new" entry to show on the dashboard once after an update, or null. */
-    val whatsNew: StateFlow<WhatsNewEntry?> = _whatsNew.asStateFlow()
+    /** The "What's new" entries (every version since the last one opened) to show on the dashboard once after an update, or null. */
+    val whatsNew: StateFlow<WhatsNewUpdate?> = _whatsNew.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -138,7 +138,7 @@ class MainViewModel @Inject constructor(
         // One popup per launch: the support prompt waits for another session.
         _dismissedBuyMeACoffeeForSession.value = true
         viewModelScope.launch {
-            preferencesRepository.setLastSeenVersionCode(BuildConfig.VERSION_CODE)
+            WhatsNewPolicy.record(preferencesRepository, BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME)
         }
     }
 

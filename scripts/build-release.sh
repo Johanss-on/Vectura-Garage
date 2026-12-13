@@ -16,7 +16,8 @@
 # through environment variables only, never on the command line.
 #
 # Overrides (for testing): REPO_URL, DIST_DIR, RELEASE_ENV, EXPECTED_CERT,
-# KEEP_WORK=1, JAVA_HOME, ANDROID_HOME.
+# KEEP_WORK=1, JAVA_HOME, ANDROID_HOME, SKIP_WHATSNEW_CHECK=1 (only for tags older than
+# the What's new guard, e.g. rebuilding v1.6.0).
 set -euo pipefail
 
 die()  { echo "error: $*" >&2; exit 1; }
@@ -80,6 +81,13 @@ git reset --quiet --hard
 git clean -dffx --quiet
 grep -q "versionName = \"$VERSION\"" app/build.gradle.kts \
   || die "app/build.gradle.kts at $TAG does not have versionName \"$VERSION\""
+# Every release ships a "What's new" entry (or is listed as silent), fully translated.
+if [[ ${SKIP_WHATSNEW_CHECK:-0} == 1 ]]; then
+  warn "SKIP_WHATSNEW_CHECK=1: not checking the What's new entry"
+else
+  bash "$ROOT/scripts/check-whatsnew.sh" "$VERSION" "$WORK/src" \
+    || die "$TAG has no complete What's new entry for $VERSION (see above); fix it in a new version, never move the tag"
+fi
 
 # The merged recipe has no prebuild/rm/sudo/gradleprops steps
 # (subdir: app, gradle: yes), so there is nothing to apply here.
