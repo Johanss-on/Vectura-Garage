@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">What\'s new in %1$s</string>
+    <string name="whats_new_got_it">Got it</string>
+    <string name="whats_new_see_all">See all changes</string>
+    <string name="whats_new_settings_summary">Highlights of this version</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Now Vectura Garage</string>
+    <string name="whats_new_160_name_desc">Same app with a new name and a new gauge icon. Your data and settings stay as they were.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Sync both ways with your own self-hosted server and see your vehicles in a web dashboard.</string>
+    <string name="whats_new_160_widgets_title">Redesigned widgets</string>
+    <string name="whats_new_160_widgets_desc">All four widgets fit any size, follow your colors and can switch vehicles.</string>
+    <string name="whats_new_160_missed_title">Missed fill-ups</string>
+    <string name="whats_new_160_missed_desc">Mark a forgotten fill-up so the gap stays out of your fuel economy.</string>
+    <string name="whats_new_160_pdf_title">PDF documents</string>
+    <string name="whats_new_160_pdf_desc">Registration, insurance card and bill of sale take a PDF as well as a photo.</string>
+    <string name="whats_new_160_costs_title">Recurring costs and custom tasks</string>
+    <string name="whats_new_160_costs_desc">Count insurance, tax or loan payments in Cost of Ownership, and save your own service tasks.</string>
+</resources>

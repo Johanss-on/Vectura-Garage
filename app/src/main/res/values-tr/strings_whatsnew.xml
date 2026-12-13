@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">%1$s sürümündeki yenilikler</string>
+    <string name="whats_new_got_it">Anladım</string>
+    <string name="whats_new_see_all">Tüm değişiklikler</string>
+    <string name="whats_new_settings_summary">Bu sürümün öne çıkanları</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Artık Vectura Garage</string>
+    <string name="whats_new_160_name_desc">Yeni bir ad ve yeni bir gösterge simgesiyle aynı uygulama. Verileriniz ve ayarlarınız olduğu gibi kalır.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Kendi sunucunuzla iki yönlü eşitleyin ve araçlarınızı web panelinde görün.</string>
+    <string name="whats_new_160_widgets_title">Yenilenen widget\'lar</string>
+    <string name="whats_new_160_widgets_desc">Dört widget\'ın tümü her boyuta uyar, renklerinizi kullanır ve araç değiştirebilir.</string>
+    <string name="whats_new_160_missed_title">Unutulan dolumlar</string>
+    <string name="whats_new_160_missed_desc">Unuttuğunuz bir dolumu işaretleyin, böylece o aralık yakıt tüketimini bozmaz.</string>
+    <string name="whats_new_160_pdf_title">PDF belgeler</string>
+    <string name="whats_new_160_pdf_desc">Ruhsat, sigorta kartı ve satış sözleşmesi fotoğrafın yanı sıra PDF de kabul eder.</string>
+    <string name="whats_new_160_costs_title">Düzenli giderler ve özel görevler</string>
+    <string name="whats_new_160_costs_desc">Sigorta, vergi veya kredi ödemelerini toplam sahiplik maliyetine katın ve kendi bakım görevlerinizi kaydedin.</string>
+</resources>

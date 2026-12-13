@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.AttachMoney
 
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Commute
@@ -53,6 +54,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.fearmikey.garage.ui.util.rememberSafeUriHandler
+import com.fearmikey.garage.ui.whatsnew.WhatsNew
+import com.fearmikey.garage.ui.whatsnew.WhatsNewDialog
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
@@ -88,6 +91,8 @@ fun SettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     var showAboutDialog by remember { mutableStateOf(false) }
+    val whatsNewEntry = remember { WhatsNew.latestUpTo(BuildConfig.VERSION_NAME) }
+    var showWhatsNewDialog by remember { mutableStateOf(false) }
     var showBugReportFeedbackDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.message) {
@@ -214,6 +219,18 @@ fun SettingsScreen(
                         .clickable { showAboutDialog = true },
                 )
             }
+            if (whatsNewEntry != null) {
+                item {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.whats_new_title, whatsNewEntry.versionName)) },
+                        supportingContent = { Text(stringResource(R.string.whats_new_settings_summary)) },
+                        leadingContent = { Icon(Icons.Filled.Celebration, contentDescription = null) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showWhatsNewDialog = true },
+                    )
+                }
+            }
             item {
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.settings_license)) },
@@ -294,6 +311,17 @@ fun SettingsScreen(
 
     // Dialogs
 
+
+    if (showWhatsNewDialog && whatsNewEntry != null) {
+        WhatsNewDialog(
+            entry = whatsNewEntry,
+            onDismiss = { showWhatsNewDialog = false },
+            onSeeAllChanges = {
+                showWhatsNewDialog = false
+                uriHandler.openUri(whatsNewEntry.releaseNotesUrl)
+            },
+        )
+    }
 
     if (showAboutDialog) {
         AlertDialog(

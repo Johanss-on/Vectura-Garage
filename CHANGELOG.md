@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Added
+
+* **What's New:** The first time you open the app after an update, a short "What's new" list shows that version's main changes, with "See all changes" for the full release notes. It shows once, only on the home screen, and not after a fresh install. Open it again from Settings › What's new in <version>.
+
 ## [1.6.0] - 2026-12-12
 
 ### Added

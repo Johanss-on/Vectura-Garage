@@ -44,6 +44,8 @@ import com.fearmikey.garage.ui.vehicle.AddEditVehicleScreen
 import com.fearmikey.garage.ui.vehicle.EditPartsScreen
 import com.fearmikey.garage.ui.vehicle.VehicleDetailScreen
 import com.fearmikey.garage.ui.obd.ObdScannerScreen
+import com.fearmikey.garage.ui.util.rememberSafeUriHandler
+import com.fearmikey.garage.ui.whatsnew.WhatsNewDialog
 import com.fearmikey.garage.widget.WidgetRefresher
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -139,6 +141,19 @@ fun GarageNavHost(
                     sharedTransitionScope = this@SharedTransitionLayout,
                     animatedVisibilityScope = this@composable,
                 )
+                // Only on the dashboard: never over onboarding, a restore or a widget deep link.
+                val whatsNew by mainViewModel.whatsNew.collectAsStateWithLifecycle()
+                val uriHandler = rememberSafeUriHandler()
+                whatsNew?.takeIf { pendingDeepLink == null }?.let { entry ->
+                    WhatsNewDialog(
+                        entry = entry,
+                        onDismiss = mainViewModel::onWhatsNewDismissed,
+                        onSeeAllChanges = {
+                            mainViewModel.onWhatsNewDismissed()
+                            uriHandler.openUri(entry.releaseNotesUrl)
+                        },
+                    )
+                }
             }
             composable(
                 route = Destinations.ADD_EDIT_VEHICLE_ROUTE,

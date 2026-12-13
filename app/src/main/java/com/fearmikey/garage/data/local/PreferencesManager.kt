@@ -40,6 +40,8 @@ class PreferencesManager(private val context: Context) {
         val APP_OPEN_COUNT_KEY = intPreferencesKey("app_open_count")
         val BUY_ME_A_COFFEE_DONT_ASK_AGAIN_KEY = booleanPreferencesKey("buy_me_a_coffee_dont_ask_again")
         val BUY_ME_A_COFFEE_NEXT_PROMPT_OPEN_COUNT_KEY = intPreferencesKey("buy_me_a_coffee_next_prompt_open_count")
+        /** versionCode the user last opened (drives the one-time "What's new" dialog; not synced or backed up). */
+        val LAST_SEEN_VERSION_CODE_KEY = intPreferencesKey("last_seen_version_code")
         val MODS_GRID_VIEW_KEY = booleanPreferencesKey("is_mods_grid_view")
         val INCLUDE_MODS_IN_COST_KEY = booleanPreferencesKey("include_mods_in_cost")
         val INCLUDE_PURCHASE_IN_COST_KEY = booleanPreferencesKey("include_purchase_in_cost")
@@ -238,6 +240,12 @@ class PreferencesManager(private val context: Context) {
             preferences[BUY_ME_A_COFFEE_NEXT_PROMPT_OPEN_COUNT_KEY] ?: 2
         }
 
+    /** `null` until this version of the app (or a newer one) has run once. */
+    val lastSeenVersionCode: Flow<Int?> = context.dataStore.data
+        .map { preferences ->
+            preferences[LAST_SEEN_VERSION_CODE_KEY]
+        }
+
     /**
      * The vehicle the user has explicitly chosen as their "default" (e.g. for the
      * home screen widget's Log Service/Log Fuel shortcuts). `null` means no explicit
@@ -384,6 +392,12 @@ class PreferencesManager(private val context: Context) {
     suspend fun setBuyMeACoffeeNextPromptOpenCount(openCount: Int) {
         context.dataStore.edit { preferences ->
             preferences[BUY_ME_A_COFFEE_NEXT_PROMPT_OPEN_COUNT_KEY] = openCount
+        }
+    }
+
+    suspend fun setLastSeenVersionCode(versionCode: Int) {
+        context.dataStore.edit { preferences ->
+            preferences[LAST_SEEN_VERSION_CODE_KEY] = versionCode
         }
     }
 

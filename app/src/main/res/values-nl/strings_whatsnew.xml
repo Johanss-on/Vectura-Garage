@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">Nieuw in %1$s</string>
+    <string name="whats_new_got_it">Begrepen</string>
+    <string name="whats_new_see_all">Alle wijzigingen</string>
+    <string name="whats_new_settings_summary">De hoogtepunten van deze versie</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">Nu Vectura Garage</string>
+    <string name="whats_new_160_name_desc">Dezelfde app met een nieuwe naam en een nieuw meter-icoon. Je gegevens en instellingen blijven zoals ze waren.</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">Synchroniseer in beide richtingen met je eigen server en bekijk je voertuigen in een webdashboard.</string>
+    <string name="whats_new_160_widgets_title">Vernieuwde widgets</string>
+    <string name="whats_new_160_widgets_desc">Alle vier de widgets passen zich aan elk formaat aan, volgen je kleuren en kunnen van voertuig wisselen.</string>
+    <string name="whats_new_160_missed_title">Vergeten tankbeurten</string>
+    <string name="whats_new_160_missed_desc">Markeer een vergeten tankbeurt zodat dat gat niet meetelt in je verbruik.</string>
+    <string name="whats_new_160_pdf_title">PDF-documenten</string>
+    <string name="whats_new_160_pdf_desc">Kenteken, verzekeringsbewijs en koopovereenkomst accepteren naast een foto ook een PDF.</string>
+    <string name="whats_new_160_costs_title">Terugkerende kosten en eigen taken</string>
+    <string name="whats_new_160_costs_desc">Tel verzekering, belasting of leningtermijnen mee in de eigendomskosten en bewaar je eigen onderhoudstaken.</string>
+</resources>

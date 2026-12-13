@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "What's new" dialog (ui/whatsnew). One block of whats_new_<version>_* keys per curated release. -->
+    <string name="whats_new_title">%1$s میں نیا کیا ہے</string>
+    <string name="whats_new_got_it">ٹھیک ہے</string>
+    <string name="whats_new_see_all">تمام تبدیلیاں دیکھیں</string>
+    <string name="whats_new_settings_summary">اس ورژن کی اہم باتیں</string>
+    <!-- 1.6.0 -->
+    <string name="whats_new_160_name_title">اب Vectura Garage</string>
+    <string name="whats_new_160_name_desc">وہی ایپ، نئے نام اور گیج والے نئے آئیکن کے ساتھ۔ آپ کا ڈیٹا اور سیٹنگز ویسے ہی رہیں گی۔</string>
+    <string name="whats_new_160_server_title">Vectura Garage Server</string>
+    <string name="whats_new_160_server_desc">اپنے سیلف ہوسٹڈ سرور کے ساتھ دونوں طرف سنک کریں اور اپنی گاڑیاں ویب ڈیش بورڈ میں دیکھیں۔</string>
+    <string name="whats_new_160_widgets_title">نئے ڈیزائن کے ویجٹس</string>
+    <string name="whats_new_160_widgets_desc">چاروں ویجٹس ہر سائز میں فٹ ہوتے ہیں، آپ کے رنگ اپناتے ہیں اور گاڑی بدل سکتے ہیں۔</string>
+    <string name="whats_new_160_missed_title">چھوٹ جانے والی فیول انٹریز</string>
+    <string name="whats_new_160_missed_desc">بھولی ہوئی فیول انٹری کو نشان زد کریں تاکہ وہ وقفہ فیول اکانومی میں شامل نہ ہو۔</string>
+    <string name="whats_new_160_pdf_title">PDF دستاویزات</string>
+    <string name="whats_new_160_pdf_desc">رجسٹریشن، انشورنس کارڈ اور بل آف سیل میں تصویر کے ساتھ PDF بھی لگ سکتی ہے۔</string>
+    <string name="whats_new_160_costs_title">باقاعدہ اخراجات اور اپنے کام</string>
+    <string name="whats_new_160_costs_desc">انشورنس، ٹیکس یا قرض کی قسطیں ملکیت کی کل لاگت میں شامل کریں، اور سروس کے اپنے کام محفوظ کریں۔</string>
+</resources>
