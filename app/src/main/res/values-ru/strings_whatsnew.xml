@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Версия %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Более ранние обновления (%1$s) — в разделе «%2$s».</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">Подключение по QR-коду</string>
+    <string name="whats_new_161_scan_desc">Настройте синхронизацию с Vectura Garage Server, отсканировав QR-код, который показывает ваш сервер.</string>
+    <string name="whats_new_161_crash_title">Сохранение исправлено</string>
+    <string name="whats_new_161_crash_desc">Сохранение изменений в существующей записи больше не приводит к сбою приложения на некоторых телефонах.</string>
+    <string name="whats_new_161_money_title">Суммы на вашем языке</string>
+    <string name="whats_new_161_money_desc">В суммах появились разделители тысяч, а символ валюты и десятичные знаки соответствуют вашему языку.</string>
+    <string name="whats_new_161_whats_title">Что нового после обновлений</string>
+    <string name="whats_new_161_whats_desc">Этот список появляется один раз после каждого обновления. Его можно снова открыть в Настройках.</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Теперь Vectura Garage</string>
     <string name="whats_new_160_name_desc">То же приложение с новым названием и новым значком-спидометром. Ваши данные и настройки сохранены.</string>

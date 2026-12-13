@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Sürüm %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Önceki güncellemeler (%1$s) “%2$s” altında.</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">Tarayarak bağlanın</string>
+    <string name="whats_new_161_scan_desc">Sunucunuzun gösterdiği QR kodunu tarayarak Vectura Garage Server eşitlemesini kurun.</string>
+    <string name="whats_new_161_crash_title">Kaydetme düzeltildi</string>
+    <string name="whats_new_161_crash_desc">Mevcut bir kayıttaki değişikliği kaydetmek artık bazı telefonlarda uygulamanın çökmesine neden olmuyor.</string>
+    <string name="whats_new_161_money_title">Tutarlar kendi dilinizde</string>
+    <string name="whats_new_161_money_desc">Tutarlarda binlik ayırıcılar var; para birimi simgesi ve ondalıklar dilinize uyuyor.</string>
+    <string name="whats_new_161_whats_title">Güncellemelerden sonra yenilikler</string>
+    <string name="whats_new_161_whats_desc">Bu liste her güncellemeden sonra bir kez görünür. Ayarlar\'dan istediğiniz zaman yeniden açabilirsiniz.</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Artık Vectura Garage</string>
     <string name="whats_new_160_name_desc">Yeni bir ad ve yeni bir gösterge simgesiyle aynı uygulama. Verileriniz ve ayarlarınız olduğu gibi kalır.</string>

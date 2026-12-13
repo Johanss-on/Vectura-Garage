@@ -1,7 +1,7 @@
 # Vectura Garage
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.6.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.6.1-blue.svg)](CHANGELOG.md)
 [![Android Min SDK](https://img.shields.io/badge/Min%20SDK-29-brightgreen.svg)](https://developer.android.com/about/versions/10)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-purple.svg?logo=kotlin)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material3-4285F4.svg?logo=android)](https://developer.android.com/jetpack/compose)
@@ -95,7 +95,7 @@ Vectura Garage is strictly **Free and Open Source Software (FOSS)** built for di
 
 ### Privacy & Data Backup
 * **Local-First Storage:** Fully functional offline data storage backed by **Room Persistence Library**.
-* **Vectura Garage Server Sync:** Two-way sync of vehicles, logs, photos, attachments, and shared settings with a self-hosted Vectura Garage Server. Syncs shortly after each edit and in the background, merges without duplicates on the first sync, and keeps a conflict log.
+* **Vectura Garage Server Sync:** Two-way sync of vehicles, logs, photos, attachments, and shared settings with a self-hosted Vectura Garage Server. Set it up by scanning the QR code the server shows. Syncs shortly after each edit and in the background, merges without duplicates on the first sync, and keeps a conflict log.
 * **Self-Hosted LubeLogger Sync:** Sync vehicles, service and repair records (with notes and attachments), fuel and charging logs, mods, supplies, and notes with your personal LubeLogger server.
 * **Import from Other Apps:** Bring in fuel logs and service costs from Spritmonitor, Fuelly, Fuelio, or any CSV fuel log.
 * **Full ZIP Backup & Restore:** Export your entire garage as a single `.zip` containing the Room SQLite database and your vehicle photo library, and restore it on any device. Restores are validated (schema version check, Zip Slip protection) before any live data is replaced.

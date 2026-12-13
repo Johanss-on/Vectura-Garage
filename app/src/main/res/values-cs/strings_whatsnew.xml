@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Verze %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Starší aktualizace (%1$s) najdete pod „%2$s“.</string>
+    <!-- whatsnew:begin 1.6.1 -->
+    <string name="whats_new_161_scan_title">Připojení naskenováním</string>
+    <string name="whats_new_161_scan_desc">Nastavte synchronizaci s Vectura Garage Server naskenováním QR kódu, který zobrazí váš server.</string>
+    <string name="whats_new_161_crash_title">Opravené ukládání úprav</string>
+    <string name="whats_new_161_crash_desc">Uložení změny existujícího záznamu už na některých telefonech neshodí aplikaci.</string>
+    <string name="whats_new_161_money_title">Částky ve vašem jazyce</string>
+    <string name="whats_new_161_money_desc">Částky mají oddělovače tisíců a symbol měny i desetinná místa odpovídají vašemu jazyku.</string>
+    <string name="whats_new_161_whats_title">Novinky po aktualizaci</string>
+    <string name="whats_new_161_whats_desc">Tento přehled se zobrazí jednou po každé aktualizaci. Kdykoli ho znovu otevřete v Nastavení.</string>
+    <!-- whatsnew:end 1.6.1 -->
     <!-- whatsnew:begin 1.6.0 -->
     <string name="whats_new_160_name_title">Nově Vectura Garage</string>
     <string name="whats_new_160_name_desc">Stejná aplikace s novým názvem a novou ikonou budíku. Vaše data a nastavení zůstávají.</string>
