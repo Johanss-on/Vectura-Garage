@@ -569,5 +569,17 @@
     },
     "fdroid_recipe": "Lives only in fdroiddata (metadata/com.fearmikey.garage.yml): Binaries .../releases/download/v%v/app-release.apk, AllowedAPKSigningKeys 4171af965565fe07585f8fd7d2f936f5724d8d9fabe70f1d9a6c7cee8a8a327b, AutoUpdateMode Version, UpdateCheckMode Tags. There is no copy in this repo (the old fdroid/ folder was removed).",
     "tag_format": "Annotated tag vX.Y.Z on the single 'Release X.Y.Z: ...' commit."
+  },
+  "dev_test_build": {
+    "branch": "dev/gps-fuel-phase1 (fork-only test overlay; exclude from upstream PRs)",
+    "application_id": "com.fearmikey.garage.dev",
+    "files": [
+      "app/build.gradle.kts",
+      "app/src/debug/AndroidManifest.xml",
+      "app/src/debug/res/values/dev_strings.xml",
+      "app/src/debug/res/xml/shortcuts.xml",
+      ".github/workflows/dev-apk.yml"
+    ],
+    "workflow": "Push to dev/test-apk; unit tests, assembleDebug, lintDebug and download vectura-garage-dev artifact. Intended for synthetic test data; CI-generated signing keys can differ between runs."
   }
 }
