@@ -7,6 +7,8 @@
     <string name="sugg_months_short">%1$d мес.</string>
     <string name="sugg_cd_edit_rule">Изменить правило</string>
     <string name="sugg_cd_delete_rule">Удалить правило</string>
+    <string name="sugg_cd_reset_rule">Вернуть по умолчанию</string>
+    <string name="sugg_custom_badge">Своё</string>
     <string name="sugg_last_done_at">последний раз при %1$s</string>
     <string name="sugg_due_at">срок при %1$s</string>
     <string name="sugg_due_by">срок до %1$s</string>

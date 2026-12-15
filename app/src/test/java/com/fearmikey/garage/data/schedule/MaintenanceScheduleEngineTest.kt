@@ -570,4 +570,41 @@ class MaintenanceScheduleEngineTest {
             ok.drop(firstTimeOnly).map { it.rule.taskName },
         )
     }
+
+    @Test
+    fun `edited built-in rule is one custom suggestion that overrides the built-in`() {
+        // Issue #102: editing "Engine oil change" to 5,000 mi / 12 mo saves a custom rule.
+        val suggestions = MaintenanceScheduleEngine.suggestionsFor(
+            vehicle = fwdCivic,
+            latestMileage = 90_000.0,
+            records = emptyList(),
+            customRules = listOf(
+                MaintenanceRule(
+                    taskName = "engine oil change",
+                    category = MaintenanceCategory.ENGINE,
+                    intervalMiles = 5_000.0,
+                    intervalMonths = 12,
+                    isCustom = true,
+                ),
+                MaintenanceRule(
+                    taskName = "Winch service",
+                    category = MaintenanceCategory.OTHER,
+                    intervalMonths = 12,
+                    isCustom = true,
+                ),
+            ),
+        )
+
+        val oil = suggestions.filter { it.rule.taskName.equals("Engine oil change", ignoreCase = true) }
+        assertEquals(1, oil.size)
+        assertTrue(oil.single().rule.isCustom)
+        assertEquals(12, oil.single().rule.intervalMonths)
+        assertTrue(oil.single().overridesBuiltIn)
+
+        val winch = suggestions.single { it.rule.taskName == "Winch service" }
+        assertTrue(winch.rule.isCustom)
+        assertEquals(false, winch.overridesBuiltIn)
+
+        assertTrue(suggestions.filter { !it.rule.isCustom }.none { it.overridesBuiltIn })
+    }
 }
