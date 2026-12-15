@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_app_name" translatable="false">Vectura Garage DEV</string>
+    <string name="dev_launcher_name" translatable="false">Garage DEV</string>
+</resources>
