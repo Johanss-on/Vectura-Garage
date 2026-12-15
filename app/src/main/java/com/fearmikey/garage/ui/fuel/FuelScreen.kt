@@ -1220,6 +1220,17 @@ private fun FuelRecordRow(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                // Notes (issue #103): plain text, a few lines in the list; the full text is in the edit sheet.
+                if (record.notes.isNotBlank()) {
+                    Text(
+                        record.notes.trim(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
                 segmentMpg?.let { mpg ->
                     val isBest = (bestMpg != null) && (worstMpg != null) && (bestMpg != worstMpg) && (abs(mpg - bestMpg) < 0.001)
                     val isWorst = (bestMpg != null) && (worstMpg != null) && (bestMpg != worstMpg) && (abs(mpg - worstMpg) < 0.001)
@@ -1328,6 +1339,7 @@ internal fun AddEditFuelRecordSheet(
     var totalCost by remember { mutableStateOf(initial?.totalCost?.toString().orEmpty()) }
     var isFullTank by remember { mutableStateOf(initial?.isFullTank ?: true) }
     var missedFuelUp by remember { mutableStateOf(initial?.missedFuelUp ?: false) }
+    var notes by remember { mutableStateOf(initial?.notes.orEmpty()) }
     val startGrade = if (initial != null) initial.fuelGrade else defaultFuelGrade
     var selectedGrade by remember { mutableStateOf(FuelGrade.fromStored(startGrade)) }
     var isCustomGrade by remember { mutableStateOf(!startGrade.isNullOrBlank() && (FuelGrade.fromStored(startGrade) == null)) }
@@ -1620,6 +1632,16 @@ internal fun AddEditFuelRecordSheet(
                 Switch(checked = missedFuelUp, onCheckedChange = { missedFuelUp = it })
             }
 
+            OutlinedTextField(
+                value = notes,
+                onValueChange = { notes = it },
+                label = { Text(stringResource(R.string.common_notes)) },
+                minLines = 2,
+                maxLines = 6,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
             Button(
                 onClick = {
                     val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
@@ -1654,6 +1676,7 @@ internal fun AddEditFuelRecordSheet(
                                 isCustomGrade -> customGrade.trim().takeIf { it.isNotEmpty() }
                                 else -> selectedGrade?.name
                             },
+                            notes = notes.trim(),
                         ),
                     )
                 },

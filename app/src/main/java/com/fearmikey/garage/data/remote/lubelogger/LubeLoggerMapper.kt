@@ -181,11 +181,11 @@ fun FuelRecord.toLubeLoggerDto(
         cost = "%.2f".format(Locale.US, this.totalCost),
         isFillToFull = lubeLoggerBool(this.isFullTank),
         missedFuelUp = lubeLoggerBool(this.missedFuelUp),
-        // Garage doesn't track notes or tags on fill-ups: keep the server's. State of charge is
-        // EV-only: a new fill-up leaves it out, an update sends the server's values back unchanged.
+        // Garage doesn't track tags on fill-ups: keep the server's. State of charge is EV-only: a
+        // new fill-up leaves it out, an update sends the server's values back unchanged.
         startingSoc = remote?.startingSoc,
         endingSoc = remote?.endingSoc,
-        notes = remote?.notes.orEmpty(),
+        notes = this.notes,
         tags = remote?.tags,
         extraFields = mergeExtraFields(remote?.extraFields, garageFields, FUEL_FIELDS),
         files = remote?.files,
@@ -220,7 +220,20 @@ fun LubeLoggerGasRecordDto.toFuelRecord(localVehicleId: Long, lubeLoggerUnitSyst
         // LubeLogger has no fuel grade column; Garage keeps it in an extra field. Records created
         // in LubeLogger keep whatever grade was entered locally.
         fuelGrade = extraFields.fieldValue(FIELD_FUEL_GRADE) ?: existing?.fuelGrade,
+        // A fill-up that was never synced keeps its own notes when the server has none; the next
+        // sync pushes them.
+        notes = normalizeNotes(notes).ifBlank { existing?.notes?.takeIf { existing.lubeLoggerId == null }.orEmpty() },
     )
+}
+
+/**
+ * Notes for a fill-up about to overwrite the server copy in a conflict (both sides changed, or no
+ * sync history): a fill-up without notes takes the server's, so notes written in LubeLogger before
+ * Garage synced them are never wiped by an unrelated Garage edit.
+ */
+fun FuelRecord.withServerNotesIfBlank(serverNotes: String?): FuelRecord {
+    val remote = normalizeNotes(serverNotes)
+    return if (notes.isBlank() && remote.isNotBlank()) copy(notes = remote) else this
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -791,7 +804,10 @@ fun FuelRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial"): Strin
     val grade = fuelGrade?.trim().orEmpty()
     // Appended only when set, so existing records keep their fingerprint (no mass re-upload).
     val withGrade = if (grade.isEmpty()) base else "$base|$grade"
-    return if (missedFuelUp) "$withGrade|missed" else withGrade
+    val withMissed = if (missedFuelUp) "$withGrade|missed" else withGrade
+    // Notes synced later (issue #103): only appended when present, so older hashes stay valid.
+    val note = normalizeNotes(notes).trim()
+    return if (note.isEmpty()) withMissed else "$withMissed|notes:$note"
 }
 
 fun MaintenanceRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial"): String {

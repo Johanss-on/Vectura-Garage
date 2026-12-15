@@ -375,6 +375,7 @@ private fun ImportField.labelRes(): Int = when (this) {
     ImportField.FULL_TANK -> R.string.import_field_full_tank
     ImportField.PARTIAL_FILL -> R.string.import_field_partial_fill
     ImportField.FUEL_GRADE -> R.string.import_field_fuel_grade
+    ImportField.NOTES -> R.string.common_notes
 }
 
 private fun ImportDistanceUnit.labelRes(): Int = when (this) {

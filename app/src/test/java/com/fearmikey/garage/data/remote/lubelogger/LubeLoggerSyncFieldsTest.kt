@@ -56,20 +56,20 @@ class LubeLoggerSyncFieldsTest {
     }
 
     @Test
-    fun `fuel update sends the local missed fuel-up and keeps notes, tags and attachments`() {
+    fun `fuel update sends the local missed fuel-up and notes and keeps tags and attachments`() {
         val server = LubeLoggerGasRecordDto(
             id = 3, date = "2025-03-01", missedFuelUp = "False", notes = "Road trip", tags = "trip",
             files = listOf(attachment), extraFields = listOf(userField),
         )
         val local = FuelRecord(
             vehicleId = 1, date = day, mileage = 1000.0, gallons = 10.0, totalCost = 35.0, pricePerGallon = 3.5,
-            lubeLoggerId = 3, missedFuelUp = true,
+            lubeLoggerId = 3, missedFuelUp = true, notes = "Road trip, Costco",
         )
 
         val dto = local.toLubeLoggerDto(42, remote = server)
 
         assertEquals("True", dto.missedFuelUp)
-        assertEquals("Road trip", dto.notes)
+        assertEquals("Road trip, Costco", dto.notes)
         assertEquals("trip", dto.tags)
         assertEquals(listOf(attachment), dto.files)
         assertEquals(listOf(userField), dto.extraFields)

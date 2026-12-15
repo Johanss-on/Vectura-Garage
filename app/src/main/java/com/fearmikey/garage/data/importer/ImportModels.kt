@@ -26,6 +26,8 @@ data class ParsedFuel(
     val isFullTank: Boolean = true,
     /** A stored fuel grade value (FuelGrade name or free text), or null. */
     val fuelGrade: String? = null,
+    /** The source's notes for the fill-up, trimmed; empty when it has none. */
+    val notes: String = "",
 )
 
 /** One service or expense entry as written in the source file. */

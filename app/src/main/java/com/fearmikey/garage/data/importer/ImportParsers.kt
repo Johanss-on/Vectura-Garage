@@ -78,6 +78,7 @@ object SpritmonitorImporter {
                 // 1 = full, 2 = partial, 3 = first fill-up (treated as full)
                 isFullTank = type != 2,
                 fuelGrade = ImportValues.spritmonitorFuelGrade(fuelCode),
+                notes = row.getOrElse(11) { "" }.trim(),
             )
         }
         return ParsedImport(ImportSource.SPRITMONITOR_FUEL, fuel = fuel, skipped = skipped)
@@ -140,6 +141,7 @@ object FuellyImporter {
         val totalCol = col("total", "total_cost", "cost")
         val dateCol = col("fuelup_date")
         val partialCol = col("partial_fuelup")
+        val notesCol = col("notes")
         if (odoCol == null || qtyCol == null || dateCol == null) {
             throw ImportFormatException("Fuelly export is missing odometer, quantity or date columns")
         }
@@ -167,6 +169,7 @@ object FuellyImporter {
                 quantity = quantity,
                 totalCost = total,
                 isFullTank = partialCol?.let { ImportValues.parseFlag(row.getOrNull(it)) } != true,
+                notes = notesCol?.let { row.getOrNull(it) }.orEmpty().trim(),
             )
         }
         val first = rows.getOrNull(1)
@@ -224,6 +227,8 @@ object FuelioImporter {
             else -> null
         }
 
+        // "Notes (optional)" (column 9 in Fuelio's backups), looked up by name in case columns move.
+        val logNotesCol = logHeader.indexOfFirst { it.trim().lowercase().startsWith("notes") }.takeIf { it >= 0 }
         val fuel = mutableListOf<ParsedFuel>()
         val skipped = mutableListOf<SkippedRow>()
         val logDatePattern = ImportValues.detectDatePattern(log.drop(1).mapNotNull { it.second.getOrNull(0) }) ?: "yyyy-MM-dd"
@@ -241,6 +246,7 @@ object FuelioImporter {
                 quantity = quantity,
                 totalCost = ImportValues.parseNumber(row.getOrNull(4)) ?: 0.0,
                 isFullTank = ImportValues.parseFlag(row.getOrNull(3)) != false,
+                notes = logNotesCol?.let { row.getOrNull(it) }.orEmpty().trim(),
             )
         }
 
