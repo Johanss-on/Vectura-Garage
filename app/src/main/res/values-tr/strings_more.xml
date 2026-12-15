@@ -7,6 +7,8 @@
     <string name="sugg_months_short">%1$d ay</string>
     <string name="sugg_cd_edit_rule">Kuralı düzenle</string>
     <string name="sugg_cd_delete_rule">Özel kuralı sil</string>
+    <string name="sugg_cd_reset_rule">Varsayılana sıfırla</string>
+    <string name="sugg_custom_badge">Özel</string>
     <string name="sugg_last_done_at">son yapılan: %1$s</string>
     <string name="sugg_due_at">gereken: %1$s</string>
     <string name="sugg_due_by">son tarih: %1$s</string>

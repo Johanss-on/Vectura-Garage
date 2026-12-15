@@ -32,13 +32,17 @@ object MaintenanceScheduleEngine {
     ): List<MaintenanceSuggestion> {
         val builtInMatching = MaintenanceScheduleRules.rules.filter { it.matches(vehicle, isPureEv) }
         val ignoredLower = ignoredTaskNames.map { it.lowercase() }.toSet()
+        val builtInLower = builtInMatching.map { it.taskName.lowercase() }.toSet()
         val applicableRules = (builtInMatching + customRules)
             .mostSpecificPerTask()
             .filter { rule -> rule.taskName.lowercase() !in ignoredLower }
 
         return applicableRules
             .asSequence()
-            .map { rule -> toSuggestion(rule, latestMileage, records, now, upcomingWindowMiles, upcomingWindowDays) }
+            .map { rule ->
+                toSuggestion(rule, latestMileage, records, now, upcomingWindowMiles, upcomingWindowDays)
+                    .copy(overridesBuiltIn = rule.isCustom && (rule.taskName.lowercase() in builtInLower))
+            }
             .sortedWith(
                 compareBy(
                     { when (it.status) {

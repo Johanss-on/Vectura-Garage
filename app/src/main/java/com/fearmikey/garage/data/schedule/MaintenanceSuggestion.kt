@@ -25,4 +25,10 @@ data class MaintenanceSuggestion(
      * vehicle mileage and time intervals evaluated against recorded service history.
      */
     val status: ReminderStatus,
+    /**
+     * True when [rule] is a custom rule that replaces a built-in rule for this vehicle with the
+     * same task name (e.g. the user edited the default oil change interval). The Schedule tab
+     * offers "Reset to default" for these instead of a plain delete.
+     */
+    val overridesBuiltIn: Boolean = false,
 )

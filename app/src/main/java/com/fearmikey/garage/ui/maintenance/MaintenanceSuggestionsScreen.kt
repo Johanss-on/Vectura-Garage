@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -39,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -196,6 +198,7 @@ private fun MaintenanceSuggestionsContent(
                 modifier = Modifier.padding(innerPadding),
             )
         } else {
+            val split = remember(customRules, suggestions) { splitCustomRules(customRules, suggestions) }
             val listState = rememberLazyListState()
             ScrollToTopOnInsert(listState, customRules.firstOrNull()?.id to suggestions.firstOrNull()?.rule?.taskName)
             LazyColumn(
@@ -206,7 +209,7 @@ private fun MaintenanceSuggestionsContent(
                 contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 88.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (customRules.isNotEmpty()) {
+                if (split.standalone.isNotEmpty()) {
                     item(key = "custom_rules_header") {
                         Text(
                             text = stringResource(R.string.sugg_custom_rules),
@@ -214,7 +217,7 @@ private fun MaintenanceSuggestionsContent(
                             modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
                         )
                     }
-                    items(customRules, key = { "custom_${it.id}" }) { rule ->
+                    items(split.standalone, key = { "custom_${it.id}" }) { rule ->
                         CustomMaintenanceRuleRow(
                             rule = rule,
                             unitSystem = unitSystem,
@@ -237,12 +240,14 @@ private fun MaintenanceSuggestionsContent(
                 }
 
                 items(suggestions, key = { it.rule.taskName }) { suggestion ->
+                    val customRule = split.ruleFor(suggestion)
                     MaintenanceSuggestionRow(
                         suggestion = suggestion,
                         unitSystem = unitSystem,
                         onEdit = { onEditRule(suggestion.rule) },
                         onLogNow = { onLogNow(suggestion) },
                         onIgnore = { onIgnoreRule(suggestion) },
+                        onDeleteCustom = customRule?.let { rule -> { onDeleteCustomRule(rule) } },
                     )
                 }
 
@@ -286,11 +291,7 @@ private fun CustomMaintenanceRuleRow(
                     Text(rule.category.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     Text(formatTaskName(rule.taskName), style = MaterialTheme.typography.titleMedium)
 
-                    val interval = listOfNotNull(
-                        rule.intervalMiles?.let { UnitConverter.formatDistance(it, unitSystem) },
-                        rule.intervalMonths?.let { stringResource(R.string.sugg_months_short, it) },
-                    ).joinToString(" / ")
-                    Text(stringResource(R.string.template_every, interval), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(ruleIntervalText(rule.intervalMiles, rule.intervalMonths, unitSystem), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
                     rule.notes?.let {
                         Text(scheduleNote(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -327,7 +328,10 @@ private fun MaintenanceSuggestionRow(
     onLogNow: () -> Unit,
     onIgnore: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Set when the card comes from a custom rule: removes it ("Reset to default" or delete). */
+    onDeleteCustom: (() -> Unit)? = null,
 ) {
+    val isCustom = suggestion.rule.isCustom
     Card(
         modifier = modifier.fillMaxWidth(),
         onClick = onEdit,
@@ -335,15 +339,39 @@ private fun MaintenanceSuggestionRow(
         Column(modifier = Modifier.padding(12.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        suggestion.rule.category.label(),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            suggestion.rule.category.label(),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        if (isCustom) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            CustomRuleBadge()
+                        }
+                    }
                     Text(formatTaskName(suggestion.rule.taskName), style = MaterialTheme.typography.titleMedium)
+                    if (isCustom) {
+                        Text(
+                            ruleIntervalText(suggestion.rule.intervalMiles, suggestion.rule.intervalMonths, unitSystem),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.sugg_cd_edit_rule))
+                Row {
+                    IconButton(onClick = onEdit) {
+                        Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.sugg_cd_edit_rule))
+                    }
+                    if (onDeleteCustom != null) {
+                        IconButton(onClick = onDeleteCustom) {
+                            if (suggestion.overridesBuiltIn) {
+                                Icon(Icons.Filled.Restore, contentDescription = stringResource(R.string.sugg_cd_reset_rule))
+                            } else {
+                                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.sugg_cd_delete_rule))
+                            }
+                        }
+                    }
                 }
             }
 
@@ -377,6 +405,33 @@ private fun MaintenanceSuggestionRow(
                 }
             }
         }
+    }
+}
+
+/** "Every 5,000 mi / 12 mo" for a rule's interval. */
+@Composable
+private fun ruleIntervalText(intervalMiles: Double?, intervalMonths: Int?, unitSystem: UnitSystem): String {
+    val interval = listOfNotNull(
+        intervalMiles?.let { UnitConverter.formatDistance(it, unitSystem) },
+        intervalMonths?.let { stringResource(R.string.sugg_months_short, it) },
+    ).joinToString(" / ")
+    return stringResource(R.string.template_every, interval)
+}
+
+/** Small "Custom" pill on a schedule card that comes from the user's own rule. */
+@Composable
+private fun CustomRuleBadge() {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
+        Text(
+            text = stringResource(R.string.sugg_custom_badge),
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+        )
     }
 }
 
