@@ -377,7 +377,7 @@
       ]
     },
     "settings_and_preferences": {
-      "description": "User preference persistence (units, currency, theme, reminders, developer options).",
+      "description": "User preference persistence (units, currency, theme, reminders, developer options). Every PreferencesRepository setter with a default no-op body must be overridden in PreferencesRepositoryImpl, or the setting is silently dropped (MileageReimbursementPersistenceTest covers the mileage rate).",
       "preferences": [
         "app/src/main/java/com/fearmikey/garage/data/local/PreferencesManager.kt",
         "app/src/main/java/com/fearmikey/garage/data/repository/PreferencesRepository.kt",

@@ -274,6 +274,10 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
         preferencesManager.setShowFleetOverview(enabled)
     }
 
+    override suspend fun setMileageReimbursementRate(rate: Double) {
+        preferencesManager.setMileageReimbursementRate(rate)
+    }
+
     override suspend fun setDocumentExpirationRemindersEnabled(enabled: Boolean) {
         preferencesManager.setDocumentExpirationRemindersEnabled(enabled)
     }
