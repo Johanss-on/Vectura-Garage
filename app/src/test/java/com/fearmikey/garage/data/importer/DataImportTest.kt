@@ -296,4 +296,56 @@ class DataImportTest {
         assertTrue(plan.isEmpty)
         assertEquals(2, plan.duplicateCount)
     }
+
+    // --- notes (issue #103) ---
+
+    @Test
+    fun fillUpNotes_areReadFromEveryKnownFormat() {
+        val sprit = listOf(
+            listOf("Date", "Odometer", "Trip", "Quantity", "Total price", "Currency", "Type", "Tires", "Roads", "Driving style", "Fuel", "Note", "Consumption"),
+            listOf("08.01.2024", "12200,00", "550,00", "45,00", "82,80", "EUR", "1", "2", "10", "2", "7", " Autobahn trip ", "8,29"),
+        )
+        assertEquals("Autobahn trip", SpritmonitorImporter.parseFuel(sprit).fuel.single().notes)
+
+        val fuelly = listOf(
+            listOf("car_name", "model", "mpg", "odometer", "miles", "gallons", "price", "fuelup_date", "notes", "partial_fuelup"),
+            listOf("Truck", "F-150", "18.2", "45210", "301.2", "16.55", "3.499", "2024-03-15", "Shell, pump 4", "0"),
+        )
+        assertEquals("Shell, pump 4", FuellyImporter.parse(fuelly).fuel.single().notes)
+
+        val fuelio = load("fuelio_backup.csv")
+        assertTrue(fuelio.fuel.all { it.notes.isEmpty() })
+        val (fuelioRows, _) = rows("fuelio_backup.csv")
+        val logStart = fuelioRows.indexOfFirst { it.firstOrNull() == "## Log" } + 2
+        val edited = fuelioRows.mapIndexed { i, row -> if (i == logStart) row.toMutableList().also { it[9] = "Full service" } else row }
+        assertEquals("Full service", FuelioImporter.parse(edited).fuel.first().notes)
+    }
+
+    @Test
+    fun genericCsv_guessesAndReadsANotesColumn() {
+        val rows = listOf(
+            listOf("Date", "Odometer", "Gallons", "Total", "Notes"),
+            listOf("2024-03-15", "45210", "16.5", "57.75", "  Costco  "),
+            listOf("2024-03-29", "45500", "15.0", "52.50", ""),
+        )
+        val mapping = GenericCsvImporter.guessMapping(rows.first(), rows.drop(1))
+        assertEquals(4, mapping[ImportField.NOTES])
+        val parsed = GenericCsvImporter.parse(rows, mapping, decimalComma = false)
+        assertEquals(listOf("Costco", ""), parsed.fuel.map { it.notes })
+        // Not mapped: no notes.
+        assertTrue(GenericCsvImporter.parse(rows, mapping.with(ImportField.NOTES, null), decimalComma = false).fuel.all { it.notes.isEmpty() })
+    }
+
+    @Test
+    fun planner_keepsFillUpNotes() {
+        val parsed = ParsedImport(
+            ImportSource.GENERIC_CSV,
+            fuel = listOf(ParsedFuel(line = 2, date = LocalDate.of(2024, 3, 15), odometer = 45210.0, quantity = 16.5, totalCost = 57.75, notes = "Costco")),
+        )
+        val plan = ImportPlanner.plan(
+            parsed, vehicleId = 7, options = ImportOptions(ImportDistanceUnit.MILES, ImportVolumeUnit.US_GALLONS),
+            existingFuel = emptyList(), existingMaintenance = emptyList(), zone = ZoneOffset.UTC,
+        )
+        assertEquals("Costco", plan.fuelRecords.single().notes)
+    }
 }

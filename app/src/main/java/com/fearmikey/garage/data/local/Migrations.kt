@@ -168,9 +168,24 @@ val MIGRATION_44_45: Migration = object : Migration(44, 45) {
     }
 }
 
+/** Statements of [MIGRATION_45_46], kept separate so JVM tests can run them on desktop SQLite. */
+internal val MIGRATION_45_46_STATEMENTS: List<String> = listOf(
+    "ALTER TABLE `fuel_records` ADD COLUMN `notes` TEXT NOT NULL DEFAULT ''",
+)
+
+/**
+ * fuel_records gets plain-text `notes` (issue #103). Existing rows (and old backups) get empty
+ * notes. The sync triggers are row-level, so they need no change.
+ */
+val MIGRATION_45_46: Migration = object : Migration(45, 46) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_45_46_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
 val ALL_MANUAL_MIGRATIONS: Array<Migration> =
-    arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43, MIGRATION_43_44, MIGRATION_44_45)
+    arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43, MIGRATION_43_44, MIGRATION_44_45, MIGRATION_45_46)
 
 /**
  * Creates the sync bookkeeping tables and triggers on a fresh install and re-creates them on every

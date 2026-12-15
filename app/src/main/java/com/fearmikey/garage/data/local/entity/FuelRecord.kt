@@ -66,6 +66,12 @@ data class FuelRecord(
      */
     @ColumnInfo(defaultValue = "0")
     val missedFuelUp: Boolean = false,
+    /**
+     * Optional plain-text notes (issue #103), shown on the fill-up row. Synced with the notes of
+     * the matching LubeLogger gas record and with Vectura Garage Server. Added in schema v46.
+     */
+    @ColumnInfo(defaultValue = "")
+    val notes: String = "",
 )
 
 /**

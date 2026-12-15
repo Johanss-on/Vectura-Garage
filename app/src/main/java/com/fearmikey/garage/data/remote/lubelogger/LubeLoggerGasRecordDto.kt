@@ -4,8 +4,9 @@ import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 
 /**
- * Updates overwrite every field, so [missedFuelUp], [tags], [extraFields] and [files] are sent
- * back unchanged (and [notes] for fuel fill-ups, which have no notes in Garage).
+ * Updates overwrite every field, so [tags], [extraFields] and [files] are sent back unchanged.
+ * For fuel fill-ups, [missedFuelUp] and [notes] sync both ways with FuelRecord; charging sessions
+ * send the server's [missedFuelUp] back and use [notes] for the charging vendor.
  */
 data class LubeLoggerGasRecordDto(
     @SerializedName("id") val id: Int? = null,

@@ -80,6 +80,7 @@ object ImportPlanner {
                 pricePerGallon = if (gallons > 0) row.totalCost / gallons else 0.0,
                 isFullTank = row.isFullTank,
                 fuelGrade = row.fuelGrade,
+                notes = row.notes,
             )
             newFuel += record
             fuelSeen += record

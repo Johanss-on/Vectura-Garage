@@ -10,6 +10,7 @@ enum class ImportField(val required: Boolean) {
     FULL_TANK(false),
     PARTIAL_FILL(false),
     FUEL_GRADE(false),
+    NOTES(false),
 }
 
 /** Column index per field (null = not mapped) plus the date pattern to read the date column with. */
@@ -34,6 +35,7 @@ object GenericCsvImporter {
         ImportField.FULL_TANK to listOf("full", "voll", "plein", "lleno", "pieno", "cheio", "pełny", "полный", "dolu", "加满"),
         ImportField.PARTIAL_FILL to listOf("partial", "teil", "partiel", "parcial", "parziale", "częściowe", "частичн", "kısmi"),
         ImportField.FUEL_GRADE to listOf("fuel type", "fuel grade", "grade", "kraftstoff", "sorte", "carburant", "combustible", "carburante", "combustível", "paliwo", "топливо", "yakıt", "燃油"),
+        ImportField.NOTES to listOf("notes", "note", "comment", "remark", "notiz", "bemerkung", "kommentar", "remarque", "commentaire", "notas", "nota", "comentario", "commento", "observaç", "notities", "opmerking", "uwagi", "komentarz", "poznámk", "примечани", "заметк", "комментари", "açıklama", "not", "备注"),
     )
 
     /** Guesses a mapping from header names; each column is used at most once. */
@@ -94,6 +96,7 @@ object GenericCsvImporter {
                     else -> true
                 },
                 fuelGrade = mapping[ImportField.FUEL_GRADE]?.let { row.getOrNull(it) }?.takeIf { it.isNotBlank() },
+                notes = mapping[ImportField.NOTES]?.let { row.getOrNull(it) }.orEmpty().trim(),
             )
         }
         return ParsedImport(ImportSource.GENERIC_CSV, fuel = fuel, skipped = skipped)

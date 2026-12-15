@@ -343,6 +343,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
             onPendingDeleteProcessed = { pendingDeleteDao.delete(it.id) },
             withSyncState = { local, remoteId, hash -> local.copy(lubeLoggerId = remoteId, lubeLoggerSyncHash = hash) },
             onDeletesSkipped = ::logSkippedDeletes,
+            mergeBeforeOverwrite = { local, remote -> local.withServerNotesIfBlank(remote.notes) },
         )
     }
 
