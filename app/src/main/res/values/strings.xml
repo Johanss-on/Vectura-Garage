@@ -542,4 +542,5 @@
     <string name="recalls_retry">Retry</string>
     <string name="recalls_park_it">Park it</string>
     <string name="recalls_park_outside">Park outside</string>
+    <string name="fuel_gps_comparison">Recorded GPS: %1$s · %2$s · distance vs. odometer %3$s (coverage may be incomplete)</string>
 </resources>

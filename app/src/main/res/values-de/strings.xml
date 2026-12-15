@@ -538,4 +538,5 @@
     <string name="recalls_retry">Erneut versuchen</string>
     <string name="recalls_park_it">Nicht mehr fahren</string>
     <string name="recalls_park_outside">Im Freien parken</string>
+    <string name="fuel_gps_comparison">GPS-Aufzeichnung: %1$s · %2$s · Strecke ggü. Kilometerzähler %3$s (Aufzeichnung ggf. unvollständig)</string>
 </resources>

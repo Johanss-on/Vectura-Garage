@@ -62,8 +62,8 @@ class FuelNotesMigrationTest {
     }
 
     @Test
-    fun `migration is the last manual step and the database is on v46`() {
-        assertEquals(46, GARAGE_DATABASE_VERSION)
+    fun `migration remains registered for v46 and later`() {
+        assertTrue(GARAGE_DATABASE_VERSION >= 46)
         assertTrue(ALL_MANUAL_MIGRATIONS.any { it === MIGRATION_45_46 && it.startVersion == 45 && it.endVersion == 46 })
     }
 

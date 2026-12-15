@@ -542,4 +542,5 @@
     <string name="recalls_retry">Riprova</string>
     <string name="recalls_park_it">Non guidare</string>
     <string name="recalls_park_outside">Parcheggia all\'esterno</string>
+    <string name="fuel_gps_comparison">GPS registrato: %1$s · %2$s · distanza rispetto al contachilometri %3$s (registrazione potenzialmente incompleta)</string>
 </resources>

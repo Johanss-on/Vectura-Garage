@@ -541,4 +541,5 @@
     <string name="recalls_retry">Reintentar</string>
     <string name="recalls_park_it">No conducir</string>
     <string name="recalls_park_outside">Estacionar fuera</string>
+    <string name="fuel_gps_comparison">GPS registrado: %1$s · %2$s · distancia frente al odómetro %3$s (el registro puede estar incompleto)</string>
 </resources>

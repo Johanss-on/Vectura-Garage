@@ -541,4 +541,5 @@
     <string name="recalls_retry">دوبارہ کوشش کریں</string>
     <string name="recalls_park_it">پارک کریں</string>
     <string name="recalls_park_outside">باہر پارک کریں</string>
+    <string name="fuel_gps_comparison">GPS ریکارڈ: %1$s · %2$s · اوڈومیٹر کے مقابلے میں فاصلہ %3$s (ریکارڈ نامکمل ہو سکتا ہے)</string>
 </resources>

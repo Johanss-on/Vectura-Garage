@@ -544,4 +544,5 @@
     <string name="recalls_retry">Spróbuj ponownie</string>
     <string name="recalls_park_it">Zakaz jazdy</string>
     <string name="recalls_park_outside">Parkuj na zewnątrz</string>
+    <string name="fuel_gps_comparison">Zapis GPS: %1$s · %2$s · dystans względem licznika %3$s (zapis może być niepełny)</string>
 </resources>

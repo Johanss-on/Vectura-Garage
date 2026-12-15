@@ -323,6 +323,7 @@ class TripTrackingService : Service() {
                 startOdometer = 0.0,
                 endOdometer = 0.0,
                 calculatedDistance = distance,
+                gpsDistanceMeters = meters.takeIf { it.isFinite() && it > 0.0 },
                 category = TripCategory.BUSINESS,
                 reimbursementRate = preferencesManager.mileageReimbursementRate.first(),
                 tollExpense = 0.0,

@@ -538,4 +538,5 @@
     <string name="recalls_retry">重试</string>
     <string name="recalls_park_it">停驶</string>
     <string name="recalls_park_outside">停放在室外</string>
+    <string name="fuel_gps_comparison">GPS 记录：%1$s · %2$s · 与里程表相比的距离偏差 %3$s（记录可能不完整）</string>
 </resources>

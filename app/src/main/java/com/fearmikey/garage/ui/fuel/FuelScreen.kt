@@ -110,6 +110,7 @@ import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.SampleData
 import com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation
 import com.fearmikey.garage.ui.components.ChipLabel
+import com.fearmikey.garage.data.fuel.GpsFuelComparison
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.formatMoney
 import com.fearmikey.garage.ui.util.formatMoneyPerUnit
@@ -386,6 +387,7 @@ private fun FuelContent(
                             FuelRecordRow(
                                 record = record,
                                 segmentMpg = uiState.mpgByRecordId[record.id],
+                                gpsComparison = uiState.gpsByRecordId[record.id],
                                 isLikelyMissed = record.id in uiState.likelyMissedIds,
                                 onMarkMissed = { onMarkMissed(record) },
                                 unitSystem = uiState.unitSystem,
@@ -1149,6 +1151,7 @@ private fun FuelRecordRow(
     worstMpg: Double? = null,
     isLikelyMissed: Boolean = false,
     onMarkMissed: () -> Unit = {},
+    gpsComparison: GpsFuelComparison? = null,
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -1255,6 +1258,23 @@ private fun FuelRecordRow(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
+                }
+                gpsComparison?.let { comparison ->
+                    val deviation = java.text.NumberFormat.getPercentInstance().apply {
+                        maximumFractionDigits = 1
+                        minimumFractionDigits = 1
+                    }.format(comparison.deviationPercent / 100.0)
+                    Text(
+                        text = stringResource(
+                            R.string.fuel_gps_comparison,
+                            UnitConverter.formatDistance(comparison.gpsMiles, unitSystem),
+                            UnitConverter.formatFuelEconomy(comparison.gpsMpg, unitSystem),
+                            if (comparison.deviationPercent > 0) "+$deviation" else deviation,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 6.dp),
+                    )
                 }
                 if (isLikelyMissed && !record.missedFuelUp) {
                     LikelyMissedHint(onMarkMissed = onMarkMissed)

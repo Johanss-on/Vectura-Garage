@@ -9,13 +9,17 @@ import com.fearmikey.garage.data.fuel.ChargingCalculator
 import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
 import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
+import com.fearmikey.garage.data.fuel.GpsFuelComparison
+import com.fearmikey.garage.data.fuel.GpsFuelComparisonCalculator
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
+import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.FuelRepository
+import com.fearmikey.garage.data.repository.TripRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
@@ -64,12 +68,14 @@ data class FuelUiState(
     val fuelTripDistanceMode: Boolean = false,
     /** False only for the placeholder state shown before the database has emitted. */
     val isLoaded: Boolean = false,
+    val gpsByRecordId: Map<Long, GpsFuelComparison> = emptyMap(),
 )
 
 @HiltViewModel
 class FuelViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val fuelRepository: FuelRepository,
+    tripRepository: TripRepository,
     private val chargingRepository: ChargingRepository,
     vehicleRepository: VehicleRepository,
     maintenanceRepository: MaintenanceRepository,
@@ -88,6 +94,7 @@ class FuelViewModel @Inject constructor(
         preferencesRepository.appCurrency,
         maintenanceRepository.getRecordsForVehicle(vehicleId),
         preferencesRepository.fuelTripDistanceMode,
+        tripRepository.getTripsForVehicle(vehicleId),
     ) { array ->
         @Suppress("UNCHECKED_CAST")
         val fuelRecords = array[0] as List<FuelRecord>
@@ -100,6 +107,8 @@ class FuelViewModel @Inject constructor(
         @Suppress("UNCHECKED_CAST")
         val maintenanceRecords = array[6] as List<MaintenanceRecord>
         val fuelTripDistanceMode = array[7] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val trips = array[8] as List<TripRecord>
 
         val isEvOrPhev = (specs?.isEvOrPhev() == true) || isVehicleEvByDetails(vehicle, specs)
         val isPureEv = vehicle?.isPureEv(specs) == true
@@ -111,6 +120,9 @@ class FuelViewModel @Inject constructor(
         FuelUiState(
             records = fuelRecords,
             mpgByRecordId = fuelEntries.associateBy({ it.record.id }) { it.mpg },
+            gpsByRecordId = fuelEntries.mapNotNull { entry ->
+                GpsFuelComparisonCalculator.compare(entry, trips)?.let { entry.record.id to it }
+            }.toMap(),
             likelyMissedIds = FuelEconomyCalculator.likelyMissedRecordIds(fuelEntries),
             fuelEntries = fuelEntries,
             averageMpg = FuelEconomyCalculator.averageMpg(fuelEntries),

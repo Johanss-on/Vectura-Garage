@@ -547,4 +547,5 @@
     <string name="recalls_retry">Zkusit znovu</string>
     <string name="recalls_park_it">Odstavte vozidlo</string>
     <string name="recalls_park_outside">Parkujte venku</string>
+    <string name="fuel_gps_comparison">Zaznamenáno GPS: %1$s · %2$s · vzdálenost oproti tachometru %3$s (záznam nemusí být úplný)</string>
 </resources>

@@ -544,4 +544,5 @@
     <string name="recalls_retry">Повторить попытку</string>
     <string name="recalls_park_it">Запрет эксплуатации</string>
     <string name="recalls_park_outside">Парковать на улице</string>
+    <string name="fuel_gps_comparison">Запись GPS: %1$s · %2$s · расстояние относительно одометра %3$s (запись может быть неполной)</string>
 </resources>

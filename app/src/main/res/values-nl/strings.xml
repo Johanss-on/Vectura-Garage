@@ -538,4 +538,5 @@
     <string name="recalls_retry">Opnieuw proberen</string>
     <string name="recalls_park_it">Niet meer rijden</string>
     <string name="recalls_park_outside">Buiten parkeren</string>
+    <string name="fuel_gps_comparison">GPS geregistreerd: %1$s · %2$s · afstand t.o.v. kilometerteller %3$s (registratie mogelijk onvolledig)</string>
 </resources>

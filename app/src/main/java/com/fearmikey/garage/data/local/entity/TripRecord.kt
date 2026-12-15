@@ -43,4 +43,7 @@ data class TripRecord(
     /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
     @ColumnInfo(defaultValue = "0")
     val updatedAt: Long = 0,
+    /** Raw GPS distance in meters; null for manual and legacy trips with unknown provenance. */
+    @ColumnInfo(defaultValue = "NULL")
+    val gpsDistanceMeters: Double? = null,
 )

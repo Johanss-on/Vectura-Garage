@@ -116,6 +116,7 @@ fun AddTripDialog(
                     startOdometer = 0.0,
                     endOdometer = 0.0,
                     calculatedDistance = dist,
+                    gpsDistanceMeters = initialTrip?.gpsDistanceMeters,
                     category = category,
                     reimbursementRate = parseReimbursementRate(rate) ?: 0.0,
                     tollExpense = 0.0,

@@ -538,4 +538,5 @@
     <string name="recalls_retry">Yeniden Deneyin</string>
     <string name="recalls_park_it">Kullanmayın</string>
     <string name="recalls_park_outside">Açık alanda park edin</string>
+    <string name="fuel_gps_comparison">GPS kaydı: %1$s · %2$s · kilometre sayacına göre mesafe %3$s (kayıt eksik olabilir)</string>
 </resources>
