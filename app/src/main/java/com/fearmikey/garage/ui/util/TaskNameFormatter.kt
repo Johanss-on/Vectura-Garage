@@ -78,3 +78,11 @@ fun Context.localizedTaskName(taskName: String?): String {
     if (taskName.isNullOrBlank()) return ""
     return taskNameRes(taskName)?.let(::getString) ?: taskName
 }
+
+/**
+ * Edit forms show stored English task names and preset notes translated. If the user saves without
+ * changing that text, return the stored English [stored] value so schedule matching, ignored rules
+ * and LubeLogger sync keep working; otherwise return what was typed.
+ */
+fun keepStoredIfUnchanged(edited: String, stored: String?, shown: String?): String =
+    if (stored != null && shown != null && edited.trim() == shown.trim()) stored else edited

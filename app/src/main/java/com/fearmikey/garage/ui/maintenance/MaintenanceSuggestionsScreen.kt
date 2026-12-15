@@ -79,6 +79,7 @@ import com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.formatTaskName
+import com.fearmikey.garage.ui.util.keepStoredIfUnchanged
 import com.fearmikey.garage.ui.util.scheduleNote
 import com.fearmikey.garage.ui.util.sanitizeMileageInput
 import com.fearmikey.garage.ui.util.toDisplayDate
@@ -475,14 +476,18 @@ private fun AddCustomMaintenanceRuleSheet(
     onSave: (CustomMaintenanceRule) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var taskName by remember(initialRule) { mutableStateOf(initialRule?.taskName ?: "") }
+    // Built-in task names and preset notes are stored in English; show them translated and map an
+    // unchanged translation back to the stored English text on save (see keepStoredIfUnchanged).
+    val shownTaskName = initialRule?.taskName?.let { formatTaskName(it) }
+    val shownNotes = initialRule?.notes?.let { scheduleNote(it) }
+    var taskName by remember(initialRule) { mutableStateOf(shownTaskName ?: "") }
     var category by remember(initialRule) { mutableStateOf(initialRule?.category ?: MaintenanceCategory.OTHER) }
     var categoryMenuExpanded by remember { mutableStateOf(false) }
     var intervalMiles by remember(initialRule) { 
         mutableStateOf(initialRule?.intervalMiles?.let { UnitConverter.displayDistanceValue(it, unitSystem).toString() } ?: "") 
     }
     var intervalMonths by remember(initialRule) { mutableStateOf(initialRule?.intervalMonths?.toString() ?: "") }
-    var notes by remember(initialRule) { mutableStateOf(initialRule?.notes ?: "") }
+    var notes by remember(initialRule) { mutableStateOf(shownNotes ?: "") }
 
     val canSave = taskName.isNotBlank() && (intervalMiles.isNotBlank() || intervalMonths.isNotBlank())
 
@@ -634,11 +639,11 @@ private fun AddCustomMaintenanceRuleSheet(
                     onSave(
                         CustomMaintenanceRule(
                             vehicleId = 0,
-                            taskName = taskName,
+                            taskName = keepStoredIfUnchanged(taskName, initialRule?.taskName, shownTaskName),
                             category = category,
                             intervalMiles = canonicalIntervalMiles,
                             intervalMonths = intervalMonths.toIntOrNull(),
-                            notes = notes.ifBlank { null },
+                            notes = keepStoredIfUnchanged(notes, initialRule?.notes, shownNotes).ifBlank { null },
                         ),
                     )
                 },
