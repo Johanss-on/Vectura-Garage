@@ -278,6 +278,10 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
         preferencesManager.setMileageReimbursementRate(rate)
     }
 
+    override suspend fun setDefaultHiddenTabs(raw: String) {
+        preferencesManager.setDefaultHiddenTabs(raw)
+    }
+
     override suspend fun setDocumentExpirationRemindersEnabled(enabled: Boolean) {
         preferencesManager.setDocumentExpirationRemindersEnabled(enabled)
     }
